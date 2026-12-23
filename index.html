@@ -163,8 +163,9 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .fab{position:absolute;z-index:9;left:50%;bottom:16px;min-height:46px;padding:0 18px;border-radius:23px;background:var(--g800);color:#fff;font-size:var(--f-s);font-weight:600;display:flex;align-items:center;gap:6px;box-shadow:0 4px 14px rgba(25,31,40,.25);transform:translate(-50%,90px);opacity:0;pointer-events:none;transition:transform calc(.45s*var(--m)) var(--sp),opacity calc(.2s*var(--m))}
 .fab.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .fab.on:active{transform:translate(-50%,0) scale(.95)}
-.zoom{position:absolute;z-index:5;right:10px;bottom:46px;display:grid;gap:8px;transform:translateY(calc((var(--pk,84) - var(--sh,84))*1px));opacity:var(--zo,1);transition:transform calc(.5s*var(--m)) var(--sp),opacity calc(.2s*var(--m))}
-.zoom button{width:44px;height:44px;display:grid;place-items:center;border-radius:calc(14px*var(--r));background:#fff;box-shadow:0 1px 4px rgba(25,31,40,.14);color:var(--g700);font-size:16px}
+.zoom{position:absolute;z-index:5;right:10px;bottom:46px;display:grid;justify-items:end;gap:8px;transform:translateY(calc((var(--pk,84) - var(--sh,84))*1px));opacity:var(--zo,1);transition:transform calc(.5s*var(--m)) var(--sp),opacity calc(.2s*var(--m))}
+.zoom .near{width:auto;background:#fff;box-shadow:0 1px 4px rgba(25,31,40,.14);border-radius:calc(24px*var(--r));display:flex;align-items:center;gap:6px;padding:0 14px 0 12px;min-height:48px;font-size:var(--f-s);font-weight:600;color:var(--p-deep);white-space:nowrap}.zoom .near svg{width:1.2em;height:1.2em}
+.zoom button:not(.near){width:44px;height:44px;display:grid;place-items:center;border-radius:calc(14px*var(--r));background:#fff;box-shadow:0 1px 4px rgba(25,31,40,.14);color:var(--g700);font-size:16px}
 .fail{position:absolute;inset:0;z-index:4;background:var(--g50);display:grid;align-content:center;justify-items:center;gap:8px;padding:24px 24px 40px;text-align:center;overflow:auto}
 .fail code{display:block;font:500 14px/1.45 ui-monospace,Menlo,monospace;background:#fff;border-radius:10px;padding:8px 12px;color:var(--g700);overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px var(--g200)}
 .fail p{font-size:14px;color:var(--g600)}
@@ -220,7 +221,17 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .steps .now em{background:var(--p);color:#fff}.steps .now b{color:var(--p-deep)}
 .steps b{display:block;color:var(--g800);font-weight:500}.steps b+span{font-size:var(--f-s);color:var(--g600)}
 .method{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.method span{width:40px;height:40px;border-radius:calc(12px*var(--r));background:var(--p-weak);color:var(--p);display:grid;place-items:center}
+.method>span{flex:none;width:40px;height:40px;border-radius:calc(12px*var(--r));background:var(--p-weak);color:var(--p);display:grid;place-items:center}
+.bdg{display:flex;flex-wrap:wrap;gap:5px}.w-all,.w-ask{background:var(--g100);color:var(--g700)}.w-first{background:#fff3e0;color:#a83e00}.w-only{background:var(--g700);color:#fff}
+.whol{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font-size:var(--f-s);color:var(--g700)}
+.picks{display:grid;gap:8px;margin-bottom:18px}
+.picks button{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:10px 14px;text-align:left;border-radius:calc(16px*var(--r));box-shadow:inset 0 0 0 1px var(--g200);transition:box-shadow calc(.2s*var(--m)),background-color calc(.2s*var(--m))}
+.picks [aria-checked=true]{box-shadow:inset 0 0 0 2px var(--p);background:var(--p-weak)}
+.picks .ic{width:40px;height:40px;flex:none;border-radius:calc(12px*var(--r));background:var(--g100);color:var(--g700);display:grid;place-items:center}.picks [aria-checked=true] .ic{background:#fff;color:var(--p-deep)}
+.picks button>span:nth-child(2){flex:1;min-width:0;display:grid;line-height:1.45}.picks b{font-weight:600}.picks em{flex:none;font-style:normal;font-size:var(--f-xs);font-weight:600;color:#027648}
+.only{flex:none;display:flex;align-items:center;gap:6px;padding:10px 20px 2px;font-size:var(--f-s);font-weight:600;color:var(--g800);background:#fff}.only svg{width:1.1em;height:1.1em;flex:none}.only.in{padding:12px 14px;border-radius:calc(14px*var(--r));background:var(--g100)}
+.first{display:grid;gap:8px;margin-top:14px}
+.spon{text-align:center;color:var(--g600);font-size:var(--f-xs);padding:0 20px 26px}.spon.box{margin:0 12px 20px;padding:14px 16px;border-radius:calc(16px*var(--r));background:#fff;color:var(--g700);font-size:var(--f-s);font-weight:500}
 .tip{display:flex;align-items:center;gap:12px;background:var(--g50);border-radius:calc(16px*var(--r));padding:14px 16px;margin-top:2px}
 .tip span{flex:1;font-size:var(--f-s);color:var(--g700)}
 .tip .btn{width:auto;flex:none;min-height:44px;font-size:var(--f-s);border-radius:12px;padding:0 13px}
@@ -276,13 +287,6 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .toast svg{color:#76e4b8}
 
 /* 처음 화면·내 정보 */
-.start{flex:1;display:flex;flex-direction:column;background:#fff;overflow-y:auto}
-.start .tx{padding:max(56px,env(safe-area-inset-top)) 24px 0}
-.start h1{font-size:calc(26px*var(--k));line-height:1.4;letter-spacing:-.015em;text-wrap:balance}
-.start p{margin-top:8px;color:var(--g600)}
-.start svg.art{width:100%;margin:auto 0 0;display:block}
-.start .bt{background:#fff;padding:20px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:8px}
-.start .btn{min-height:56px;border-radius:calc(16px*var(--r))}
 .set{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;width:100%;padding:6px 0}
 .set>svg{color:var(--g400);width:18px}
 .card .set:last-child{margin-bottom:8px}
@@ -320,7 +324,6 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 .rise .screen>*{animation:rise calc(.5s*var(--m)) var(--sp) backwards}
 .rise .screen>:nth-child(2){animation-delay:calc(.04s*var(--m))}.rise .screen>:nth-child(3){animation-delay:calc(.08s*var(--m))}.rise .screen>:nth-child(4){animation-delay:calc(.12s*var(--m))}.rise .screen>:nth-child(n+5){animation-delay:calc(.16s*var(--m))}
-.rise .start .tx,.rise .start .bt{animation:rise calc(.6s*var(--m)) var(--sp) backwards}.rise .start .bt{animation-delay:calc(.15s*var(--m))}
 @keyframes swap{from{opacity:0;transform:translateY(7px)}}
 .swap{display:inline-block;animation:swap calc(.35s*var(--m)) var(--sp)}div.swap{display:block}
 /* 숫자 굴림 */
@@ -429,7 +432,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .panel li small{display:block;font-size:13px;color:var(--g600)}
 .panel .cls{float:right;margin:-8px}
 .editing .phone{box-shadow:0 0 0 3px var(--p)}
-.editing .phone .screen *,.editing .start *{cursor:crosshair}
+.editing .phone .screen *{cursor:crosshair}
 .ebar{flex:none;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--g800);color:#fff;font-size:15px;padding:4px 6px 4px 16px}
 .ebar button{min-height:40px;padding:0 14px;border-radius:10px;background:#fff;color:var(--g800);font-weight:600;flex:none}
 .sheet label{display:grid;gap:6px;font-size:var(--f-s);font-weight:500}
@@ -452,42 +455,43 @@ const MAP_LOOK = { simple: 'bg.ol.sw', road: 'bg.ol', full: '' };   // '' 은 �
 const MAP_START = { lat: 37.5665, lng: 126.9780, zoom: 14 };
 
 /* ═════════ B. 예시 데이터 (실제 구장·대회 정보로 교체할 곳) ═════════
-   how: online 인터넷 · phone 전화 · kakao 카카오톡 · onsite 현장 접수
+   how: 예약 방법 목록. online 인터넷 · phone 전화 · kakao 카카오톡 · onsite 현장 접수. 여러 개면 구장이 권하는 것부터. 모르면 []
+   who: 이용 대상. all 누구나 · first 관내 우선 · only 관내 전용 · ask 확인 중
    img: 구장 사진 파일(예: 'photos/c1.jpg') — 없으면 분위기에 맞춘 그림이 나옵니다
    off: 쉬는 요일(0=일 … 6=토) · rest: 휴장 기간 · opens: 새로 여는 날 · ask: 확인 중 */
 const COURTS = [
- {id:'c1',s:'시청마루',r:'서울',a:'서울 중구',lat:37.5665,lng:126.9780,h:9,how:'onsite',who:'누구나',won:0,off:[1],rent:1,park:0},
- {id:'c2',s:'솔바람',r:'서울',a:'서울 종로구',lat:37.5698,lng:126.9672,h:18,how:'online',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c3',s:'남산자락',r:'서울',a:'서울 중구',lat:37.5583,lng:126.9830,h:9,how:'online',who:'누구나',won:4000,off:[1],rest:['2026-12-01','2027-03-31'],rent:1,park:1},
- {id:'c4',s:'만리뜰',r:'서울',a:'서울 중구',lat:37.5578,lng:126.9672,h:9,how:'phone',who:'구민 먼저',won:2000,off:[0],rent:0,park:0},
- {id:'c5',s:'돌담길',r:'서울',a:'서울 종로구',lat:37.5698,lng:126.9886,h:9,how:'onsite',who:'누구나',won:0,off:[1],opens:'2027-03-15',rent:0,park:0},
- {id:'c6',s:'동문뜰',r:'서울',a:'서울 동대문구',lat:37.5745,lng:127.0230,h:18,how:'kakao',who:'누구나',won:3000,off:[2],rent:1,park:1},
- {id:'c7',s:'샛강마루',r:'서울',a:'서울 영등포구',lat:37.5270,lng:126.9250,h:18,how:'online',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c8',s:'한강버들',r:'서울',a:'서울 강서구',lat:37.5750,lng:126.8350,h:18,how:'phone',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c9',s:'물빛둔치',r:'서울',a:'서울 송파구',lat:37.5200,lng:127.0850,h:9,how:'online',who:'누구나',won:4000,off:[1],rest:['2026-12-01','2027-03-31'],rent:1,park:1},
- {id:'c10',s:'은빛나루',r:'서울',a:'서울 광진구',lat:37.5450,lng:127.1050,h:9,how:'kakao',who:'누구나',won:3000,off:[1],rent:0,park:1},
- {id:'c11',s:'솔내음',r:'서울',a:'서울 노원구',lat:37.6550,lng:127.0650,h:18,how:'phone',who:'구민 먼저',won:2000,off:[1],rent:1,park:1},
- {id:'c12',s:'달빛천',r:'서울',a:'서울 구로구',lat:37.4900,lng:126.8650,h:9,how:'onsite',who:'누구나',won:0,off:[],ask:1,rent:0,park:0},
- {id:'c13',s:'늘푸른',r:'경기·인천',a:'경기 고양시',lat:37.6580,lng:126.7700,h:18,how:'online',who:'누구나',won:5000,off:[1],rent:1,park:1},
- {id:'c14',s:'들꽃마루',r:'경기·인천',a:'경기 하남시',lat:37.5450,lng:127.2150,h:36,how:'phone',who:'시민 먼저',won:3000,off:[1],rent:1,park:1},
- {id:'c15',s:'새물결',r:'경기·인천',a:'경기 김포시',lat:37.6200,lng:126.7150,h:18,how:'online',who:'누구나',won:4000,off:[1],opens:'2027-03-15',rent:1,park:1},
- {id:'c16',s:'호수바람',r:'경기·인천',a:'경기 수원시',lat:37.2900,lng:127.0100,h:9,how:'onsite',who:'누구나',won:0,off:[1],rent:0,park:1},
- {id:'c17',s:'해맞이',r:'경기·인천',a:'인천 연수구',lat:37.4000,lng:126.6500,h:18,how:'online',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c18',s:'너른들',r:'경기·인천',a:'경기 양평군',lat:37.4900,lng:127.4900,h:36,how:'online',who:'누구나',won:6000,off:[2],rent:1,park:1},
- {id:'c19',s:'호반숲',r:'강원',a:'강원 춘천시',lat:37.8800,lng:127.7100,h:36,how:'online',who:'누구나',won:5000,off:[1],rest:['2026-12-15','2027-02-28'],rent:1,park:1},
- {id:'c20',s:'파도소리',r:'강원',a:'강원 강릉시',lat:37.7700,lng:128.9200,h:18,how:'phone',who:'누구나',won:5000,off:[1],rent:1,park:1},
- {id:'c21',s:'대청누리',r:'충청',a:'대전 대덕구',lat:36.4300,lng:127.4500,h:18,how:'phone',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c22',s:'금강나들',r:'충청',a:'충남 공주시',lat:36.4500,lng:127.1200,h:18,how:'onsite',who:'누구나',won:0,off:[1],rent:0,park:1},
- {id:'c23',s:'꽃뫼',r:'충청',a:'충북 청주시',lat:36.6400,lng:127.4700,h:9,how:'onsite',who:'누구나',won:0,off:[],rest:['2026-12-21','2027-02-28'],rent:0,park:1},
- {id:'c24',s:'한옥뜰',r:'전라',a:'전북 전주시',lat:35.8400,lng:127.1100,h:18,how:'kakao',who:'누구나',won:3000,off:[1],rent:1,park:1},
- {id:'c25',s:'가온들',r:'전라',a:'광주 북구',lat:35.2100,lng:126.8700,h:36,how:'online',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c26',s:'갯바람',r:'전라',a:'전남 순천시',lat:34.9300,lng:127.5000,h:36,how:'phone',who:'누구나',won:5000,off:[2],rent:1,park:1},
- {id:'c27',s:'낙동나루',r:'경상',a:'대구 달성군',lat:35.8200,lng:128.4600,h:36,how:'online',who:'누구나',won:3000,off:[1],rent:1,park:1},
- {id:'c28',s:'소나무숲',r:'경상',a:'경북 구미시',lat:36.1300,lng:128.3700,h:18,how:'onsite',who:'누구나',won:0,off:[1],rent:0,park:1},
- {id:'c29',s:'갈매기',r:'경상',a:'부산 강서구',lat:35.1700,lng:128.9600,h:36,how:'online',who:'누구나',won:5000,off:[1],rent:1,park:1},
- {id:'c30',s:'강바람언덕',r:'경상',a:'경남 양산시',lat:35.3200,lng:129.0000,h:36,how:'phone',who:'누구나',won:4000,off:[1],rent:1,park:1},
- {id:'c31',s:'대숲길',r:'경상',a:'울산 중구',lat:35.5550,lng:129.3000,h:18,how:'kakao',who:'누구나',won:3000,off:[1],rent:1,park:1},
- {id:'c32',s:'오름길',r:'제주',a:'제주 서귀포시',lat:33.2800,lng:126.5200,h:18,how:'phone',who:'누구나',won:8000,off:[],rent:1,park:1}
+ {id:'c1',s:'시청마루',r:'서울',a:'서울 중구',lat:37.5665,lng:126.9780,h:9,how:['onsite'],who:'all',won:0,off:[1],rent:1,park:0},
+ {id:'c2',s:'솔바람',r:'서울',a:'서울 종로구',lat:37.5698,lng:126.9672,h:18,how:['online'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c3',s:'남산자락',r:'서울',a:'서울 중구',lat:37.5583,lng:126.9830,h:9,how:['online'],who:'all',won:4000,off:[1],rest:['2026-12-01','2027-03-31'],rent:1,park:1},
+ {id:'c4',s:'만리뜰',r:'서울',a:'서울 중구',lat:37.5578,lng:126.9672,h:9,how:['phone'],who:'first',won:2000,off:[0],rent:0,park:0},
+ {id:'c5',s:'돌담길',r:'서울',a:'서울 종로구',lat:37.5698,lng:126.9886,h:9,how:['onsite'],who:'all',won:0,off:[1],opens:'2027-03-15',rent:0,park:0},
+ {id:'c6',s:'동문뜰',r:'서울',a:'서울 동대문구',lat:37.5745,lng:127.0230,h:18,how:['kakao'],who:'only',won:3000,off:[2],rent:1,park:1},
+ {id:'c7',s:'샛강마루',r:'서울',a:'서울 영등포구',lat:37.5270,lng:126.9250,h:18,how:['online','phone'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c8',s:'한강버들',r:'서울',a:'서울 강서구',lat:37.5750,lng:126.8350,h:18,how:['phone','kakao'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c9',s:'물빛둔치',r:'서울',a:'서울 송파구',lat:37.5200,lng:127.0850,h:9,how:['online'],who:'all',won:4000,off:[1],rest:['2026-12-01','2027-03-31'],rent:1,park:1},
+ {id:'c10',s:'은빛나루',r:'서울',a:'서울 광진구',lat:37.5450,lng:127.1050,h:9,how:['kakao','phone'],who:'all',won:3000,off:[1],rent:0,park:1},
+ {id:'c11',s:'솔내음',r:'서울',a:'서울 노원구',lat:37.6550,lng:127.0650,h:18,how:['phone'],who:'first',won:2000,off:[1],rent:1,park:1},
+ {id:'c12',s:'달빛천',r:'서울',a:'서울 구로구',lat:37.4900,lng:126.8650,h:9,how:[],who:'ask',won:0,off:[],ask:1,rent:0,park:0},
+ {id:'c13',s:'늘푸른',r:'경기·인천',a:'경기 고양시',lat:37.6580,lng:126.7700,h:18,how:['online'],who:'all',won:5000,off:[1],rent:1,park:1},
+ {id:'c14',s:'들꽃마루',r:'경기·인천',a:'경기 하남시',lat:37.5450,lng:127.2150,h:36,how:['phone','online','kakao'],who:'first',won:3000,off:[1],rent:1,park:1},
+ {id:'c15',s:'새물결',r:'경기·인천',a:'경기 김포시',lat:37.6200,lng:126.7150,h:18,how:['online'],who:'all',won:4000,off:[1],opens:'2027-03-15',rent:1,park:1},
+ {id:'c16',s:'호수바람',r:'경기·인천',a:'경기 수원시',lat:37.2900,lng:127.0100,h:9,how:['onsite'],who:'only',won:0,off:[1],rent:0,park:1},
+ {id:'c17',s:'해맞이',r:'경기·인천',a:'인천 연수구',lat:37.4000,lng:126.6500,h:18,how:['online'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c18',s:'너른들',r:'경기·인천',a:'경기 양평군',lat:37.4900,lng:127.4900,h:36,how:['online','onsite'],who:'all',won:6000,off:[2],rent:1,park:1},
+ {id:'c19',s:'호반숲',r:'강원',a:'강원 춘천시',lat:37.8800,lng:127.7100,h:36,how:['online'],who:'all',won:5000,off:[1],rest:['2026-12-15','2027-02-28'],rent:1,park:1},
+ {id:'c20',s:'파도소리',r:'강원',a:'강원 강릉시',lat:37.7700,lng:128.9200,h:18,how:['phone'],who:'all',won:5000,off:[1],rent:1,park:1},
+ {id:'c21',s:'대청누리',r:'충청',a:'대전 대덕구',lat:36.4300,lng:127.4500,h:18,how:['phone'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c22',s:'금강나들',r:'충청',a:'충남 공주시',lat:36.4500,lng:127.1200,h:18,how:['onsite'],who:'all',won:0,off:[1],rent:0,park:1},
+ {id:'c23',s:'꽃뫼',r:'충청',a:'충북 청주시',lat:36.6400,lng:127.4700,h:9,how:['onsite'],who:'all',won:0,off:[],rest:['2026-12-21','2027-02-28'],rent:0,park:1},
+ {id:'c24',s:'한옥뜰',r:'전라',a:'전북 전주시',lat:35.8400,lng:127.1100,h:18,how:['kakao'],who:'all',won:3000,off:[1],rent:1,park:1},
+ {id:'c25',s:'가온들',r:'전라',a:'광주 북구',lat:35.2100,lng:126.8700,h:36,how:['online','phone','kakao','onsite'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c26',s:'갯바람',r:'전라',a:'전남 순천시',lat:34.9300,lng:127.5000,h:36,how:['phone'],who:'all',won:5000,off:[2],rent:1,park:1},
+ {id:'c27',s:'낙동나루',r:'경상',a:'대구 달성군',lat:35.8200,lng:128.4600,h:36,how:['online'],who:'all',won:3000,off:[1],rent:1,park:1},
+ {id:'c28',s:'소나무숲',r:'경상',a:'경북 구미시',lat:36.1300,lng:128.3700,h:18,how:['onsite'],who:'all',won:0,off:[1],rent:0,park:1},
+ {id:'c29',s:'갈매기',r:'경상',a:'부산 강서구',lat:35.1700,lng:128.9600,h:36,how:['online'],who:'all',won:5000,off:[1],rent:1,park:1},
+ {id:'c30',s:'강바람언덕',r:'경상',a:'경남 양산시',lat:35.3200,lng:129.0000,h:36,how:['phone','onsite'],who:'all',won:4000,off:[1],rent:1,park:1},
+ {id:'c31',s:'대숲길',r:'경상',a:'울산 중구',lat:35.5550,lng:129.3000,h:18,how:['kakao'],who:'all',won:3000,off:[1],rent:1,park:1},
+ {id:'c32',s:'오름길',r:'제주',a:'제주 서귀포시',lat:33.2800,lng:126.5200,h:18,how:['phone'],who:'all',won:8000,off:[],rent:1,park:1}
 ].map(c=>({...c,n:c.s+' 파크골프장',open:9,close:17}));
 
 const EVENTS = [
@@ -520,7 +524,7 @@ const REGION_AT = {'서울':[37.86,126.75],'경기·인천':[37.18,127.05],'강�
 const REGIONS = Object.keys(REGION_AT);
 const HOW = {
  online:{t:'인터넷 예약',i:'globe',cta:'예약 사이트 열기',st:['아래 파란 버튼을 눌러 예약 사이트로 가요.','가고 싶은 날짜와 시간을 고르고, 함께 칠 사람 수를 적어요.','예약 문자가 오면 끝이에요. 가는 날 신분증을 챙기세요.']},
- phone:{t:'전화 예약',i:'phone',cta:'전화로 예약하기',st:['아래 파란 버튼을 눌러 전화해요. 오전 9시부터 받아요.','가고 싶은 날짜와 시간, 몇 명인지 말해요.','이름과 전화번호를 알려 주면 예약이 끝나요.']},
+ phone:{t:'전화 예약',i:'phone',cta:'전화로 예약하기',st:['아래 파란 버튼을 눌러 전화해요. 오전 9시부터 오후 5시까지 받아요.','가고 싶은 날짜와 시간, 몇 명인지 말해요.','이름과 전화번호를 알려 주면 예약이 끝나요.']},
  kakao:{t:'카카오톡 예약',i:'chat',cta:'카카오톡으로 예약하기',st:['아래 파란 버튼을 눌러 구장 카카오톡을 열어요.','날짜, 시간, 사람 수를 보내요.','“예약됐어요”라는 답장을 받으면 끝이에요.']},
  onsite:{t:'예약 없이 현장 접수',sh:'현장 접수',i:'clip',cta:'가는 길 보기',st:['예약하지 않고 바로 가면 돼요.','입구 관리실에서 이름을 적어요.','적은 순서대로 들어가요. 오전에는 기다릴 수 있어요.']}
 };
@@ -530,6 +534,7 @@ const P = {
  home:'<path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500h13V9.500"/>',
  pin:'<path d="M12 21.500s7-6.300 7-11.700a7 7 0 1 0-14 0c0 5.400 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.500"/>',
  map:'<path d="M9 4 3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/>',
+ lock:'<rect x="5" y="10.500" width="14" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/>',
  share:'<path d="M12 15V3.500M8 7l4-3.700L16 7M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500"/>',
  bus:'<rect x="4.500" y="3.500" width="15" height="14.500" rx="3"/><path d="M4.500 11.500h15M7.500 18v2.500M16.500 18v2.500M8.200 14.800h.01M15.800 14.800h.01"/>',
  car:'<path d="M4 17v-4.800l1.900-5a2 2 0 0 1 1.900-1.300h8.400a2 2 0 0 1 1.900 1.300l1.900 5V17a.8.8 0 0 1-.8.8H4.800A.8.8 0 0 1 4 17zM4.300 12h15.400M6.500 17.800v1.900M17.500 17.800v1.900M7.500 14.900h.01M16.500 14.900h.01"/>',
@@ -610,6 +615,19 @@ function state(c){
  if(t>=c.close){const n=closed(c,add(d,1));return {k:'shut',t:'오늘 끝',s:n?`${oc(c.close)}에 끝났어요. 내일은 쉬어요.`:`내일 ${oc(c.open)}에 다시 열어요.`,b:n?'내일은 쉬어요':`내일 ${oc(c.open)}에 열어요`}}
  return {k:'open',t:'지금 열림',s:`오늘 ${oc(c.close)}까지 해요.`,b:`${oc(c.close)}까지`};
 }
+/* ── 예약 방법과 이용 대상 ── S.trial 은 수정 도구에서 바꿔 본 값입니다 */
+const SHORT={online:'인터넷',phone:'전화',kakao:'카카오톡',onsite:'현장'};
+const hows=c=>S.trial[c.id]?.how||c.how, whoOf=c=>S.trial[c.id]?.who||c.who;
+const howText=c=>{const h=hows(c);return !h.length?'예약 방법 확인 중':h.length===1?HOW[h[0]].sh||HOW[h[0]].t:h.length>2?`${SHORT[h[0]]} 외 ${h.length-1}가지 방법`:h.includes('onsite')?`${SHORT[h.find(x=>x!=='onsite')]} 예약 · 현장 접수`:`${SHORT[h[0]]} · ${SHORT[h[1]]} 예약`};
+// 다음에 문 여는 때: '내일 오전 9시'
+const nextOpen=c=>{const t=today();for(let n=hour()<c.open?0:1;n<200;n++){const d=add(t,n);if(!closed(c,d))return `${n===0?'오늘':n===1?'내일':mdw(d)} ${oc(c.open)}`}return oc(c.open)};
+const canNow=(c,h)=>{const t=hour(),on=!closed(c,today())&&t>=c.open&&t<c.close;
+ return h==='online'?{ok:true,s:'지금 바로 예약할 수 있어요'}:h==='kakao'?{ok:true,s:on?'지금 보내면 답장을 받아요':`지금 보내면 ${nextOpen(c)}부터 답장해요`}:on?{ok:true,s:h==='phone'?`오늘 ${oc(c.close)}까지 전화를 받아요`:`오늘 ${oc(c.close)}까지 접수해요`}:{ok:false,s:h==='phone'?`${nextOpen(c)}부터 전화할 수 있어요`:`${nextOpen(c)}부터 접수해요`}};
+// 고를 수 있는 방법: 지금 되는 것 먼저, 그다음 구장이 권하는 순서. 현장 접수는 다른 방법이 있으면 따로 안내합니다
+const choices=c=>{const h=hows(c),b=h.filter(x=>x!=='onsite'),l=b.length?b:h;return [...l].sort((a,z)=>canNow(c,z).ok-canNow(c,a).ok)};
+const chosen=c=>{const l=choices(c);return l.includes(S.pick[c.id])?S.pick[c.id]:l[0]};
+const town=c=>c.a.split(' ')[1];
+const WHO={all:{t:'누구나',i:'user',s:()=>'다른 지역에 살아도 이용할 수 있어요.'},first:{t:'관내 우선',i:'user',s:c=>`${town(c)} 주민이 먼저 예약해요. 다른 지역 주민은 남은 자리를 이용할 수 있어요.`},only:{t:'관내 전용',i:'lock',s:c=>`${town(c)} 주민만 이용할 수 있어요.`},ask:{t:'이용 대상 확인 중',i:'user',s:()=>'이용 대상을 확인하고 있어요. 전화로 먼저 물어보세요.'}};
 function evState(e){
  const t=today(),end=e.d[e.d.length-1];
  if(t>end) return {k:'past',cl:'s-shut',t:'지난 대회',s:'이미 끝난 대회예요.'};
@@ -627,10 +645,10 @@ const nextBook=()=>{const t=today(),d=D(t);if(d.getDate()>=15)d.setMonth(d.getMo
 
 /* ═════════ E. 상태 저장소 ═════════ */
 const LS='parkgolf-draft';
-const S={hash:'',dong:DONGS[0],q:'',time:'day',f:{open:false,how:[],who:false,free:false,holes:[],rent:false,park:false},sort:'near',
+const S={trial:{},pick:{},known:false,hash:'',dong:DONGS[0],q:'',time:'day',f:{open:false,how:[],who:false,free:false,holes:[],rent:false,park:false},sort:'near',
  ym:today().slice(0,7),day:null,wx:'sun',half:false,evR:'전체',evS:'전체',wd:0,saved:['c2'],alerts:{e3:{on:['end','eve'],way:'카카오톡'}},regions:[],calls:[],login:false,
  look:{p:'blue',k:1,r:1,map:'simple',mo:1,ph:'photo'},ph:{},mine:{},root:'home',stack:[],out:null,tr:null,beat:null,edits:{},editing:false,panel:false,sheet:null,toast:'',vis:null,go:{n:0}};
-const KEEP=['dong','saved','alerts','regions','calls','look','edits'];
+const KEEP=['known','dong','saved','alerts','regions','calls','look','edits'];
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');KEEP.forEach(k=>k in o&&(S[k]=o[k]))}catch{}
 if(![1,1.18,1.3].includes(S.look.k))S.look={...S.look,k:1};
 let ver=0;const subs=new Set();
@@ -660,7 +678,7 @@ const copyLink=async(c,el)=>{let ok=false;try{await navigator.clipboard.writeTex
 /* 상세 화면에서 지도로: 그 구장을 가운데 두고 말풍선을 엽니다. 조건 때문에 안 보이는 구장이면 조건을 풉니다 */
 const showOnMap=c=>{set({q:'',half:false,go:{lat:c.lat,lng:c.lng,zoom:15,id:c.id,n:S.go.n+1}});if(!found().some(x=>x.id===c.id))set({f:F0});go('map')};
 const like=c=>{const on=S.saved.includes(c.id);set({saved:flip(S.saved,c.id),beat:on?null:c.id});toast(on?'내 구장에서 뺐어요':'내 구장에 담았어요')};
-const setDong=d=>{const n=Math.min(...COURTS.map(c=>dist(d,c)));set({dong:d,sheet:null,go:{lat:d.lat,lng:d.lng,zoom:n<1.5?14:n<5?12:n<15?11:9,n:S.go.n+1}})};
+const setDong=d=>{const n=Math.min(...COURTS.map(c=>dist(d,c)));set({dong:d,known:true,sheet:null,go:{lat:d.lat,lng:d.lng,zoom:n<1.5?14:n<5?12:n<15?11:9,n:S.go.n+1}})};
 const LOOK={blue:['#3182f6','#1b64da','#e8f3ff','파랑 (토스 기본)'],teal:['#0c8585','#076565','#edf8f8','청록'],purple:['#9128b4','#73228e','#f9f0fc','보라'],orange:['#d95300','#a83e00','#fff3e0','주황'],ink:['#333d4b','#191f28','#f2f4f6','먹색']};
 
 /* ═════════ E-1. 움직임 도구 ═════════ */
@@ -743,7 +761,7 @@ function NaverMap({items,look,fit}){
  // 동네를 바꾸면 지도도 따라갑니다
  useEffect(()=>{const g=S.go;if(!g.lat||g.n===goDone)return;goDone=g.n;want.current=g.id||null;VIEW={lat:g.lat,lng:g.lng,zoom:g.zoom};if(map.current){const N=naver.maps;info.current.close();map.current.setZoom(g.zoom);map.current.setCenter(new N.LatLng(g.lat,g.lng));if(g.id){const t=setTimeout(openWant,420);return()=>clearTimeout(t)}}},[S.go.n]);
  // 확대 정도에 따라 말풍선 → 동그라미 → 지역 묶음으로 단순하게
- const mode=zoom>=13?'pin':zoom>=10?'dot':'clu', sig=items.map(c=>c.id+state(c).t).join();
+ const mode=zoom>=13?'pin':zoom>=10?'dot':'clu', sig=items.map(c=>c.id+state(c).t+hows(c)+whoOf(c)).join();
  useEffect(()=>{
   if(st!=='ok'||!map.current)return;const N=naver.maps,m=map.current;
   marks.current.forEach(k=>k.setMap(null));info.current.close();opens.current={};
@@ -761,11 +779,11 @@ function NaverMap({items,look,fit}){
    const el=mode==='pin'?`<div class="pin ${s.k}" style="width:${w}px"><i>${svg(ICON[s.k])}${s.t}</i><b>${c.s}<small>${c.h}홀</small></b></div>`:`<div class="dot ${s.k}">${svg(ICON[s.k])}</div>`;
    const open=k=>{
     const d=document.createElement('div');d.className='iw';d.onclick=e=>e.stopPropagation();
-    d.innerHTML=`<span class="badge s-${s.k}">${svg(ICON[s.k])}${s.t}</span><strong>${c.n}</strong><span>${s.s}</span><div class="iwb"><button class="btn">${c.how==='onsite'?'이용 방법':'예약 방법'}</button><button class="btn weak">${svg('pin')}가는 길</button></div>`;
+    const w=whoOf(c);d.innerHTML=`<span class="bdg"><span class="badge s-${s.k}">${svg(ICON[s.k])}${s.t}</span><span class="badge w-${w}">${svg(WHO[w].i)}${WHO[w].t}</span></span><strong>${c.n}</strong><span>${s.s}</span><span>${howText(c)}</span><div class="iwb"><button class="btn">${hows(c).join()==='onsite'?'이용 방법':'예약 방법'}</button><button class="btn weak">${svg('pin')}가는 길</button></div>`;
     const[b1,b2]=d.querySelectorAll('button');b1.onclick=()=>go('court-'+c.id);b2.onclick=()=>set({sheet:{t:'go',c}});
     info.current.setContent(d);info.current.open(m,k);pick(k);buzz();if(S.half)set({half:false});
     // 정보창이 위쪽 검색창에 가리지 않게, 누른 핀을 지도 아래쪽으로 옮깁니다
-    const px=Math.max(24,266-box.current.clientHeight/2),up=px*156543*Math.cos(c.lat*Math.PI/180)/2**m.getZoom()/111320;
+    const px=Math.max(24,290-box.current.clientHeight/2),up=px*156543*Math.cos(c.lat*Math.PI/180)/2**m.getZoom()/111320;
     // 좁은 화면에서는 말풍선이 확대 버튼과 겹치지 않게 조금 왼쪽에 둡니다
     const side=Math.max(0,186-box.current.clientWidth/2)*360/(256*2**m.getZoom());m.panTo(new N.LatLng(c.lat+up,c.lng+side));
    };
@@ -786,13 +804,13 @@ function NaverMap({items,look,fit}){
    <code>${'지금 주소: '+location.origin}</code>
    <p>${st==='auth'?'네이버 클라우드 콘솔의 Web 서비스 URL에 이 주소를 포트 번호 없이 등록해 주세요.':window.claude?'claude.ai 안에서는 외부 지도가 열리지 않아요. 네이버에 등록한 주소에서 열면 보여요.':'네이버 지도 스크립트가 막혀 있거나 인터넷이 끊겼어요.'}</p>
    <button class="btn weak" onClick=${()=>go('list')}>목록으로 보기</button></div>`}
-  ${st==='ok'&&html`<div class="zoom"><button aria-label="크게 보기" onClick=${()=>zo(1)}><${I} n="plus"/></button><button aria-label="작게 보기" onClick=${()=>zo(-1)}><${I} n="minus"/></button><button aria-label="내 위치로" onClick=${locate}><${I} n="aim"/></button></div>`}
+  ${st==='ok'&&html`<div class="zoom"><button aria-label="크게 보기" onClick=${()=>zo(1)}><${I} n="plus"/></button><button aria-label="작게 보기" onClick=${()=>zo(-1)}><${I} n="minus"/></button><button class="near" onClick=${locate}><${I} n="aim"/><span>내 주변</span></button></div>`}
  </div>`;
 }
 function locate(){
  const no=()=>{set({sheet:{t:'dong',msg:'위치를 확인하지 못했어요. 동네를 직접 골라 주세요.'}})};
  if(!navigator.geolocation)return no();
- navigator.geolocation.getCurrentPosition(p=>{const me={lat:p.coords.latitude,lng:p.coords.longitude};const d=[...DONGS].sort((a,b)=>dist(me,a)-dist(me,b))[0];setDong({...me,n:d.n});if(S.hash==='start')go('home');toast('내 위치를 찾았어요')},no,{timeout:8000});
+ toast('내 위치를 찾고 있어요');navigator.geolocation.getCurrentPosition(p=>{const me={lat:p.coords.latitude,lng:p.coords.longitude};const d=[...DONGS].sort((a,b)=>dist(me,a)-dist(me,b))[0];setDong({...me,n:d.n});set({sort:'near'});toast('내 주변 구장을 보여드릴게요')},no,{timeout:8000});
 }
 
 /* ═════════ G. 작은 부품 ═════════ */
@@ -847,30 +865,23 @@ async function loadPhotos(){
   if(n)try{localStorage.setItem(LP,JSON.stringify({at:Date.now(),ph}))}catch{}
  }catch(e){set({phMsg:`예시 사진을 불러오지 못했어요. (${e.message})`})}
 }
-const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><${Pic} c=${c} off=${s.k!=='open'}/><span class="m"><${Stat} s=${s}/><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span></button>`};
+const Who=({c})=>{const w=WHO[whoOf(c)];return html`<${Badge} c=${'w-'+whoOf(c)} i=${w.i}>${w.t}</${Badge}>`};
+const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><${Pic} c=${c} off=${s.k!=='open'}/><span class="m"><span class="bdg"><${Stat} s=${s}/><${Who} c=${c}/></span><strong>${c.n}</strong><span class="sub">${`${S.known?km(c.km)+' · ':''}${c.h}홀 · ${won(c.won)}`}</span><span class="sub">${`${howText(c)} · ${s.b}`}</span></span></button>`};
 const When=({d})=>html`<span class="when"><span>${D(d).getMonth()+1+'월'}</span><b>${D(d).getDate()}</b><span>${WD[D(d).getDay()]}</span></span>`;
 const Ev=({e})=>{const s=evState(e);return html`<button class="ev" data-k=${e.id} onClick=${()=>go('event-'+e.id)}><${When} d=${e.d[0]}/><span class="m"><strong>${e.n}</strong><span class="sub">${court(e.c).a+' · '+court(e.c).s}</span><span class="st"><${Badge} c=${s.cl}>${s.t}</${Badge}>${s.b&&html`<span>${s.b}</span>`}</span></span></button>`};
+const Spon=({box})=>html`<p class=${'spon'+(box?' box':'')}>아브라함 파크골프의 후원으로 운영됩니다</p>`;
 const More=({fn,children})=>html`<button class="more" onClick=${fn}><span>${children}</span><${I} n="right"/></button>`;
 
 const Opt=({on,fn,t,d})=>html`<button class="opt" role="checkbox" aria-checked=${on} onClick=${fn}><span><${I} n="check"/></span><div><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</div></button>`;
 function found(f=S.f){
  const q=S.q.replace(/\s/g,'');
- const l=COURTS.map(c=>({...c,km:dist(S.dong,c)})).filter(c=>(!q||(c.n+c.a+c.r).replace(/\s/g,'').includes(q))&&(!f.open||state(c).k==='open')&&(!f.how.length||f.how.includes(c.how))&&(!f.who||c.who==='누구나')&&(!f.free||!c.won)&&(!f.holes.length||f.holes.includes(c.h>=27?27:c.h))&&(!f.rent||c.rent)&&(!f.park||c.park));
+ const l=COURTS.map(c=>({...c,km:dist(S.dong,c)})).filter(c=>(!q||(c.n+c.a+c.r).replace(/\s/g,'').includes(q))&&(!f.open||state(c).k==='open')&&(!f.how.length||f.how.some(h=>hows(c).includes(h)))&&(!f.who||['all','first'].includes(whoOf(c)))&&(!f.free||!c.won)&&(!f.holes.length||f.holes.includes(c.h>=27?27:c.h))&&(!f.rent||c.rent)&&(!f.park||c.park));
  return l.sort((a,b)=>S.sort==='name'?a.n.localeCompare(b.n,'ko'):a.km-b.km);
 }
 const fcount=()=>{const f=S.f;return f.how.length+f.holes.length+[f.who,f.free,f.rent,f.park].filter(Boolean).length};
 const F0={open:false,how:[],who:false,free:false,holes:[],rent:false,park:false};
 
 /* ═════════ H. 화면 ═════════ */
-const Art=()=>html`<svg class="art" viewBox="0 0 400 190" aria-hidden="true">
- <circle cx="318" cy="52" r="20" fill="#ffefbf"/>
- <path d="M0 122c50-34 96-34 150-8s120 6 160-16 70-10 90-2v94H0z" fill="#f0faf6"/>
- <path d="M0 150c60-30 130-22 200-6s140 4 200-14v60H0z" fill="#dcf5ea"/>
- <path d="M130 190c0-20 56-34 126-34s126 14 126 34z" fill="#c4eedb"/>
- <ellipse cx="278" cy="170" rx="11" ry="3.500" fill="#76bfa0"/>
- <path d="M278 170V98" stroke="#b0b8c1" stroke-width="3" stroke-linecap="round"/><path d="M279.500 98.500l36 12-36 12z" fill="#fb8890"/>
- <ellipse cx="203" cy="179" rx="10" ry="2.800" fill="#a5dcc3"/><circle cx="203" cy="170" r="9" fill="#fff" stroke="#d1d6db"/>
-</svg>`;
 
 function Home(){
  const[wkBox,wkTh]=useThumb(S.wd);
@@ -878,19 +889,19 @@ function Home(){
  const WE=weather(),wn=WE[0],evs=EVENTS.filter(e=>['now','hurry'].includes(evState(e).k)),w=WE[S.wd],wd=add(today(),S.wd),night=hour()>=17||hour()<6;
  const word={sun:'맑아요',cloud:'구름이 껴요',rain:'비가 와요',snow:'눈이 와요'};
  const ok=x=>x[0]!=='rain'&&x[0]!=='snow';
- return html`<${Fragment}><header class="hd"><div class="bar"><button class="loc" onClick=${()=>set({sheet:{t:'dong'}})}><span>${S.dong.n}</span><${I} n="down"/></button><button class="ib" aria-label="받을 알림" onClick=${()=>go('alerts')}><${I} n="bell"/></button></div>
-  <div class="today"><div><h1>${night?'오늘은 끝났어요. 내일 갈 곳을 찾아볼까요?':ok(wn)?'오늘은 파크골프 치기 괜찮은 날이에요':'오늘은 쉬는 게 좋겠어요'}</h1><p class="sub">${night?`내일 낮 ${WE[1][1]}도, ${word[WE[1][0]]}`:`낮 ${wn[1]}도, ${word[wn[0]]}`}</p></div><${WxBig} key=${night?'moon':wn[0]} n=${night?'moon':wn[0]}/></div></header>
+ return html`<${Fragment}><header class="hd"><div class="bar"><button class="loc" onClick=${()=>set({sheet:{t:'dong'}})}><span>${S.known?S.dong.n:'동네 고르기'}</span><${I} n="down"/></button><button class="ib" aria-label="받을 알림" onClick=${()=>go('alerts')}><${I} n="bell"/></button></div>
+  <div class="today"><div><h1>${night?'오늘은 끝났어요. 내일 갈 곳을 찾아볼까요?':ok(wn)?'오늘은 파크골프 치기 괜찮은 날이에요':'오늘은 쉬는 게 좋겠어요'}</h1><p class="sub">${(S.known?'':'서울 기준 ')+(night?`내일 낮 ${WE[1][1]}도, ${word[WE[1][0]]}`:`낮 ${wn[1]}도, ${word[wn[0]]}`)}</p></div><${WxBig} key=${night?'moon':wn[0]} n=${night?'moon':wn[0]}/></div></header>
  <button class="find" onClick=${()=>{go('list');setTimeout(()=>document.getElementById('q')?.focus(),80)}}><${I} n="search"/><span>구장 이름이나 동네로 찾기</span></button>
- <section class="card"><h2>지금 열린 가까운 구장</h2>
+ ${!S.known?html`<section class="card pad"><h2>가까운 구장을 보여드릴까요?</h2><p class="sub">내 위치는 이 휴대폰에서만 써요.</p><div class="first"><button class="btn" onClick=${locate}><${I} n="aim"/><span>내 주변 보기</span></button><button class="btn grey" onClick=${()=>set({sheet:{t:'dong'}})}>동네 고르기</button></div></section>`:html`<section class="card"><h2>지금 열린 가까운 구장</h2>
   ${near.map(c=>html`<${Court} key=${c.id} c=${c}/>`)}
   ${!near.length&&html`<div class="empty"><b>지금 열린 구장이 없어요</b><span>대부분 오전 9시에 열어요.</span></div>`}
-  <${More} fn=${()=>go('map')}>지도에서 구장 보기</${More}></section>
+  <${More} fn=${()=>go('map')}>지도에서 구장 보기</${More}></section>`}
  <section class="card"><h2>지금 접수하는 대회</h2>${evs.slice(0,3).map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}${!evs.length&&html`<div class="empty"><b>접수 중인 대회가 없어요</b><span>다음 대회 일정을 달력에서 볼 수 있어요.</span></div>`}
   <${More} fn=${()=>go('calendar')}>대회 달력 보기</${More}></section>
  <section class="card"><h2>이번 주 날씨</h2><p class="sub">${S.dong.n+' 기준'}</p>
   <div class="week" ref=${wkBox}>${wkTh}${WE.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
   <div class="wday swap" key=${S.wd}><b>${`${mdw(wd)} · ${ok(w)?'나가기 괜찮아요':'쉬는 게 좋아요'}`}</b><p class="sub">${`아침 ${w[2]}도, 낮 ${w[1]}도 · ${w[0]==='snow'?'눈':'비'} 올 확률 ${w[3]}%`}</p></div></section>
- <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p></${Fragment}>`;
+ <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p><${Spon} box/></${Fragment}>`;
 }
 
 /* 지도 위 목록 서랍: 접힘(peek) · 반(half) · 펼침(full). 끌거나, 손잡이를 누르거나, 휠로 움직입니다.
@@ -939,20 +950,24 @@ function Find({view}){
 }
 
 function CourtPage({c}){
- const s=state(c),H=HOW[c.how],on=S.saved.includes(c.id),ev=EVENTS.filter(e=>e.c===c.id&&evState(e).k!=='past');
+ const s=state(c),hl=choices(c),hw=chosen(c),H=HOW[hw]||{i:'phone',cta:'전화로 물어보기'},wh=whoOf(c),on=S.saved.includes(c.id),ev=EVENTS.filter(e=>e.c===c.id&&evState(e).k!=='past');
  const no=s.k==='rest'||s.k==='soon',called=S.calls.includes(c.id),book=nextBook();
- const act=()=>set({sheet:{t:c.how==='onsite'?'go':'act',c}});
+ const act=()=>set({sheet:{t:hw==='onsite'?'go':'act',c,how:hw||'phone'}});
  const re=()=>{set({calls:flip(S.calls,c.id)});toast(called?'알림을 껐어요':'문 여는 날 알려드릴게요')};
  return html`<${Fragment}><${Top} t=${c.n} lz right=${html`<${Fragment}><button class="ib" aria-label="지도에서 보기" title="지도에서 보기" onClick=${()=>showOnMap(c)}><${I} n="map"/></button><button class="ib" aria-label="공유하기" title="공유하기" onClick=${()=>share(c)}><${I} n="share"/></button><button class=${'ib'+(on?' on':'')+(on&&S.beat===c.id?' beat':'')} aria-pressed=${on} aria-label="내 구장에 담기" title="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button></${Fragment}>`}/>
- <div class="screen" data-scroll><${Pic} c=${c} cls="dpic"/><div class="dh"><h1 tabindex="-1">${c.n}</h1><div class="dhr"><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span>${(no||c.how!=='onsite')&&html`<button class="way" onClick=${()=>set({sheet:{t:'go',c}})}><${I} n="pin"/><span>가는 길</span></button>`}</div></div>
+ <div class="screen" data-scroll><${Pic} c=${c} cls="dpic"/><div class="dh"><h1 tabindex="-1">${c.n}</h1><div class="dhr"><span class="sub">${c.a+(S.known?` · 여기서 ${km(dist(S.dong,c))}`:'')}</span>${(no||hw!=='onsite')&&html`<button class="way" onClick=${()=>set({sheet:{t:'go',c}})}><${I} n="pin"/><span>가는 길</span></button>`}</div><div class="whol"><${Who} c=${c}/><span>${WHO[wh].s(c)}</span></div></div>
   <div class=${'state s-'+s.k}><${I} n=${ICON[s.k]}/><b>${s.t}</b><span>${s.s}</span></div>
-  <section class="sec"><h2>${no?'문을 열면 이렇게 이용해요':'이렇게 이용해요'}</h2><div class="method"><span><${I} n=${H.i}/></span><b>${H.t}</b></div><ol class="steps" data-see>${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
-   ${c.how==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}><${Swap} t=${called?'알림 끄기':'알림 받기'}/></button></div>`}</section>
-  <section class="sec"><h2>가기 전에 확인하세요</h2><dl class="info">${[['이용 요금',won(c.won)+(c.won?' (18홀 1회)':'')],['운영 시간',`${oc(c.open)} ~ ${oc(c.close)}`],['쉬는 날',c.off.length?`매주 ${c.off.map(x=>WD[x]).join(', ')}요일`:'없음'],['이용 대상',c.who==='누구나'?'누구나 이용할 수 있어요':`${c.who} 이용해요`],['코스',`${c.h}홀`],['장비 빌리기',c.rent?'채와 공을 빌려줘요':'직접 가져가야 해요'],['주차',c.park?'할 수 있어요':'주차장이 없어요']].map(([a,b])=>html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl></section>
+  <section class="sec">${!hw?html`<h2>예약 방법을 확인하고 있어요</h2><p class="sub">가기 전에 전화로 먼저 물어보세요.</p>`:html`<h2>${no?'문을 열면 이렇게 이용해요':hl.length>1?'예약 방법을 골라 주세요':'이렇게 이용해요'}</h2>
+   ${hl.length>1?html`<div class="picks" role="radiogroup" aria-label="예약 방법">${hl.map(h=>{const k=canNow(c,h);return html`<button key=${h} role="radio" aria-checked=${h===hw} onClick=${()=>{buzz();set({pick:{...S.pick,[c.id]:h}})}}><span class="ic"><${I} n=${HOW[h].i}/></span><span><b>${HOW[h].t}</b>${!no&&html`<span class="sub">${k.s}</span>`}</span>${!no&&k.ok&&html`<em>지금 가능</em>`}</button>`})}</div>`
+   :html`<div class="method"><span><${I} n=${H.i}/></span><div><b>${H.t}</b>${!no&&html`<p class="sub">${canNow(c,hw).s}</p>`}</div></div>`}
+   <ol class="steps" key=${hw} data-see data-seen="1">${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
+   ${hw!=='onsite'&&hows(c).includes('onsite')&&html`<div class="tip"><span>예약하지 못했어도 현장에서 접수할 수 있어요. 자리가 없으면 기다려요.</span></div>`}`}
+   ${hw==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}><${Swap} t=${called?'알림 끄기':'알림 받기'}/></button></div>`}</section>
+  <section class="sec"><h2>가기 전에 확인하세요</h2><dl class="info">${[['이용 요금',won(c.won)+(c.won?' (18홀 1회)':'')],['운영 시간',`${oc(c.open)} ~ ${oc(c.close)}`],['쉬는 날',c.off.length?`매주 ${c.off.map(x=>WD[x]).join(', ')}요일`:'없음'],['이용 대상',WHO[wh].s(c)],['코스',`${c.h}홀`],['장비 빌리기',c.rent?'채와 공을 빌려줘요':'직접 가져가야 해요'],['주차',c.park?'할 수 있어요':'주차장이 없어요']].map(([a,b])=>html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl></section>
   <section class="sec"><h2>이 시간이 한가해요</h2><ul class="busy" data-see>${[['오전 9~12시',92,'붐벼요'],['오후 12~3시',58,'보통'],['오후 3~5시',28,'한가해요']].map(([a,w,t],n)=>html`<li key=${a} class=${n===2?'best':''}><span>${a}</span><i style=${{'--w':w+'%'}}/><b>${t}</b></li>`)}</ul></section>
   ${ev.length>0&&html`<section class="sec"><h2>여기서 열리는 대회</h2>${ev.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</section>`}
   <p class="note">${`${md(add(today(),-1))}에 전화로 확인한 정보라고 가정한 예시예요.`}${sampleOf(c)&&html`<br/><span>${'예시 사진: '+sampleOf(c).by+' · '+sampleOf(c).lic+' · '}</span><a href=${sampleOf(c).url} target="_blank" rel="noopener">위키미디어 공용</a>`}</p></div>
- <div class="cta"><button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><${Swap} t=${called?'알림 받는 중':'문 열면 알려 주세요'}/></button>`:html`<button class="btn" onClick=${act}><${I} n=${c.how==='onsite'?'pin':H.i}/><span>${H.cta}</span></button>`}</div></${Fragment}>`;
+ ${wh==='only'&&html`<p class="only"><${I} n="lock"/><span>${WHO.only.s(c)}</span></p>`}<div class="cta">${hw&&(hw!=='phone'||no)&&html`<button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>`}${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><${Swap} t=${called?'알림 받는 중':'문 열면 알려 주세요'}/></button>`:html`<button class="btn" onClick=${act}><${I} n=${hw==='onsite'?'pin':H.i}/><span>${H.cta}</span></button>`}</div></${Fragment}>`;
 }
 
 function Events({view}){
@@ -971,7 +986,7 @@ function Events({view}){
   ${groups.map(([k,g])=>html`<${Fragment} key=${view==='events'?k:'cal'}>${view==='events'&&html`<div class="lh"><h2>${`${+k.slice(0,4)}년 ${+k.slice(5)}월`}</h2></div>`}<${Rows} sig=${g.map(e=>e.id).join()}>${g.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</${Rows}></${Fragment}>`)}
   ${!l.length&&html`<div class="empty"><b>${view==='calendar'?'이 달에는 대회가 없어요':'조건에 맞는 대회가 없어요'}</b>${view==='calendar'?html`<button class="btn weak" onClick=${()=>mv(1)}>다음 달 보기</button>`:html`<button class="btn weak" onClick=${()=>set({evR:'전체',evS:'전체'})}>모두 보기</button>`}</div>`}
   <button class="sign" onClick=${()=>set({sheet:{t:'region'}})}><span><${I} n="bell"/></span><div><b>${S.regions.length?'새 대회 알림 받는 중':'새 대회가 나오면 알려드려요'}</b><p class="sub">${S.regions.length?S.regions.join(', '):'지역을 골라 두면 돼요'}</p></div><${I} n="right"/></button>
-  <p class="note">날짜는 대회가 열리는 날이에요. 모두 예시예요.</p></div></${Fragment}>`;
+  <p class="note">날짜는 대회가 열리는 날이에요. 모두 예시예요.</p><${Spon}/></div></${Fragment}>`;
 }
 
 function EventPage({e}){
@@ -1007,9 +1022,8 @@ function Me(){
  <section class="card pad"><h2>글자 크기</h2><div style=${{marginTop:12}}><${Seg} v=${S.look.k} fn=${k=>set({look:{...S.look,k}})} o=${[[1,'기본'],[1.18,'크게'],[1.3,'더 크게']]}/></div></section>
  <section class="card"><h2>알림</h2><button class="set" onClick=${()=>go('alerts')}><span>${`받을 알림 ${due().length}개`}</span><${I} n="right"/></button><button class="set" onClick=${()=>set({sheet:{t:'region'}})}><span>새 대회 알림 지역</span><${I} n="right"/></button></section>
  <section class="card"><h2>도움말</h2><button class="set" onClick=${()=>set({sheet:{t:'credit'}})}><span>사진 출처</span><${I} n="right"/></button>${['잘못된 구장 정보 알려 주기','문의하기','개인정보 처리방침'].map(t=>html`<button key=${t} class="set" onClick=${()=>toast('초안에서는 아직 연결하지 않았어요')}><span>${t}</span><${I} n="right"/></button>`)}</section>
- <button class="sign" style=${{marginBottom:24}} onClick=${()=>set({panel:true})}><span><${I} n="tune"/></span><div><b>초안 수정 도구</b><p class="sub">문구, 색, 화면 이동</p></div><${I} n="right"/></button></${Fragment}>`;
+ <button class="sign" style=${{marginBottom:24}} onClick=${()=>set({panel:true})}><span><${I} n="tune"/></span><div><b>초안 수정 도구</b><p class="sub">문구, 색, 화면 이동</p></div><${I} n="right"/></button><${Spon}/></${Fragment}>`;
 }
-const Start=()=>html`<div class="start"><div class="tx"><h1 tabindex="-1">가까운 파크골프장부터 보여드릴게요</h1><p>지금 열었는지, 어떻게 예약하는지 한눈에 볼 수 있어요. 내 위치는 저장하지 않아요.</p></div><${Art}/><div class="bt"><button class="btn" onClick=${locate}><${I} n="aim"/><span>내 위치로 찾기</span></button><button class="btn grey" onClick=${()=>set({sheet:{t:'dong',home:1}})}>동네 직접 고르기</button></div></div>`;
 
 /* ═════════ I. 아래에서 올라오는 시트 ═════════ */
 function Sheet(){
@@ -1034,7 +1048,7 @@ function Sheet(){
   b=html`<h2>${s.msg||'어느 동네에서 찾을까요?'}</h2><label class="sbox" style=${{display:'flex'}}><${I} n="search"/><input id="dq" type="search" placeholder="동네 이름 (예: 송파)" value=${q} onInput=${e=>setQ(e.target.value)}/></label><div>${l.map(d=>html`<button key=${d.n} class="set" onClick=${()=>{setDong(d);if(s.home)go('home')}}><span style=${{fontWeight:d.n===S.dong.n?700:500}}>${d.n}</span>${d.n===S.dong.n&&html`<${I} n="check"/>`}</button>`)}${!l.length&&html`<p class="empty">찾는 동네가 없어요. 시나 구 이름으로 다시 찾아 보세요.</p>`}</div>`;
  }else if(s.t==='filter'&&tmp?.how){
   const T=(k,v)=>setTmp({...tmp,[k]:Array.isArray(tmp[k])?flip(tmp[k],v):!tmp[k]});
-  b=html`<h2>어떤 구장을 찾으세요?</h2><h3>이용 방법</h3><div class="wrap">${Object.entries(HOW).map(([k,x])=>html`<${Chip} key=${k} on=${tmp.how.includes(k)} fn=${()=>T('how',k)}><${I} n=${x.i}/><span>${k==='onsite'?'현장 접수':x.t}</span></${Chip}>`)}</div><h3>코스 크기</h3><div class="wrap">${[[9,'9홀'],[18,'18홀'],[27,'27홀 이상']].map(([v,t])=>html`<${Chip} key=${v} on=${tmp.holes.includes(v)} fn=${()=>T('holes',v)}>${t}</${Chip}>`)}</div><h3>그 밖에</h3><div class="wrap">${[['who','누구나 이용'],['free','무료'],['rent','장비 빌려줌'],['park','주차 가능']].map(([k,t])=>html`<${Chip} key=${k} on=${tmp[k]} fn=${()=>T(k)}>${t}</${Chip}>`)}</div><div class="two"><button class="btn grey" onClick=${()=>setTmp({...F0,open:tmp.open})}>지우기</button><button class="btn" onClick=${()=>set({f:tmp,sheet:null})}><${Num} v=${found(tmp).length}/><span style=${{marginLeft:-6}}>곳 보기</span></button></div>`;
+  b=html`<h2>어떤 구장을 찾으세요?</h2><h3>이용 방법</h3><div class="wrap">${Object.entries(HOW).map(([k,x])=>html`<${Chip} key=${k} on=${tmp.how.includes(k)} fn=${()=>T('how',k)}><${I} n=${x.i}/><span>${k==='onsite'?'현장 접수':x.t}</span></${Chip}>`)}</div><h3>코스 크기</h3><div class="wrap">${[[9,'9홀'],[18,'18홀'],[27,'27홀 이상']].map(([v,t])=>html`<${Chip} key=${v} on=${tmp.holes.includes(v)} fn=${()=>T('holes',v)}>${t}</${Chip}>`)}</div><h3>그 밖에</h3><div class="wrap">${[['who','다른 지역 주민도 가능'],['free','무료'],['rent','장비 빌려줌'],['park','주차 가능']].map(([k,t])=>html`<${Chip} key=${k} on=${tmp[k]} fn=${()=>T(k)}>${t}</${Chip}>`)}</div><div class="two"><button class="btn grey" onClick=${()=>setTmp({...F0,open:tmp.open})}>지우기</button><button class="btn" onClick=${()=>set({f:tmp,sheet:null})}><${Num} v=${found(tmp).length}/><span style=${{marginLeft:-6}}>곳 보기</span></button></div>`;
  }else if(s.t==='alert'&&tmp?.on){
   const e=s.e,ks=Object.keys(ALERT).filter(k=>({start:e.ap[0],end:add(e.ap[1],-3),eve:add(e.d[0],-1)})[k]>=today());
   b=html`<h2>언제 알려드릴까요?</h2><p class="sub">${e.n}</p><div>${ks.map(k=>html`<${Opt} key=${k} on=${tmp.on.includes(k)} fn=${()=>setTmp({...tmp,on:flip(tmp.on,k)})} t=${ALERT[k]} d=${mdw({start:e.ap[0],end:add(e.ap[1],-3),eve:add(e.d[0],-1)}[k])}/>`)}</div><h3>어디로 받을까요?</h3><${Seg} v=${tmp.way} fn=${w=>setTmp({...tmp,way:w})} o=${[['카카오톡','카카오톡'],['문자','문자']]}/><p class="sub">초안이라 실제로 보내지는 않아요.</p><div class="two"><button class="btn grey" onClick=${()=>{const a={...S.alerts};delete a[e.id];set({alerts:a,sheet:null})}}>${S.alerts[e.id]?'알림 끄기':'닫기'}</button><button class="btn" onClick=${()=>{const on=tmp.on.filter(k=>ks.includes(k));if(!on.length)return toast('알림 받을 날을 하나 골라 주세요');set({alerts:{...S.alerts,[e.id]:{...tmp,on}},sheet:null});toast(`${tmp.way}${tmp.way==='문자'?'로':'으로'} 알려드릴게요`)}}>알림 받기</button></div>`;
@@ -1043,11 +1057,11 @@ function Sheet(){
  }else if(s.t==='credit'){
   const l=Object.entries(S.ph);b=html`<h2>사진 출처</h2><p class="sub">${l.length?'화면 확인용으로 넣은 실제 파크골프장 사진이에요. 화면에 적힌 구장의 사진은 아니에요.':'지금은 사진 대신 그림을 보여 주고 있어요.'}</p><div>${l.map(([n,p])=>html`<a key=${n} class="cr" href=${p.url} target="_blank" rel="noopener"><b>${p.by}</b><span>${p.lic+' · '+n.replace(/\.\w+$/,'')}</span></a>`)}</div><button class="btn" onClick=${close}>닫기</button>`;
  }else if(s.t==='act'){
-  const w=s.ev?'phone':s.how||s.c.how,H={online:['예약 사이트로 이동할까요?','구장 예약 사이트가 새 창으로 열려요.','이동하기'],phone:[s.ev?'전화로 접수할까요?':'구장에 전화할까요?',s.ev?'이름, 나이, 연락처를 준비해 주세요.':'오전 9시부터 오후 5시까지 받아요.','전화 걸기'],kakao:['카카오톡을 열까요?','구장 카카오톡 채널로 이동해요.','카카오톡 열기']}[w];
+  const w=s.ev?'phone':s.how||'phone',H={online:['예약 사이트로 이동할까요?','구장 예약 사이트가 새 창으로 열려요.','이동하기'],phone:[s.ev?'전화로 접수할까요?':'구장에 전화할까요?',s.ev?'이름, 나이, 연락처를 준비해 주세요.':canNow(s.c,'phone').ok?'오늘 오후 5시까지 받아요.':`지금은 전화를 받지 않아요. ${canNow(s.c,'phone').s}.`,'전화 걸기'],kakao:['카카오톡을 열까요?','구장 카카오톡 채널로 이동해요.','카카오톡 열기']}[w];
   b=html`<h2>${H[0]}</h2><p>${H[1]}</p>${w==='phone'&&html`<p class="num">000-0000-0000</p>`}<p class="sub">초안이라 실제로 연결되지는 않아요.</p><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>{close();toast('실제 서비스에서는 여기서 연결돼요')}}>${H[2]}</button></div>`;
  }else if(s.t==='go'){
   const c=s.c,app=AOS||IOS,by=WAYS.find(w=>w[0]===s.by)||WAYS[0];
-  b=html`<h2>어떻게 가세요?</h2><p class="sub">${`${c.n}까지 네이버 지도로 안내해요. 초안이라 구장 위치는 예시예요.`}</p>
+  b=html`<h2>어떻게 가세요?</h2><p class="sub">${`${c.n}까지 네이버 지도로 안내해요. 초안이라 구장 위치는 예시예요.`}</p>${whoOf(c)==='only'&&html`<p class="only in"><${I} n="lock"/><span>${WHO.only.s(c)}</span></p>`}
    <div class="ways">${WAYS.map(w=>html`<a key=${w[0]} href=${wayUrl(c,w)} target=${app?undefined:'_blank'} rel="noopener" onClick=${()=>{buzz();app?set({sheet:{...s,by:w[0]}}):close()}}><span><${I} n=${w[3]}/></span><span><b>${w[2]}</b>${w[0]==='car'&&html`<span class="sub">${c.park?'주차할 수 있어요':'주차장이 없어요'}</span>`}</span><${I} n="right"/></a>`)}</div>
    ${s.by&&html`<a class="alt on" href=${webWay(c,by[1])} target="_blank" rel="noopener">네이버 지도 앱이 안 열리면 여기를 누르세요</a>`}
    <a class="alt" href=${`https://map.kakao.com/link/to/${encodeURIComponent(c.n)},${c.lat},${c.lng}`} target="_blank" rel="noopener">카카오맵으로 보기</a>`;
@@ -1085,7 +1099,9 @@ document.addEventListener('click',e=>{
  const now=(t||el).textContent.trim().slice(0,200)||'(그림)',o=t&&touched.get(t),old=Object.values(S.edits).find(x=>x.before===(o?.b||now));
  set({sheet:{t:'edit',txt:o?.b||now,now,memo:old?.memo,eid:old?.id}});
 },true);
-const NAMES=[['start','처음 화면'],['home','홈'],['map','구장 지도'],['list','구장 목록'],['court-c2','구장 (인터넷)'],['court-c4','구장 (전화)'],['court-c3','구장 (휴장)'],['calendar','대회 달력'],['events','대회 목록'],['event-e3','대회 안내'],['alerts','받을 알림'],['me','내 정보']];
+const NAMES=[['home','홈'],['map','구장 지도'],['list','구장 목록'],['court-c2','구장 (인터넷)'],['court-c4','구장 (전화)'],['court-c14','구장 (여러 방법)'],['court-c6','구장 (관내 전용)'],['court-c3','구장 (휴장)'],['court-c12','구장 (확인 중)'],['calendar','대회 달력'],['events','대회 목록'],['event-e3','대회 안내'],['alerts','받을 알림'],['me','내 정보']];
+const trialNow=()=>S.trial[S.hash.startsWith('court-')?S.hash.slice(6):'c2'];
+const tryOn=(k,v)=>{const id=S.hash.startsWith('court-')?S.hash.slice(6):'c2',t={...S.trial[id]},p={...S.pick};v?t[k]=v:delete t[k];if(k==='how')delete p[id];set({trial:{...S.trial,[id]:t},pick:p});if(!S.hash.startsWith('court-'))go('court-'+id)};
 function Panel(){
  const L=S.look,ed=Object.values(S.edits).sort((a,b)=>a.at<b.at?-1:1),nm=x=>NAMES.find(n=>n[0]===x)?.[1]||(x.startsWith('court')?'구장 안내':x.startsWith('event')?'대회 안내':x);
  const copy=()=>{const t=['[초안 수정 요청]',`색: ${LOOK[L.p][3]} / 글자: ${Math.round(L.k*100)}% / 모서리: ${L.r===1?'둥글게':'각지게'} / 지도: ${{simple:'단순하게',road:'도로만',full:'원래대로'}[L.map||'simple']}`,...ed.map((e,n)=>`${n+1}. ${nm(e.screen)} · “${e.before}”${e.after!==e.before?` → “${e.after}”`:''}${e.memo?` · 메모: ${e.memo}`:''}`)].join('\n');navigator.clipboard?.writeText(t).then(()=>toast('복사했어요. 채팅에 붙여 넣어 주세요'),()=>toast('복사하지 못했어요'))};
@@ -1093,6 +1109,11 @@ function Panel(){
  <h3>화면 바로 가기</h3><div class="jump">${NAMES.map(([k,t])=>html`<button key=${k} aria-current=${S.hash===k?'page':undefined} onClick=${()=>go(k)}>${t}</button>`)}</div>
  <h3>문구와 메모</h3><p>켜고 나서 휴대폰 화면의 글자나 버튼을 누르세요.</p><button class=${'pb'+(S.editing?' on':'')} aria-pressed=${S.editing} onClick=${()=>set({editing:!S.editing,panel:false})}>${S.editing?'고치기 끝내기':'눌러서 고치기 켜기'}</button>
  ${ed.length>0&&html`<ul>${ed.map(e=>html`<li key=${e.id}><span><small>${nm(e.screen)}</small>${e.after!==e.before?`${e.before} → ${e.after}`:e.before}${e.memo&&html`<small>${e.memo}</small>`}</span><button class="ib" style=${{width:44,height:44}} aria-label="이 수정 지우기" onClick=${()=>dropEdit(e.id)}><${I} n="x"/></button></li>`)}</ul>`}
+ <h3>예약 방법 바꿔 보기</h3><p>${`${(S.hash.startsWith('court-')?court(S.hash.slice(6)):court('c2')).n}에 넣어 볼게요.`}</p><div class="jump tr">${[['phone','전화만'],['kakao','카카오톡만'],['online','사이트만'],['onsite','현장 대기만'],['phone,online,kakao,onsite','여러 방법'],['','원래대로']].map(([k,t])=>html`<button key=${t} aria-current=${k&&trialNow()?.how?.join()===k?'true':undefined} onClick=${()=>tryOn('how',k?k.split(','):null)}>${t}</button>`)}</div>
+ <h3>시간 바꿔 보기</h3><${Seg} v=${S.time} fn=${t=>set({time:t})} o=${[['day','오전 10시'],['night','저녁 8시'],['real','지금']]}/>
+  <p style=${{marginTop:6}}>‘여러 방법’에서 저녁 8시로 바꾸면 먼저 나오는 방법이 달라져요.</p>
+ <h3>이용 대상 바꿔 보기</h3><div class="jump tr">${[['all','누구나'],['first','관내 우선'],['only','관내 전용'],['','원래대로']].map(([k,t])=>html`<button key=${t} aria-current=${k&&trialNow()?.who===k?'true':undefined} onClick=${()=>tryOn('who',k||null)}>${t}</button>`)}</div>
+ <h3>처음 온 사람으로 보기</h3><button class="pb" onClick=${()=>{set({known:false,dong:DONGS[0]});go('home')}}>동네를 고르기 전 홈 보기</button>
  <h3>포인트 색</h3><div class="sw">${Object.entries(LOOK).map(([k,v])=>html`<button key=${k} style=${{'--c':v[0]}} title=${v[3]} aria-label=${v[3]} aria-pressed=${L.p===k} onClick=${()=>set({look:{...L,p:k}})}/>`)}</div>
   <div class="swp" aria-hidden="true"><span class="a">중요한 버튼</span><span class="b">보조 버튼</span><span class="c">고른 날짜</span></div>
   <p>${LOOK[L.p]?.[3]||''} · 버튼, 고른 날짜, ‘접수 중’ 표시에 쓰는 색이에요.${S.hash==='home'?' 홈에는 이 색을 쓴 곳이 거의 없어요. 위의 ‘구장 지도’나 ‘대회 안내’에서 보면 잘 보여요.':''}</p>
@@ -1104,7 +1125,6 @@ function Panel(){
  <h3>글자 크기</h3><${Seg} v=${L.k} fn=${k=>set({look:{...L,k}})} o=${[[1,'기본'],[1.18,'크게'],[1.3,'더 크게']]}/>
  <h3>움직임</h3><${Seg} v=${L.mo??1} fn=${mo=>set({look:{...L,mo}})} o=${[[1,'보통'],[2.5,'천천히'],[0,'끄기']]}/>
  <h3>모서리</h3><${Seg} v=${L.r} fn=${r=>set({look:{...L,r}})} o=${[[1,'둥글게'],[.45,'각지게']]}/>
- <h3>시간 바꿔 보기</h3><${Seg} v=${S.time} fn=${t=>set({time:t})} o=${[['day','오전 10시'],['night','저녁 8시'],['real','지금']]}/>
  <h3>날씨 바꿔 보기</h3><${Seg} v=${S.wx} fn=${w=>{set({wx:w,wd:0,...(S.time==='night'?{time:'day'}:{})});if(S.hash!=='home')go('home')}} o=${[['sun','맑음'],['cloud','구름'],['rain','비'],['snow','눈']]}/>
  <button class="pb" style=${{marginTop:20}} onClick=${copy}>수정 내용 모두 복사하기</button></aside>`;
 }
@@ -1112,7 +1132,7 @@ function Panel(){
 /* ═════════ K. 앱 틀 ═════════
    바닥 화면(홈·구장 찾기·대회·내 정보) 위로 상세 화면이 앱처럼 쌓입니다.
    바닥은 그대로 남아 있어서, 돌아오면 지도와 스크롤 위치가 유지됩니다. */
-const rootOf=x=>({home:'home',map:'find',list:'find',calendar:'cup',events:'cup',me:'me',start:'start'})[x];
+const rootOf=x=>({home:'home',map:'find',list:'find',calendar:'cup',events:'cup',me:'me'})[x];
 let idx=0,lid=0,uaMoved=false,booted=false;
 function nav(x,isBack){
  const st=S.stack,top=st[st.length-1],p={hash:x,sheet:null,out:null};let k=null;
@@ -1131,7 +1151,7 @@ function useScreen(ref,x,keep){useEffect(()=>{
  const px=rootOf(x)==='find'?'find':x;if(keep)el.scrollTop=pos[px]||0;
  const f=()=>{if(keep)pos[px]=el.scrollTop;box.dataset.s=el.scrollTop>(box.querySelector('.dh')?.offsetTop||0)+46-(box.querySelector('.top')?.offsetHeight||0)?1:0};f();el.addEventListener('scroll',f,{passive:true});return()=>{el.removeEventListener('scroll',f);io?.disconnect()}},[x])}
 function Root({x}){const ref=useRef();useScreen(ref,x,true);
- return html`<div class="rootv rise" ref=${ref}>${x==='start'?html`<${Start}/>`:rootOf(x)==='find'?html`<${Find} view=${x}/>`:rootOf(x)==='cup'?html`<${Events} view=${x}/>`:html`<div class="screen grey" data-scroll>${x==='me'?html`<${Me}/>`:html`<${Home}/>`}</div>`}</div>`}
+ return html`<div class="rootv rise" ref=${ref}>${rootOf(x)==='find'?html`<${Find} view=${x}/>`:rootOf(x)==='cup'?html`<${Events} view=${x}/>`:html`<div class="screen grey" data-scroll>${x==='me'?html`<${Me}/>`:html`<${Home}/>`}</div>`}</div>`}
 function Detail({l,out,under}){const ref=useRef(),x=l.x;useScreen(ref,x,false);
  const c=x.startsWith('court-')&&court(x.slice(6)),e=x.startsWith('event-')&&EVENTS.find(y=>y.id===x.slice(6));
  return html`<div class=${'layer'+(out?' out':'')} data-l=${l.id} ref=${ref} inert=${out||under?'':undefined}>${c?html`<${CourtPage} c=${c}/>`:e?html`<${EventPage} e=${e}/>`:html`<${Alerts}/>`}<i class="shade"/></div>`}
@@ -1167,13 +1187,13 @@ function App(){
  return html`<div class=${'desk'+(S.editing?' editing':'')}><main class="phone" ref=${ref}>
   ${S.editing&&html`<div class="ebar" data-noedit><span>고칠 곳을 누르세요</span><button onClick=${()=>set({editing:false})}>끝내기</button></div>`}
   <div class="stack" ref=${box}><div class="layer base" data-l="base" inert=${st.length?'':undefined}><${Root} key=${rootOf(x)} x=${x}/>
-   ${x!=='start'&&html`<nav class="tabs" aria-label="주요 메뉴">${[['home','홈','home'],['map','구장 찾기','pin'],['calendar','대회','cup'],['me','내 정보','user']].map(([k,t,i],n)=>html`<button key=${k} aria-current=${tab===n?'page':undefined} onClick=${()=>go(k)}><${I} n=${i}/><span>${t}</span></button>`)}</nav>`}<i class="shade"/></div>
+   ${html`<nav class="tabs" aria-label="주요 메뉴">${[['home','홈','home'],['map','구장 찾기','pin'],['calendar','대회','cup'],['me','내 정보','user']].map(([k,t,i],n)=>html`<button key=${k} aria-current=${tab===n?'page':undefined} onClick=${()=>go(k)}><${I} n=${i}/><span>${t}</span></button>`)}</nav>`}<i class="shade"/></div>
    ${[...st,...(S.out?[S.out]:[])].map((l,n)=>html`<${Detail} key=${l.id} l=${l} out=${l===S.out} under=${n<st.length-1}/>`)}</div>
   <${Sheet}/><${Toast}/></main><${Panel}/></div>`;
 }
 addEventListener('popstate',e=>{uaMoved=!!e.hasUAVisualTransition});
 const route=()=>{
- const h=location.hash.slice(1),x=/^(home|map|list|calendar|events|alerts|me|start|court-c\d+|event-e\d+)$/.test(h)?h:'home';
+ const h=location.hash.slice(1),x=/^(home|map|list|calendar|events|alerts|me|court-c\d+|event-e\d+)$/.test(h)?h:'home';
  let i=history.state?.pg;const known=typeof i==='number',isBack=known?i<idx:S.stack[S.stack.length-2]?.x===x;
  if(!known){i=booted?idx+1:0;try{history.replaceState({...history.state,pg:i},'')}catch{}}
  idx=i;nav(x,isBack);uaMoved=false;booted=true;
