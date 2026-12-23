@@ -413,6 +413,8 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .panel .seg button{font-size:14px}
 .panel .file{display:grid;place-items:center;cursor:pointer;position:relative}.panel .file:focus-within{outline:2px solid var(--p);outline-offset:2px}
 .sw{display:flex;gap:8px;flex-wrap:wrap}
+.swp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.swp span{padding:8px 11px;white-space:nowrap;border-radius:calc(10px*var(--r));font-size:14px;font-weight:600;transition:background-color .2s,color .2s}
+.swp .a{background:var(--p);color:#fff}.swp .b{background:var(--p-weak);color:var(--p-deep)}.swp .c{color:var(--p-deep);box-shadow:inset 0 0 0 1.5px var(--p)}
 .sw button{width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid #fff}
 .sw [aria-pressed=true]{box-shadow:0 0 0 2px var(--g800)}
 .panel li{display:grid;grid-template-columns:1fr 44px;align-items:center;padding:8px 0;border-bottom:1px solid var(--g200)}
@@ -1051,6 +1053,8 @@ function Panel(){
  <h3>문구와 메모</h3><p>켜고 나서 휴대폰 화면의 글자나 버튼을 누르세요.</p><button class=${'pb'+(S.editing?' on':'')} aria-pressed=${S.editing} onClick=${()=>set({editing:!S.editing,panel:false})}>${S.editing?'고치기 끝내기':'눌러서 고치기 켜기'}</button>
  ${ed.length>0&&html`<ul>${ed.map(e=>html`<li key=${e.id}><span><small>${nm(e.screen)}</small>${e.after!==e.before?`${e.before} → ${e.after}`:e.before}${e.memo&&html`<small>${e.memo}</small>`}</span><button class="ib" style=${{width:44,height:44}} aria-label="이 수정 지우기" onClick=${()=>dropEdit(e.id)}><${I} n="x"/></button></li>`)}</ul>`}
  <h3>포인트 색</h3><div class="sw">${Object.entries(LOOK).map(([k,v])=>html`<button key=${k} style=${{'--c':v[0]}} title=${v[3]} aria-label=${v[3]} aria-pressed=${L.p===k} onClick=${()=>set({look:{...L,p:k}})}/>`)}</div>
+  <div class="swp" aria-hidden="true"><span class="a">중요한 버튼</span><span class="b">보조 버튼</span><span class="c">고른 날짜</span></div>
+  <p>${LOOK[L.p]?.[3]||''} · 버튼, 고른 날짜, ‘접수 중’ 표시에 쓰는 색이에요.${S.hash==='home'?' 홈에는 이 색을 쓴 곳이 거의 없어요. 위의 ‘구장 지도’나 ‘대회 안내’에서 보면 잘 보여요.':''}</p>
  <h3>구장 사진</h3><${Seg} v=${L.ph||'photo'} fn=${ph=>{set({look:{...L,ph}});if(!['home','list'].includes(S.hash)&&!S.hash.startsWith('court'))go('list')}} o=${[['photo','사진'],['draw','그림']]}/>
  ${S.phMsg&&html`<p class="phmsg" role="status" style=${{marginTop:6}}>${S.phMsg}</p>`}
  <label class="pb file"><span>내 사진 넣어 보기</span><input id="mine" type="file" accept="image/*" multiple class="sr" onChange=${e=>{addMine(e.target.files);e.target.value=''}}/></label><p style=${{marginTop:6}}>여러 장을 고르면 열려 있는 가까운 구장부터 들어가요. 구장 화면에서 고르면 그 구장에 들어가요. 이 브라우저에서만 보여요.</p>
