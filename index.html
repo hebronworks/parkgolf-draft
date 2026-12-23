@@ -765,20 +765,21 @@ const dropMine=()=>{set({mine:{}});try{localStorage.removeItem(MINE)}catch{}toas
 function Pic({c,cls,off}){
  const wide=cls==='dpic',sm=sampleOf(c),mine=S.look.ph==='draw'?null:S.mine[c.id],src=mine||c.img||(sm&&(wide?sm.l:sm.s)),[done,setDone]=useState(''),[bad,setBad]=useState('');
  const show=src&&bad!==src;
- return html`<span class=${'pic '+(cls||'')+(off?' off':'')}><span aria-hidden="true" style=${{display:'block',height:'100%'}} dangerouslySetInnerHTML=${{__html:draw(c,wide)}}/>${show&&html`<img key=${src} class=${done===src?'on':''} src=${src} alt=${wide?(sm?'파크골프장 예시 사진':c.n+' 사진'):''} loading=${wide?'eager':'lazy'} decoding="async" onLoad=${()=>setDone(src)} onError=${()=>setBad(src)}/>`}${wide&&!(show&&!mine&&c.img)&&html`<em>${show&&done===src?(mine?'나만 보이는 사진':'예시 사진'):'사진 준비 중'}</em>`}</span>`}
+ return html`<span class=${'pic '+(cls||'')+(off?' off':'')}><span aria-hidden="true" style=${{display:'block',height:'100%'}} dangerouslySetInnerHTML=${{__html:draw(c,wide)}}/>${show&&html`<img key=${src} class=${done===src?'on':''} src=${src} alt=${wide?(sm?'파크골프장 예시 사진':c.n+' 사진'):''} loading=${wide?'eager':'lazy'} decoding="async" onLoad=${()=>setDone(src)} onError=${()=>{setBad(src);if(sm&&!S.phBad)set({phBad:1,phMsg:'사진 정보는 받았지만 사진 파일이 열리지 않아요. ('+new URL(src).hostname+')'})}}/>`}${wide&&!(show&&!mine&&c.img)&&html`<em>${show&&done===src?(mine?'나만 보이는 사진':'예시 사진'):'사진 준비 중'}</em>`}</span>`}
 const photoOf=c=>{const k=sceneOf(c),a=COURTS.filter(x=>sceneOf(x)===k).findIndex(x=>x.id===c.id);return SAMPLE[k][a%SAMPLE[k].length]};
 async function loadPhotos(){
- if(window.claude)return; // claude.ai 안에서는 외부 사진이 막혀 있어 그림이 나옵니다
- const LP='parkgolf-photos-1',names=Object.values(SAMPLE).flat();
- try{const o=JSON.parse(localStorage.getItem(LP));if(o&&Date.now()-o.at<6048e5&&Object.keys(o.ph).length)return set({ph:o.ph})}catch{}
+ if(window.claude)return set({phMsg:'claude.ai 안에서는 외부 사진이 막혀 있어 그림이 나와요.'});
+ const LP='parkgolf-photos-2',names=Object.values(SAMPLE).flat();
+ try{const o=JSON.parse(localStorage.getItem(LP));if(o&&Date.now()-o.at<6048e5&&Object.keys(o.ph).length)return set({ph:o.ph,phMsg:`예시 사진 ${Object.keys(o.ph).length}장을 불러왔어요.`})}catch{}
  try{
-  const ask=w=>fetch('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',prop:'imageinfo',iiprop:'url|extmetadata',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',iiurlwidth:w,titles:names.map(n=>'File:'+n).join('|')})).then(r=>r.json());
-  const[a,b]=await Promise.all([ask(330),ask(960)]),txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),ok=u=>/^https:\/\/(upload|commons)\.wikimedia\.org\//.test(u||'')?u:'';
+  const ask=w=>fetch('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:2,origin:'*',prop:'imageinfo',iiprop:'url|extmetadata',iiextmetadatafilter:'Artist|LicenseShortName|LicenseUrl',iiurlwidth:w,titles:names.map(n=>'File:'+n).join('|')})).then(r=>{if(!r.ok)throw new Error('응답 '+r.status);return r.json()});
+  const[a,b]=await Promise.all([ask(330),ask(960).catch(()=>({}))]),txt=h=>new DOMParser().parseFromString(h||'','text/html').body.textContent.trim().replace(/\s+/g,' ').slice(0,60),ok=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)wikimedia\.org$/.test(x.hostname)?u:''}catch{return''}}; // 사진 주소가 upload → thumb 로 옮겨 가서, wikimedia.org 아래 주소는 모두 받습니다
   const big={},ph={};(b.query?.pages||[]).forEach(p=>{big[p.title]=ok(p.imageinfo?.[0]?.thumburl)});
   (a.query?.pages||[]).forEach(p=>{const i=p.imageinfo?.[0],m=i?.extmetadata||{},lic=txt(m.LicenseShortName?.value),by=txt(m.Artist?.value),src=ok(i?.thumburl);
    if(src&&by&&/^(cc|public domain)/i.test(lic))ph[p.title.replace(/^File:/,'')]={s:src,l:big[p.title]||src,by,lic,url:ok(i.descriptionurl)}});
-  if(Object.keys(ph).length){set({ph});try{localStorage.setItem(LP,JSON.stringify({at:Date.now(),ph}))}catch{}}
- }catch{}
+  const n=Object.keys(ph).length,got=(a.query?.pages||[]).length;set({ph,phMsg:n?`예시 사진 ${n}장을 불러왔어요.`:`사진 정보 ${got}건을 받았지만 쓸 수 있는 사진이 없었어요. ${a.error?.code||''}`});
+  if(n)try{localStorage.setItem(LP,JSON.stringify({at:Date.now(),ph}))}catch{}
+ }catch(e){set({phMsg:`예시 사진을 불러오지 못했어요. (${e.message})`})}
 }
 const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><${Pic} c=${c} off=${s.k!=='open'}/><span class="m"><${Stat} s=${s}/><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span></button>`};
 const When=({d})=>html`<span class="when"><span>${D(d).getMonth()+1+'월'}</span><b>${D(d).getDate()}</b><span>${WD[D(d).getDay()]}</span></span>`;
@@ -990,6 +991,7 @@ function Panel(){
  ${ed.length>0&&html`<ul>${ed.map(e=>html`<li key=${e.id}><span><small>${nm(e.screen)}</small>${e.after!==e.before?`${e.before} → ${e.after}`:e.before}${e.memo&&html`<small>${e.memo}</small>`}</span><button class="ib" style=${{width:44,height:44}} aria-label="이 수정 지우기" onClick=${()=>dropEdit(e.id)}><${I} n="x"/></button></li>`)}</ul>`}
  <h3>포인트 색</h3><div class="sw">${Object.entries(LOOK).map(([k,v])=>html`<button key=${k} style=${{'--c':v[0]}} title=${v[3]} aria-label=${v[3]} aria-pressed=${L.p===k} onClick=${()=>set({look:{...L,p:k}})}/>`)}</div>
  <h3>구장 사진</h3><${Seg} v=${L.ph||'photo'} fn=${ph=>{set({look:{...L,ph}});if(!['home','list'].includes(S.hash)&&!S.hash.startsWith('court'))go('list')}} o=${[['photo','사진'],['draw','그림']]}/>
+ ${S.phMsg&&html`<p class="phmsg" role="status" style=${{marginTop:6}}>${S.phMsg}</p>`}
  <label class="pb file"><span>내 사진 넣어 보기</span><input id="mine" type="file" accept="image/*" multiple class="sr" onChange=${e=>{addMine(e.target.files);e.target.value=''}}/></label><p style=${{marginTop:6}}>여러 장을 고르면 열려 있는 가까운 구장부터 들어가요. 구장 화면에서 고르면 그 구장에 들어가요. 이 브라우저에서만 보여요.</p>
  ${Object.keys(S.mine).length>0&&html`<button class="pb" onClick=${dropMine}>${`넣은 사진 ${Object.keys(S.mine).length}장 모두 빼기`}</button>`}
  <h3>지도 표시</h3><${Seg} v=${L.map||'simple'} fn=${m=>{set({look:{...L,map:m}});if(S.hash!=='map')go('map')}} o=${[['simple','단순하게'],['road','도로만'],['full','원래대로']]}/>
