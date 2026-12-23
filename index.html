@@ -37,8 +37,7 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 @media(min-width:712px){.desk{padding:12px}.phone{width:390px;flex:none;max-height:844px;border-radius:28px}}
 
 /* ───────── 3. 공통 부품 ───────── */
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 16px;border-radius:calc(14px*var(--r));background:var(--p);color:#fff;font-weight:600;text-align:center;line-height:1.3;transition:transform .12s}
-.btn:active{transform:scale(.97)}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;padding:8px 16px;border-radius:calc(14px*var(--r));background:var(--p);color:#fff;font-weight:600;text-align:center;line-height:1.3}
 .btn.weak{background:var(--p-weak);color:var(--p-deep)}
 .btn.grey{background:var(--g100);color:var(--g700)}
 .btn.square{width:56px;flex:none;padding:0}
@@ -127,7 +126,7 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .mapbox{position:relative;width:100%;height:400px;background:#eef0ee;overflow:hidden}
 .nmap{width:100%;height:400px;isolation:isolate}
 .dates{position:absolute;z-index:5;left:10px;right:10px;top:10px;background:#fff;border-radius:calc(14px*var(--r));padding:3px;display:flex;overflow-x:auto;scrollbar-width:none;box-shadow:0 1px 4px rgba(25,31,40,.12)}
-.dates.flat{position:static;margin:12px 12px 0;box-shadow:none}
+.dates.flat{position:relative;left:auto;right:auto;top:auto;margin:12px 12px 0;box-shadow:none}
 .dates button{position:relative;flex:1 0 auto;min-height:38px;padding:0 11px;border-radius:calc(11px*var(--r));color:var(--g600);font-size:var(--f-s);white-space:nowrap}
 .dates button::after{content:"";position:absolute;inset:-4px 0}
 .dates [aria-pressed=true]{background:var(--p-weak);color:var(--p-deep);font-weight:600}
@@ -214,9 +213,8 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .big b{font-size:var(--f-md)}.big span{font-size:var(--f-s);color:var(--g600)}
 
 /* 시트·토스트 */
-.dim{position:absolute;inset:0;z-index:40;background:rgba(25,31,40,.4);display:flex;align-items:flex-end}
-.sheet{width:100%;max-height:86%;overflow-y:auto;background:#fff;border-radius:calc(24px*var(--r)) calc(24px*var(--r)) 0 0;padding:24px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;animation:up .22s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.dim{position:absolute;inset:0;z-index:40;background:rgba(25,31,40,.4);display:flex;align-items:flex-end;overflow:hidden}
+.sheet{width:100%;max-height:86%;overflow-y:auto;background:#fff;border-radius:calc(24px*var(--r)) calc(24px*var(--r)) 0 0;padding:24px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;align-content:start}
 .sheet>h2{font-size:var(--f-lg);line-height:1.45}
 .sheet>p{color:var(--g600)}
 .sheet h3{font-size:var(--f-s);font-weight:600;margin-top:8px}
@@ -228,7 +226,7 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .opt>span svg{width:15px;height:15px;stroke-width:3}
 .opt div{display:grid;line-height:1.45}.opt b{font-weight:500}
 .sheet .num{font-size:var(--f-lg);font-weight:600;padding:14px;border-radius:calc(14px*var(--r));background:var(--g100);color:var(--g800);text-align:center}
-.toast{position:absolute;z-index:50;left:16px;right:16px;bottom:88px;background:var(--g800);color:#fff;border-radius:calc(14px*var(--r));padding:13px 16px;font-size:var(--f-s);font-weight:500;display:flex;gap:8px;align-items:center;animation:up .2s}
+.toast{position:absolute;z-index:50;left:16px;right:16px;bottom:88px;background:var(--g800);color:#fff;border-radius:calc(14px*var(--r));padding:13px 16px;font-size:var(--f-s);font-weight:500;display:flex;gap:8px;align-items:center}
 .toast svg{color:#76e4b8}
 
 /* 처음 화면·내 정보 */
@@ -242,6 +240,99 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .set{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:50px;width:100%;padding:6px 0}
 .set>svg{color:var(--g400);width:18px}
 .card .set:last-child{margin-bottom:8px}
+
+/* ───────── 3-1. 움직임 ─────────
+   버튼을 누르면 0.96으로 줄어드는 것만 TDS 실측값이고, 시간·탄성은 이 초안에서 정한 값입니다.
+   --m 은 전체 속도 배율, --sp·--pop 은 스크립트가 스프링 곡선으로 채웁니다. */
+:root{--m:1;--sp:cubic-bezier(.2,.8,.2,1);--pop:cubic-bezier(.3,1.5,.5,1)}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+.stack{position:relative;flex:1;min-height:0;overflow:hidden}
+.layer{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;background:#fff;overflow:hidden}
+.layer:not(.base){touch-action:pan-y pinch-zoom}
+.layer.out{pointer-events:none}
+.shade{position:absolute;inset:0;z-index:9;background:rgba(25,31,40,.14);opacity:0;pointer-events:none}
+.rootv{flex:1;min-height:0;display:flex;flex-direction:column}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 누를 때 */
+.btn,.chip,.ib,.find,.more,.sign,.set,.day,.loc,.dong,.tabs button,.zoom button,.week button,.seg button,.dates button,.opt,.lh button{transition:transform calc(.32s*var(--m)) var(--sp),background-color calc(.2s*var(--m)),color calc(.2s*var(--m))}
+.btn:active,.chip:active,.find:active,.sign:active,.loc:active,.dong:active,.seg button:active,.dates button:active,.week button:active,.lh button:active{transform:scale(.96);transition-duration:calc(.12s*var(--m))}
+.ib:active,.zoom button:active,.day:not(:disabled):active,.tabs button:active{transform:scale(.88);transition-duration:calc(.12s*var(--m))}
+.more:active,.set:active,.opt:active{transform:scale(.98);transition-duration:calc(.12s*var(--m))}
+.rows{position:relative}
+.court,.ev{position:relative;z-index:0;transition:transform calc(.32s*var(--m)) var(--sp)}
+.court::before,.ev::before{content:"";position:absolute;z-index:-1;inset:3px -10px;border-radius:calc(14px*var(--r));background:var(--g100);opacity:0;transition:opacity calc(.25s*var(--m))}
+.court:active,.ev:active{transform:scale(.98);transition-duration:calc(.12s*var(--m))}
+.court:active::before,.ev:active::before{opacity:1;transition-duration:calc(.08s*var(--m))}
+/* 선택 표시가 미끄러지는 곳: 지도·목록 전환, 날짜, 요일 */
+.seg,.week{position:relative}
+.thumb{position:absolute;left:0;top:0;z-index:0;pointer-events:none;border-radius:calc(11px*var(--r));transition:transform calc(.42s*var(--m)) var(--sp),width calc(.42s*var(--m)) var(--sp),opacity calc(.2s*var(--m))}
+.seg>.thumb{background:#fff;border-radius:calc(10px*var(--r));box-shadow:0 1px 3px rgba(25,31,40,.08)}
+.dates>.thumb{background:var(--p-weak)}.week>.thumb{background:var(--g100)}
+.seg button,.dates button,.week button{position:relative;z-index:1}
+.seg button[aria-pressed=true],.dates button[aria-pressed=true],.week button[aria-pressed=true]{background:none}
+/* 화면이 처음 나올 때 차례로 */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise .screen>:not(.mapbox){animation:rise calc(.5s*var(--m)) var(--sp) backwards}
+.rise .screen>:nth-child(2){animation-delay:calc(.04s*var(--m))}.rise .screen>:nth-child(3){animation-delay:calc(.08s*var(--m))}.rise .screen>:nth-child(4){animation-delay:calc(.12s*var(--m))}.rise .screen>:nth-child(n+5){animation-delay:calc(.16s*var(--m))}
+.rise .start .tx,.rise .start .bt{animation:rise calc(.6s*var(--m)) var(--sp) backwards}.rise .start .bt{animation-delay:calc(.15s*var(--m))}
+@keyframes swap{from{opacity:0;transform:translateY(7px)}}
+.swap{display:inline-block;animation:swap calc(.35s*var(--m)) var(--sp)}div.swap{display:block}
+/* 숫자 굴림 */
+.num-r{display:inline-flex;vertical-align:bottom;font-variant-numeric:tabular-nums}
+.roll{height:1.5em;overflow:hidden;line-height:1.5}
+.roll>span{display:block;transition:transform calc(.55s*var(--m)) var(--sp)}
+.roll b{display:block;height:1.5em;font-weight:inherit}
+/* 위쪽 제목: 스크롤하면 나타남 */
+.top{position:relative;z-index:2;box-shadow:0 1px 0 transparent;transition:box-shadow calc(.2s*var(--m))}
+[data-s="1"]>.top{box-shadow:0 1px 0 var(--g200)}
+.top .lz{opacity:0;transform:translateY(8px);transition:opacity calc(.2s*var(--m)),transform calc(.35s*var(--m)) var(--sp)}
+[data-s="1"]>.top .lz{opacity:1;transform:none}
+/* 그려지는 표시 */
+@keyframes draw{from{stroke-dashoffset:60}}
+.state svg *,.toast svg *{stroke-dasharray:60;animation:draw calc(.6s*var(--m)) ease-out backwards}
+.state svg *{animation-delay:calc(.22s*var(--m))}
+@keyframes beat{30%{transform:scale(.72)}65%{transform:scale(1.22)}}
+.beat svg{animation:beat calc(.45s*var(--m)) ease-out}
+.ib.on svg{transition:fill calc(.2s*var(--m))}
+.steps li::before{transform-origin:top;transition:transform calc(.5s*var(--m)) var(--sp)}
+.steps em{transition:transform calc(.45s*var(--m)) var(--pop)}
+.steps:not([data-seen]) li::before{transform:scaleY(0)}.steps:not([data-seen]) em{transform:scale(.5)}
+.steps li:nth-child(1)::before,.steps li:nth-child(2) em{transition-delay:calc(.12s*var(--m))}.steps li:nth-child(2)::before,.steps li:nth-child(3) em{transition-delay:calc(.24s*var(--m))}
+.busy i::before{transform-origin:left;transition:transform calc(.8s*var(--m)) var(--sp)}
+.busy li:nth-child(2) i::before{transition-delay:calc(.08s*var(--m))}.busy li:nth-child(3) i::before{transition-delay:calc(.16s*var(--m))}
+.busy:not([data-seen]) i::before{transform:scaleX(0)}
+/* 달력 */
+.cal{touch-action:pan-y pinch-zoom;overflow:hidden}
+@keyframes nx{from{opacity:0;transform:translateX(36px)}}@keyframes pv{from{opacity:0;transform:translateX(-36px)}}
+.grid.nx{animation:nx calc(.42s*var(--m)) var(--sp)}.grid.pv{animation:pv calc(.42s*var(--m)) var(--sp)}
+@keyframes popin{from{transform:scale(.82)}}
+.day[aria-pressed=true]{animation:popin calc(.45s*var(--m)) var(--pop)}
+/* 하단 메뉴 */
+@keyframes tabin{from{transform:scale(.78)}}
+.tabs [aria-current] svg{animation:tabin calc(.5s*var(--m)) var(--pop)}
+/* 지도 */
+@keyframes pinin{from{opacity:0;transform:translateY(10px) scale(.5)}}
+.pin,.dot,.clu{transform-origin:50% 100%;animation:pinin calc(.45s*var(--m)) var(--pop) backwards;transition:transform calc(.35s*var(--m)) var(--pop)}
+.pin:active,.dot:active,.clu:active{transform:scale(.92)}
+.pin.sel{transform:scale(1.1)}.pin.sel b{border-color:var(--p);border-width:2px;color:#333d4b}
+@keyframes iwin{from{opacity:0;transform:translateY(12px) scale(.86)}}
+.iw{transform-origin:50% 100%;animation:iwin calc(.4s*var(--m)) var(--pop)}
+@keyframes shim{to{background-position:-200% 0}}
+.load{display:block;background:linear-gradient(100deg,#eef0f2 40%,#f8f9fa 50%,#eef0f2 60%) 0 0/200% 100%;animation:shim calc(1.4s*var(--m)) linear infinite}
+.load i{position:absolute;width:104px;height:36px;border-radius:10px;background:#fff;opacity:.85}
+.load span{position:absolute;left:0;right:0;bottom:24px;text-align:center}
+/* 시트·토스트 */
+.sheet{animation:none;padding-top:0}
+.sheet.tall{height:80%}
+.grab{height:26px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.grab::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--g300)}
+.sheet>h2{touch-action:none}
+.opt>span:first-child{transition:background-color calc(.2s*var(--m)),box-shadow calc(.2s*var(--m))}
+.opt>span svg{transform:scale(.3);transition:transform calc(.35s*var(--m)) var(--pop)}
+.opt[aria-checked=true]>span svg{transform:none}
+@keyframes toastin{from{opacity:0;transform:translateY(28px) scale(.94)}}@keyframes toastout{to{opacity:0;transform:translateY(16px) scale(.97)}}
+.toast{animation:toastin calc(.45s*var(--m)) var(--sp)}
+.toast.bye{animation:toastout calc(.2s*var(--m)) ease-in forwards}
 
 /* ───────── 4. 초안 수정 도구 (서비스 화면이 아님) ───────── */
 .panel{display:none;font-size:14px;line-height:1.5}
@@ -373,7 +464,7 @@ const P = {
  tune:'<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="8.500" cy="17" r="2.300"/>'
 };
 const svg = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
-const {createElement:h,Fragment,useState,useEffect,useRef,useSyncExternalStore} = React;
+const {createElement:h,Fragment,useState,useEffect,useLayoutEffect,useRef,useSyncExternalStore} = React;
 const html = htm.bind(h);
 const I = ({n}) => html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}/>`;
 const WX = {sun:'<circle cx="16" cy="16" r="7" fill="#ffc342"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.800 6.800l2.100 2.100M23.100 23.100l2.100 2.100M6.800 25.200l2.100-2.100M23.100 8.900l2.100-2.100" stroke="#ffb331" stroke-width="2.600" stroke-linecap="round"/>',
@@ -427,7 +518,7 @@ const nextBook=()=>{const t=today(),d=D(t);if(d.getDate()>=15)d.setMonth(d.getMo
 const LS='parkgolf-draft';
 const S={hash:'',dong:DONGS[0],q:'',date:today(),time:'day',f:{open:false,how:[],who:false,free:false,holes:[],rent:false,park:false},sort:'near',
  ym:today().slice(0,7),day:null,evR:'전체',evS:'전체',wd:0,saved:['c2'],alerts:{e3:{on:['end','eve'],way:'카카오톡'}},regions:[],calls:[],login:false,
- look:{p:'blue',k:1,r:1,map:'simple'},edits:{},editing:false,panel:false,sheet:null,toast:'',vis:null,go:{n:0}};
+ look:{p:'blue',k:1,r:1,map:'simple',mo:1},root:'home',stack:[],out:null,tr:null,beat:null,edits:{},editing:false,panel:false,sheet:null,toast:'',vis:null,go:{n:0}};
 const KEEP=['dong','saved','alerts','regions','calls','look','edits'];
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');KEEP.forEach(k=>k in o&&(S[k]=o[k]))}catch{}
 if(![1,1.18,1.3].includes(S.look.k))S.look={...S.look,k:1};
@@ -436,12 +527,51 @@ function set(p){Object.assign(S,p);ver++;subs.forEach(f=>f());try{localStorage.s
 const useS=()=>{useSyncExternalStore(f=>(subs.add(f),()=>subs.delete(f)),()=>ver);return S};
 const setF=p=>set({f:{...S.f,...p}});
 const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
-let tid;const toast=t=>{clearTimeout(tid);set({toast:t});tid=setTimeout(()=>set({toast:''}),2800)};
+let tid;const toast=t=>{clearTimeout(tid);set({toast:t,toastN:(S.toastN||0)+1});tid=setTimeout(()=>set({toast:''}),2800)};
 const go=x=>{set({sheet:null,panel:false});if(location.hash!=='#'+x)location.hash=x};
-let depth=0;const back=()=>depth>1?history.back():go('home');
-const like=c=>{const on=S.saved.includes(c.id);set({saved:flip(S.saved,c.id)});toast(on?'내 구장에서 뺐어요':'내 구장에 담았어요')};
+const back=()=>idx>0?history.back():go('home');
+const like=c=>{const on=S.saved.includes(c.id);set({saved:flip(S.saved,c.id),beat:on?null:c.id});toast(on?'내 구장에서 뺐어요':'내 구장에 담았어요')};
 const setDong=d=>{const n=Math.min(...COURTS.map(c=>dist(d,c)));set({dong:d,sheet:null,go:{lat:d.lat,lng:d.lng,zoom:n<1.5?14:n<5?12:n<15?11:9,n:S.go.n+1}})};
 const LOOK={blue:['#3182f6','#1b64da','#e8f3ff','파랑 (토스 기본)'],teal:['#0c8585','#076565','#edf8f8','청록'],purple:['#9128b4','#73228e','#f9f0fc','보라'],orange:['#d95300','#a83e00','#fff3e0','주황'],ink:['#333d4b','#191f28','#f2f4f6','먹색']};
+
+/* ═════════ E-1. 움직임 도구 ═════════ */
+const LIN=!!window.CSS?.supports?.('transition-timing-function','linear(0,1)');
+function spring(k,c){ // 스프링(강성 k, 감쇠 c)을 CSS linear() 곡선으로 바꿉니다
+ const w=Math.sqrt(k),z=c/(2*w),wd=w*Math.sqrt(Math.max(0,1-z*z)),x=t=>z<1?1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t)):1-Math.exp(-w*t)*(1+w*t);
+ let T=.1;for(let t=0;t<2;t+=.01)if(Math.abs(1-x(t))>.004)T=t+.01;
+ const n=36;return {d:T*1000,e:LIN?`linear(${Array.from({length:n+1},(_,i)=>i===n?1:+x(T*i/n).toFixed(4)).join(',')})`:c<30?'cubic-bezier(.3,1.5,.5,1)':'cubic-bezier(.2,.8,.2,1)'};
+}
+const SP={page:spring(300,34),sheet:spring(340,33),snap:spring(420,34),pop:spring(460,25),out:{d:210,e:'cubic-bezier(.4,0,.9,.6)'}};
+document.documentElement.style.setProperty('--sp',SP.snap.e);document.documentElement.style.setProperty('--pop',SP.pop.e);
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const still=()=>S.look.mo===0||calm.matches, slow=()=>S.look.mo||1;
+const anim=(el,kf,sp,o)=>{if(!el||still())return Promise.resolve();try{const a=el.animate(kf,{duration:sp.d*slow(),easing:sp.e,...o});return a.finished.then(()=>a,()=>a)}catch{return Promise.resolve()}};
+const X=v=>({transform:`translateX(${v})`}),Y=v=>({transform:`translateY(${v})`});
+const buzz=n=>{try{navigator.vibrate?.(n||6)}catch{}};
+document.addEventListener('click',e=>{if(e.target.closest?.('.phone')&&e.target.closest('[aria-pressed],[role=checkbox],.tabs button'))buzz()});
+document.addEventListener('touchstart',()=>{},{passive:true}); // 아이폰에서 누름 효과가 바로 보이게
+// 값이 없어져도 사라지는 동안 잠깐 더 보여 줍니다
+function useLinger(v,ms){const keep=useRef(v),[,f]=useState(0);if(v)keep.current=v;useEffect(()=>{if(v||!keep.current)return;const t=setTimeout(()=>{keep.current=null;f(n=>n+1)},still()?0:ms*slow());return()=>clearTimeout(t)},[v]);return[v||keep.current,!v&&!!keep.current]}
+// 고른 항목 밑으로 배경이 미끄러집니다
+function useThumb(sel){
+ const box=useRef(),th=useRef(),was=useRef(null),at=useRef('');
+ const put=quick=>{const b=box.current,t=th.current,a=b?.querySelector('[aria-pressed=true]');if(!t)return;if(!a){t.style.opacity=0;return}
+  const g=[a.offsetLeft,a.offsetTop,a.offsetWidth,a.offsetHeight].join();if(g===at.current)return;at.current=g; // 자리가 그대로면 움직이던 중이어도 건드리지 않습니다
+  if(quick)t.style.transition='none';Object.assign(t.style,{opacity:1,width:a.offsetWidth+'px',height:a.offsetHeight+'px',transform:`translate(${a.offsetLeft}px,${a.offsetTop}px)`});if(quick){t.offsetWidth;t.style.transition=''}
+  if(b.scrollWidth>b.clientWidth+2&&was.current!==sel)b.scrollTo({left:a.offsetLeft-(b.clientWidth-a.offsetWidth)/2,behavior:quick||still()?'auto':'smooth'})};
+ useLayoutEffect(()=>{put(was.current===null||was.current===sel);was.current=sel});
+ useEffect(()=>{if(!window.ResizeObserver)return;const o=new ResizeObserver(()=>put(true));o.observe(box.current);return()=>o.disconnect()},[]);
+ return[box,html`<i class="thumb" ref=${th}/>`];
+}
+// 순서가 바뀌거나 걸러지면 줄이 제자리로 미끄러집니다
+function Rows({sig,children}){
+ const r=useRef(),old=useRef(null);
+ useLayoutEffect(()=>{const el=r.current,now=new Map([...el.children].map(c=>[c.dataset.k,c.offsetTop])),o=old.current;old.current=now;if(!o)return;let n=0;
+  [...el.children].forEach(c=>{const a=o.get(c.dataset.k),b=now.get(c.dataset.k);if(a===undefined)anim(c,[{opacity:0,...Y('12px')},{opacity:1,...Y('0')}],SP.page,{delay:Math.min(n++,6)*24*slow(),fill:'backwards'});else if(a!==b&&Math.abs(a-b)<1400)anim(c,[Y(a-b+'px'),Y('0')],SP.page)})},[sig]);
+ return html`<div class="rows" ref=${r}>${children}</div>`;
+}
+const Num=({v})=>html`<span class="num-r"><span class="sr">${String(v)}</span>${[...String(v)].map((d,i,a)=>html`<span class="roll" key=${a.length-i} aria-hidden="true"><span style=${{transform:`translateY(${-d*10}%)`}}>${[0,1,2,3,4,5,6,7,8,9].map(x=>html`<b key=${x}>${x}</b>`)}</span></span>`)}</span>`;
+const Swap=({t})=>html`<span class="swap" key=${t}>${t}</span>`;
 
 /* ═════════ F. 네이버 지도 ═════════
    스크립트는 앱 전체에서 한 번만 붙입니다. 인증 실패는 navermap_authFailure로 받습니다. */
@@ -461,6 +591,7 @@ function loadNaver(){
 let VIEW={...MAP_START};
 function NaverMap({items,look}){
  const box=useRef(),map=useRef(),marks=useRef([]),info=useRef();
+ const pick=k=>{box.current?.querySelectorAll('.pin.sel').forEach(x=>x.classList.remove('sel'));marks.current.forEach(x=>x.setZIndex?.(x===k?20:x.getClickable?.()===false?1:10));k?.getElement?.()?.querySelector?.('.pin')?.classList.add('sel')};
  const [st,setSt]=useState(authFailed?'auth':'load'),[zoom,setZoom]=useState(VIEW.zoom);
  useEffect(()=>{
   let live=true,N,ls=[];
@@ -472,7 +603,7 @@ function NaverMap({items,look}){
    info.current=new N.InfoWindow({content:'',borderWidth:0,backgroundColor:'transparent',disableAnchor:true,disableAutoPan:true,pixelOffset:new N.Point(0,-6)});
    const sync=()=>{if(authFailed)return;const c=m.getCenter(),b=m.getBounds();VIEW={lat:c.lat(),lng:c.lng(),zoom:m.getZoom()};setZoom(VIEW.zoom);
     set({vis:COURTS.filter(x=>b.hasLatLng(new N.LatLng(x.lat,x.lng))).map(x=>x.id)})};
-   ls=[N.Event.addListener(m,'idle',sync),N.Event.addListener(m,'click',()=>info.current.close())];
+   ls=[N.Event.addListener(m,'idle',sync),N.Event.addListener(m,'click',()=>{info.current.close();pick()})];
    setSt(s=>s==='auth'?s:'ok');sync();
   }).catch(()=>live&&setSt('script'));
   return()=>{live=false;authSubs.delete(fail);if(N){N.Event.removeListener(ls);marks.current.forEach(k=>k.setMap(null));map.current&&map.current.destroy()}map.current=null;set({vis:null})};
@@ -500,7 +631,7 @@ function NaverMap({items,look}){
     const d=document.createElement('div');d.className='iw';
     d.innerHTML=`<span class="badge s-${s.k}">${svg(ICON[s.k])}${s.t}</span><strong>${c.n}</strong><span>${s.s}</span><button class="btn">예약 방법 보기</button>`;
     d.querySelector('button').onclick=()=>go('court-'+c.id);
-    info.current.setContent(d);info.current.open(m,k);
+    info.current.setContent(d);info.current.open(m,k);pick(k);buzz();
     // 정보창이 위쪽 날짜 줄에 가리지 않게, 누른 핀을 지도 아래쪽으로 옮깁니다
     const up=115*156543*Math.cos(c.lat*Math.PI/180)/2**m.getZoom()/111320;m.panTo(new N.LatLng(c.lat+up,c.lng));
    });
@@ -509,7 +640,7 @@ function NaverMap({items,look}){
  const zo=n=>map.current&&map.current.setZoom(map.current.getZoom()+n,true);
  return html`<div class="mapbox">
   <div ref=${box} class="nmap" aria-label="파크골프장 지도"></div>
-  ${st==='load'&&html`<p class="load">지도를 불러오고 있어요…</p>`}
+  ${st==='load'&&html`<div class="load" role="status"><i style=${{left:'12%',top:'30%'}}/><i style=${{left:'52%',top:'42%'}}/><i style=${{left:'22%',top:'62%'}}/><span>지도를 불러오고 있어요</span></div>`}
   ${(st==='auth'||st==='script')&&html`<div class="fail" role="alert">
    <b>${st==='auth'?'네이버 지도 인증에 실패했어요':'네이버 지도를 불러오지 못했어요'}</b>
    <code>${'지금 주소: '+location.origin}</code>
@@ -529,16 +660,17 @@ function locate(){
 const Badge=({c,i,children})=>html`<span class=${'badge '+c}>${i&&html`<${I} n=${i}/>`}<span>${children}</span></span>`;
 const Stat=({s})=>html`<${Badge} c=${'s-'+s.k} i=${ICON[s.k]}>${s.t}</${Badge}>`;
 const Chip=({on,fn,children})=>html`<button class="chip" aria-pressed=${!!on} onClick=${fn}>${children}</button>`;
-const Seg=({v,fn,o})=>html`<div class="seg">${o.map(([k,t,i])=>html`<button key=${k} aria-pressed=${v===k} onClick=${()=>fn(k)}>${i&&html`<${I} n=${i}/>`}<span>${t}</span></button>`)}</div>`;
-const Top=({t,right})=>html`<header class="top"><button class="ib" aria-label="뒤로" onClick=${back}><${I} n="left"/></button><h1 style=${{flex:1}}>${t}</h1>${right}</header>`;
-const Dates=({flat})=>html`<div class=${'dates'+(flat?' flat':'')} role="group" aria-label="가는 날">${[0,1,2,3,4,5,6].map(n=>{const d=add(today(),n);return html`<button key=${d} aria-pressed=${S.date===d} onClick=${()=>set({date:d})}>${n===0?'오늘':n===1?'내일':`${WD[D(d).getDay()]} ${D(d).getDate()}일`}</button>`})}</div>`;
-const Court=({c})=>{const s=state(c);return html`<button class="court" onClick=${()=>go('court-'+c.id)}><span class="m"><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span><${Stat} s=${s}/></button>`};
+const Seg=({v,fn,o})=>{const[box,th]=useThumb(v);return html`<div class="seg" ref=${box}>${th}${o.map(([k,t,i])=>html`<button key=${k} aria-pressed=${v===k} onClick=${()=>fn(k)}>${i&&html`<${I} n=${i}/>`}<span>${t}</span></button>`)}</div>`};
+const Top=({t,right,lz})=>html`<header class="top"><button class="ib" aria-label="뒤로" onClick=${back}><${I} n="left"/></button><h1 class=${lz?'lz':''} style=${{flex:1}}>${t}</h1>${right}</header>`;
+const Dates=({flat})=>{const[box,th]=useThumb(S.date);return html`<div class=${'dates'+(flat?' flat':'')} role="group" aria-label="가는 날" ref=${box}>${th}${[0,1,2,3,4,5,6].map(n=>{const d=add(today(),n);return html`<button key=${d} aria-pressed=${S.date===d} onClick=${()=>set({date:d})}>${n===0?'오늘':n===1?'내일':`${WD[D(d).getDay()]} ${D(d).getDate()}일`}</button>`})}</div>`};
+const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><span class="m"><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span><${Stat} s=${s}/></button>`};
 const When=({d})=>html`<span class="when"><span>${D(d).getMonth()+1+'월'}</span><b>${D(d).getDate()}</b><span>${WD[D(d).getDay()]}</span></span>`;
-const Ev=({e})=>{const s=evState(e);return html`<button class="ev" onClick=${()=>go('event-'+e.id)}><${When} d=${e.d[0]}/><span class="m"><strong>${e.n}</strong><span class="sub">${court(e.c).a+' · '+court(e.c).s}</span><span class="st"><${Badge} c=${s.cl}>${s.t}</${Badge}>${s.b&&html`<span>${s.b}</span>`}</span></span></button>`};
+const Ev=({e})=>{const s=evState(e);return html`<button class="ev" data-k=${e.id} onClick=${()=>go('event-'+e.id)}><${When} d=${e.d[0]}/><span class="m"><strong>${e.n}</strong><span class="sub">${court(e.c).a+' · '+court(e.c).s}</span><span class="st"><${Badge} c=${s.cl}>${s.t}</${Badge}>${s.b&&html`<span>${s.b}</span>`}</span></span></button>`};
 const More=({fn,children})=>html`<button class="more" onClick=${fn}><span>${children}</span><${I} n="right"/></button>`;
 
-function found(){
- const f=S.f,q=S.q.replace(/\s/g,'');
+const Opt=({on,fn,t,d})=>html`<button class="opt" role="checkbox" aria-checked=${on} onClick=${fn}><span><${I} n="check"/></span><div><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</div></button>`;
+function found(f=S.f){
+ const q=S.q.replace(/\s/g,'');
  const l=COURTS.map(c=>({...c,km:dist(S.dong,c)})).filter(c=>(!q||(c.n+c.a+c.r).replace(/\s/g,'').includes(q))&&(!f.open||state(c).k==='open')&&(!f.how.length||f.how.includes(c.how))&&(!f.who||c.who==='누구나')&&(!f.free||!c.won)&&(!f.holes.length||f.holes.includes(c.h>=27?27:c.h))&&(!f.rent||c.rent)&&(!f.park||c.park));
  return l.sort((a,b)=>S.sort==='name'?a.n.localeCompare(b.n,'ko'):a.km-b.km);
 }
@@ -557,6 +689,7 @@ const Art=()=>html`<svg class="art" viewBox="0 0 400 190" aria-hidden="true">
 </svg>`;
 
 function Home(){
+ const[wkBox,wkTh]=useThumb(S.wd);
  const near=COURTS.map(c=>({...c,km:dist(S.dong,c)})).filter(c=>state(c,today()).k==='open').sort((a,b)=>a.km-b.km).slice(0,3);
  const wn=WEATHER[0],evs=EVENTS.filter(e=>['now','hurry'].includes(evState(e).k)),w=WEATHER[S.wd],wd=add(today(),S.wd),night=hour()>=17||hour()<6;
  const word={sun:'맑아요',cloud:'구름이 껴요',rain:'비가 와요',snow:'눈이 와요'};
@@ -571,8 +704,8 @@ function Home(){
  <section class="card"><h2>지금 접수하는 대회</h2>${evs.slice(0,3).map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}${!evs.length&&html`<div class="empty"><b>접수 중인 대회가 없어요</b><span>다음 대회 일정을 달력에서 볼 수 있어요.</span></div>`}
   <${More} fn=${()=>go('calendar')}>대회 달력 보기</${More}></section>
  <section class="card"><h2>이번 주 날씨</h2><p class="sub">${S.dong.n+' 기준'}</p>
-  <div class="week">${WEATHER.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
-  <div class="wday"><b>${`${mdw(wd)} · ${ok(w)?'나가기 괜찮아요':'쉬는 게 좋아요'}`}</b><p class="sub">${`아침 ${w[2]}도, 낮 ${w[1]}도 · ${w[0]==='snow'?'눈':'비'} 올 확률 ${w[3]}%`}</p></div></section>
+  <div class="week" ref=${wkBox}>${wkTh}${WEATHER.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
+  <div class="wday swap" key=${S.wd}><b>${`${mdw(wd)} · ${ok(w)?'나가기 괜찮아요':'쉬는 게 좋아요'}`}</b><p class="sub">${`아침 ${w[2]}도, 낮 ${w[1]}도 · ${w[0]==='snow'?'눈':'비'} 올 확률 ${w[3]}%`}</p></div></section>
  <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p></${Fragment}>`;
 }
 
@@ -582,11 +715,11 @@ function Find({view}){
  return html`<${Fragment}><header class="fh"><div class="px sbar"><label class="sbox"><${I} n="search"/><input id="q" type="search" enterKeyHint="search" placeholder="구장 이름, 동네" aria-label="구장 이름이나 동네로 찾기" value=${S.q} onInput=${e=>set({q:e.target.value})}/>${S.q&&html`<button class="ib" style=${{width:44}} aria-label="지우기" onClick=${()=>set({q:''})}><${I} n="x"/></button>`}</label>
    <button class="dong" onClick=${()=>set({sheet:{t:'dong'}})}><span>${S.dong.n.split(' ').pop()}</span><${I} n="down"/></button></div>
   <div class="px"><${Seg} v=${view} fn=${go} o=${[['map','지도','map'],['list','목록','list']]}/></div>
-  <div class="chips" style=${{padding:'2px 16px'}}><${Chip} on=${F.open} fn=${()=>setF({open:!F.open})}>${F.open?'✓ ':''}열린 곳만</${Chip}><${Chip} on=${n} fn=${()=>set({sheet:{t:'filter'}})}><${I} n="tune"/><span>${n?`조건 ${n}개`:'조건 고르기'}</span></${Chip}><${Chip} on=${F.how.includes('onsite')} fn=${()=>setF({how:flip(F.how,'onsite')})}>현장 접수</${Chip}><${Chip} on=${F.free} fn=${()=>setF({free:!F.free})}>무료</${Chip}></div></header>
+  <div class="chips" style=${{padding:'2px 16px'}}><${Chip} on=${F.open} fn=${()=>setF({open:!F.open})}>${F.open&&html`<span class="swap"><${I} n="check"/></span>`}<span>열린 곳만</span></${Chip}><${Chip} on=${n} fn=${()=>set({sheet:{t:'filter'}})}><${I} n="tune"/><span>${n?`조건 ${n}개`:'조건 고르기'}</span></${Chip}><${Chip} on=${F.how.includes('onsite')} fn=${()=>setF({how:flip(F.how,'onsite')})}>현장 접수</${Chip}><${Chip} on=${F.free} fn=${()=>setF({free:!F.free})}>무료</${Chip}></div></header>
  <div class="screen grey" data-scroll>
   ${view==='map'?html`<${NaverMap} key=${S.look.map||'simple'} look=${S.look.map||'simple'} items=${l}/>`:html`<${Dates} flat/>`}
-  <div class="lh"><h2 aria-live="polite">${view==='map'&&S.vis?`지도에 보이는 구장 ${shown.length}곳`:`구장 ${shown.length}곳`}</h2><button onClick=${()=>set({sort:S.sort==='near'?'name':'near'})}><span>${S.sort==='near'?'가까운 순':'이름순'}</span><${I} n="down"/></button></div>
-  ${shown.length>0&&html`<div class="rows">${shown.map(c=>html`<${Court} key=${c.id} c=${c}/>`)}</div>`}
+  <div class="lh"><h2 aria-live="polite"><span>${view==='map'&&S.vis?'지도에 보이는 구장':'구장'}</span> <${Num} v=${shown.length}/><span>곳</span></h2><button onClick=${()=>set({sort:S.sort==='near'?'name':'near'})}><${Swap} t=${S.sort==='near'?'가까운 순':'이름순'}/><${I} n="down"/></button></div>
+  ${shown.length>0&&html`<${Rows} sig=${shown.map(c=>c.id).join()}>${shown.map(c=>html`<${Court} key=${c.id} c=${c}/>`)}</${Rows}>`}
   ${!shown.length&&html`<div class="empty"><b>${l.length?'지금 보이는 지도에는 구장이 없어요':'조건에 맞는 구장이 없어요'}</b><span>${l.length?`가장 가까운 곳은 ${l[0].a}에 있어요.`:'찾는 말이나 조건을 바꿔 보세요.'}</span><button class="btn weak" onClick=${()=>l.length?set({go:{lat:l[0].lat,lng:l[0].lng,zoom:13,n:S.go.n+1}}):set({q:'',f:F0})}>${l.length?'그곳으로 지도 옮기기':'조건 모두 지우기'}</button></div>`}
   <p class="note">구장 위치와 운영 상태는 예시예요.</p></div></${Fragment}>`;
 }
@@ -596,19 +729,20 @@ function CourtPage({c}){
  const no=s.k==='rest'||s.k==='soon',called=S.calls.includes(c.id),book=nextBook();
  const act=()=>set({sheet:{t:'act',c}});
  const re=()=>{set({calls:flip(S.calls,c.id)});toast(called?'알림을 껐어요':'문 여는 날 알려드릴게요')};
- return html`<${Fragment}><${Top} t="" right=${html`<button class=${'ib'+(on?' on':'')} aria-pressed=${on} aria-label="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button>`}/>
+ return html`<${Fragment}><${Top} t=${c.n} lz right=${html`<button class=${'ib'+(on?' on':'')+(on&&S.beat===c.id?' beat':'')} aria-pressed=${on} aria-label="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button>`}/>
  <div class="screen" data-scroll><div class="dh"><h1 tabindex="-1">${c.n}</h1><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span></div>
   <div class=${'state s-'+s.k}><${I} n=${ICON[s.k]}/><b>${s.t}</b><span>${s.s}</span></div>
-  <section class="sec"><h2>${no?'문을 열면 이렇게 이용해요':'이렇게 이용해요'}</h2><div class="method"><span><${I} n=${H.i}/></span><b>${H.t}</b></div><ol class="steps">${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
-   ${c.how==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}>${called?'알림 끄기':'알림 받기'}</button></div>`}</section>
+  <section class="sec"><h2>${no?'문을 열면 이렇게 이용해요':'이렇게 이용해요'}</h2><div class="method"><span><${I} n=${H.i}/></span><b>${H.t}</b></div><ol class="steps" data-see>${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
+   ${c.how==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}><${Swap} t=${called?'알림 끄기':'알림 받기'}/></button></div>`}</section>
   <section class="sec"><h2>가기 전에 확인하세요</h2><dl class="info">${[['이용 요금',won(c.won)+(c.won?' (18홀 1회)':'')],['운영 시간',`${oc(c.open)} ~ ${oc(c.close)}`],['쉬는 날',c.off.length?`매주 ${c.off.map(x=>WD[x]).join(', ')}요일`:'없음'],['이용 대상',c.who==='누구나'?'누구나 이용할 수 있어요':`${c.who} 이용해요`],['코스',`${c.h}홀`],['장비 빌리기',c.rent?'채와 공을 빌려줘요':'직접 가져가야 해요'],['주차',c.park?'할 수 있어요':'주차장이 없어요']].map(([a,b])=>html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl></section>
-  <section class="sec"><h2>이 시간이 한가해요</h2><ul class="busy">${[['오전 9~12시',92,'붐벼요'],['오후 12~3시',58,'보통'],['오후 3~5시',28,'한가해요']].map(([a,w,t],n)=>html`<li key=${a} class=${n===2?'best':''}><span>${a}</span><i style=${{'--w':w+'%'}}/><b>${t}</b></li>`)}</ul></section>
+  <section class="sec"><h2>이 시간이 한가해요</h2><ul class="busy" data-see>${[['오전 9~12시',92,'붐벼요'],['오후 12~3시',58,'보통'],['오후 3~5시',28,'한가해요']].map(([a,w,t],n)=>html`<li key=${a} class=${n===2?'best':''}><span>${a}</span><i style=${{'--w':w+'%'}}/><b>${t}</b></li>`)}</ul></section>
   ${ev.length>0&&html`<section class="sec"><h2>여기서 열리는 대회</h2>${ev.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</section>`}
   <p class="note">${`${md(add(today(),-1))}에 전화로 확인한 정보라고 가정한 예시예요.`}</p></div>
- <div class="cta"><button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><span>${called?'알림 받는 중':'문 열면 알려 주세요'}</span></button>`:html`<button class="btn" onClick=${act}><${I} n=${c.how==='onsite'?'pin':H.i}/><span>${H.cta}</span></button>`}</div></${Fragment}>`;
+ <div class="cta"><button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><${Swap} t=${called?'알림 받는 중':'문 열면 알려 주세요'}/></button>`:html`<button class="btn" onClick=${act}><${I} n=${c.how==='onsite'?'pin':H.i}/><span>${H.cta}</span></button>`}</div></${Fragment}>`;
 }
 
 function Events({view}){
+ const ymWas=useRef(S.ym),dir=useRef(''),sw=useRef(null);if(ymWas.current!==S.ym){dir.current=S.ym>ymWas.current?' nx':' pv';ymWas.current=S.ym}
  const t=today(),[y,m]=S.ym.split('-').map(Number),first=new Date(y,m-1,1).getDay(),last=new Date(y,m,0).getDate();
  const reg=e=>S.evR==='전체'||court(e.c).r===S.evR, on=d=>EVENTS.filter(e=>reg(e)&&d>=e.d[0]&&d<=(e.d[1]||e.d[0]));
  const mv=n=>set({ym:key(new Date(y,m-1+n,1)).slice(0,7),day:null});
@@ -616,11 +750,11 @@ function Events({view}){
  const groups=Object.entries(l.reduce((o,e)=>((o[e.d[0].slice(0,7)]||=[]).push(e),o),{}));
  return html`<${Fragment}><header class="th"><h1>대회 일정</h1><${Seg} v=${view} fn=${go} o=${[['calendar','달력','cal'],['events','목록','list']]}/><div class="chips">${['전체',...REGIONS].map(r=>html`<${Chip} key=${r} on=${S.evR===r} fn=${()=>set({evR:r,day:null})}>${r}</${Chip}>`)}</div></header>
  <div class="screen grey" data-scroll>
-  ${view==='calendar'?html`<div class="cal"><div class="calh"><button class="ib" aria-label="지난달" onClick=${()=>mv(-1)}><${I} n="left"/></button><h2 aria-live="polite">${`${y}년 ${m}월`}</h2><button class="ib" aria-label="다음 달" onClick=${()=>mv(1)}><${I} n="right"/></button></div>
-   <div class="grid">${[...WD].map(w=>html`<span key=${w}>${w}</span>`)}${Array.from({length:first},(_,n)=>html`<i key=${'x'+n}/>`)}${Array.from({length:last},(_,n)=>{const d=`${S.ym}-${pad(n+1)}`,c=on(d).length,red=D(d).getDay()===0||HOLIDAY.includes(d);return html`<button key=${d} disabled=${!c} aria-pressed=${S.day===d} aria-label=${`${mdw(d)} ${c?`대회 ${c}개`:'대회 없음'}`} class=${`day${c?' has':''}${red?' sun':''}${d===t?' today':''}`} onClick=${()=>set({day:S.day===d?null:d})}><span>${n+1}</span>${c>0&&html`<small>${c+'개'}</small>`}</button>`})}</div></div>
-   <div class="lh"><h2>${S.day?`${md(S.day)} 대회`:`${m}월 대회 ${l.length}개`}</h2>${S.day?html`<button onClick=${()=>set({day:null})}>한 달 모두 보기</button>`:S.ym!==t.slice(0,7)&&html`<button onClick=${()=>set({ym:t.slice(0,7)})}>이번 달로</button>`}</div>`
+  ${view==='calendar'?html`<div class="cal" onPointerDown=${e=>{sw.current=[e.clientX,e.clientY]}} onPointerUp=${e=>{const a=sw.current;sw.current=null;if(!a)return;const dx=e.clientX-a[0];if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(e.clientY-a[1]))mv(dx<0?1:-1)}}><div class="calh"><button class="ib" aria-label="지난달" onClick=${()=>mv(-1)}><${I} n="left"/></button><h2 aria-live="polite"><${Swap} t=${`${y}년 ${m}월`}/></h2><button class="ib" aria-label="다음 달" onClick=${()=>mv(1)}><${I} n="right"/></button></div>
+   <div class=${"grid"+dir.current} key=${S.ym}>${[...WD].map(w=>html`<span key=${w}>${w}</span>`)}${Array.from({length:first},(_,n)=>html`<i key=${'x'+n}/>`)}${Array.from({length:last},(_,n)=>{const d=`${S.ym}-${pad(n+1)}`,c=on(d).length,red=D(d).getDay()===0||HOLIDAY.includes(d);return html`<button key=${d} disabled=${!c} aria-pressed=${S.day===d} aria-label=${`${mdw(d)} ${c?`대회 ${c}개`:'대회 없음'}`} class=${`day${c?' has':''}${red?' sun':''}${d===t?' today':''}`} onClick=${()=>set({day:S.day===d?null:d})}><span>${n+1}</span>${c>0&&html`<small>${c+'개'}</small>`}</button>`})}</div></div>
+   <div class="lh"><h2>${S.day?html`<${Swap} t=${`${md(S.day)} 대회`}/>`:html`<span>${`${m}월 대회`}</span> <${Num} v=${l.length}/><span>개</span>`}</h2>${S.day?html`<button onClick=${()=>set({day:null})}>한 달 모두 보기</button>`:S.ym!==t.slice(0,7)&&html`<button onClick=${()=>set({ym:t.slice(0,7)})}>이번 달로</button>`}</div>`
   :html`<div class="chips" style=${{paddingTop:14}}>${['전체','접수 중','접수 예정','지난 대회'].map(x=>html`<button key=${x} class="chip" style=${S.evS===x?{}:{background:'#fff'}} aria-pressed=${S.evS===x} onClick=${()=>set({evS:x})}>${x}</button>`)}</div>`}
-  ${groups.map(([k,g])=>html`<${Fragment} key=${k}>${view==='events'&&html`<div class="lh"><h2>${`${+k.slice(0,4)}년 ${+k.slice(5)}월`}</h2></div>`}<div class="rows">${g.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</div></${Fragment}>`)}
+  ${groups.map(([k,g])=>html`<${Fragment} key=${view==='events'?k:'cal'}>${view==='events'&&html`<div class="lh"><h2>${`${+k.slice(0,4)}년 ${+k.slice(5)}월`}</h2></div>`}<${Rows} sig=${g.map(e=>e.id).join()}>${g.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</${Rows}></${Fragment}>`)}
   ${!l.length&&html`<div class="empty"><b>${view==='calendar'?'이 달에는 대회가 없어요':'조건에 맞는 대회가 없어요'}</b>${view==='calendar'?html`<button class="btn weak" onClick=${()=>mv(1)}>다음 달 보기</button>`:html`<button class="btn weak" onClick=${()=>set({evR:'전체',evS:'전체'})}>모두 보기</button>`}</div>`}
   <button class="sign" onClick=${()=>set({sheet:{t:'region'}})}><span><${I} n="bell"/></span><div><b>${S.regions.length?'새 대회 알림 받는 중':'새 대회가 나오면 알려드려요'}</b><p class="sub">${S.regions.length?S.regions.join(', '):'지역을 골라 두면 돼요'}</p></div><${I} n="right"/></button>
   <p class="note">날짜는 대회가 열리는 날이에요. 모두 예시예요.</p></div></${Fragment}>`;
@@ -630,12 +764,12 @@ function EventPage({e}){
  const s=evState(e),c=court(e.c),t=today(),al=S.alerts[e.id],can=s.k==='now'||s.k==='hurry',over=s.k==='past';
  const st=[['접수 시작',e.ap[0]],['접수 마감',e.ap[1]],['대회 날',e.d[0]]],now=st.findIndex(x=>t<=x[1]);
  const nd=gap(t,e.d[0]);
- return html`<${Fragment}><${Top} t="대회 안내"/><div class="screen" data-scroll><div class="dh"><${Badge} c=${s.cl}>${s.t}</${Badge}><h1 tabindex="-1">${e.n}</h1></div>
+ return html`<${Fragment}><${Top} t=${e.n} lz/><div class="screen" data-scroll><div class="dh"><${Badge} c=${s.cl}>${s.t}</${Badge}><h1 tabindex="-1">${e.n}</h1></div>
   <div class="big"><b>${evWhen(e)}</b><span>${`오전 9시 시작 · ${c.a}`}</span>${nd>0&&html`<span>${`대회까지 ${nd}일 남았어요`}</span>`}</div>
-  <section class="sec"><h2>${s.s}</h2><ol class="steps">${st.map(([a,d],n)=>html`<li key=${a} class=${now===-1||n<now?'done':n===now?'now':''}><em>${now===-1||n<now?html`<${I} n="check"/>`:n+1}</em><p><b>${a}</b><span>${mdw(d)}</span></p></li>`)}</ol></section>
+  <section class="sec"><h2>${s.s}</h2><ol class="steps" data-see>${st.map(([a,d],n)=>html`<li key=${a} class=${now===-1||n<now?'done':n===now?'now':''}><em>${now===-1||n<now?html`<${I} n="check"/>`:n+1}</em><p><b>${a}</b><span>${mdw(d)}</span></p></li>`)}</ol></section>
   <section class="sec"><h2>참가 안내</h2><dl class="info">${[['참가 자격',e.who],['참가비',won(e.won)],['모집 인원',`${e.seat}명`],['접수 방법','전화 또는 인터넷'],['여는 곳',`${c.a.split(' ')[1]||c.a} 파크골프협회`]].map(([a,b])=>html`<div key=${a}><dt>${a}</dt><dd>${b}</dd></div>`)}</dl></section>
   <section class="sec"><h2>대회가 열리는 구장</h2><${Court} c=${{...c,km:dist(S.dong,c)}}/></section><p class="note">화면 확인용 예시 대회예요.</p></div>
- ${!over&&html`<div class="cta">${can&&html`<button class="btn weak" onClick=${()=>set({sheet:{t:'alert',e}})}><${I} n=${al?'check':'bell'}/><span>${al?'알림 중':'알림'}</span></button>`}<button class="btn" style=${{flexGrow:can?1.6:1}} onClick=${()=>set({sheet:can?{t:'act',c,ev:e}:{t:'alert',e}})}><${I} n=${can?'phone':al?'check':'bell'}/><span>${can?'접수하기':al?'알림 받는 중':'알림 받기'}</span></button></div>`}</${Fragment}>`;
+ ${!over&&html`<div class="cta">${can&&html`<button class="btn weak" onClick=${()=>set({sheet:{t:'alert',e}})}><${I} n=${al?'check':'bell'}/><${Swap} t=${al?'알림 중':'알림'}/></button>`}<button class="btn" style=${{flexGrow:can?1.6:1}} onClick=${()=>set({sheet:can?{t:'act',c,ev:e}:{t:'alert',e}})}><${I} n=${can?'phone':al?'check':'bell'}/><span>${can?'접수하기':al?'알림 받는 중':'알림 받기'}</span></button></div>`}</${Fragment}>`;
 }
 
 const ALERT={start:'접수 시작하는 날',end:'접수 마감 3일 전',eve:'대회 하루 전'};
@@ -665,21 +799,28 @@ const Start=()=>html`<div class="start"><div class="tx"><h1 tabindex="-1">가까
 
 /* ═════════ I. 아래에서 올라오는 시트 ═════════ */
 function Sheet(){
- const s=S.sheet,ref=useRef(),was=useRef(),[q,setQ]=useState(''),[tmp,setTmp]=useState(null);
+ const [s,bye]=useLinger(S.sheet,SP.out.d),ref=useRef(),dim=useRef(),dg=useRef({y:0}),was=useRef(),[q,setQ]=useState(''),[tmp,setTmp]=useState(null);
  const id=s&&s.t+(s.e?.id||s.c?.id||'')+(s.txt||'');
  useEffect(()=>{if(!s)return;was.current=document.activeElement;setQ('');
   setTmp(s.t==='filter'?S.f:s.t==='alert'?S.alerts[s.e.id]||{on:evState(s.e).k==='soon'?['start','eve']:['end','eve'],way:'카카오톡'}:s.t==='region'?(S.regions.length?S.regions:['서울','경기·인천']):s.t==='edit'?{a:s.now,memo:s.memo||''}:null);
   ref.current?.focus();const k=e=>e.key==='Escape'&&set({sheet:null});addEventListener('keydown',k);
   return()=>{removeEventListener('keydown',k);was.current?.isConnected&&was.current.focus?.()}},[id]);
+ useLayoutEffect(()=>{const el=ref.current;if(!el)return;const on={backgroundColor:'rgba(25,31,40,.4)'},off={backgroundColor:'rgba(25,31,40,0)'};
+  if(bye){anim(el,[Y(dg.current.y+'px'),Y('100%')],SP.out,{fill:'forwards'});anim(dim.current,[on,off],SP.out,{fill:'forwards'})}
+  else{dg.current={y:0};el.style.transform='';el.scrollTop=0;anim(el,[Y('100%'),Y('0')],SP.sheet);anim(dim.current,[off,on],SP.sheet)}},[id,bye]);
+ useLayoutEffect(()=>{const el=ref.current;if(el)el.style.touchAction=el.scrollHeight<=el.clientHeight+1?'none':''});
  if(!s)return null;
+ // 아래로 끌어내려 닫기
+ const down=e=>{const el=ref.current;if(bye||e.button||e.target.closest('input,textarea'))return;if(!e.target.closest('.grab,h2')&&el.scrollHeight>el.clientHeight+1)return;dg.current={y:0,s:e.clientY,l:e.clientY,t:e.timeStamp,v:0,id:e.pointerId}};
+ const move=e=>{const g=dg.current,el=ref.current;if(g.s===undefined)return;const y=e.clientY-g.s;if(!g.on){if(Math.abs(y)<7)return;g.on=true;try{el.setPointerCapture(g.id)}catch{}}g.v=(e.clientY-g.l)/Math.max(1,e.timeStamp-g.t);g.l=e.clientY;g.t=e.timeStamp;g.y=y>0?y:y*.12;el.style.transform=`translateY(${g.y}px)`};
+ const up=()=>{const g=dg.current,el=ref.current;if(g.s===undefined)return;g.s=undefined;if(!g.on)return;if(g.y>110||(g.v>.55&&g.y>20)){buzz();set({sheet:null})}else{const y=g.y;g.y=0;el.style.transform='';anim(el,[Y(y+'px'),Y('0')],SP.pop)}};
  const close=()=>set({sheet:null});let b;
- const Opt=({on,fn,t,d})=>html`<button class="opt" role="checkbox" aria-checked=${on} onClick=${fn}><span><${I} n="check"/></span><div><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</div></button>`;
  if(s.t==='dong'){
   const l=DONGS.filter(d=>d.n.replace(/\s/g,'').includes(q.replace(/\s/g,'')));
   b=html`<h2>${s.msg||'어느 동네에서 찾을까요?'}</h2><label class="sbox" style=${{display:'flex'}}><${I} n="search"/><input id="dq" type="search" placeholder="동네 이름 (예: 송파)" value=${q} onInput=${e=>setQ(e.target.value)}/></label><div>${l.map(d=>html`<button key=${d.n} class="set" onClick=${()=>{setDong(d);if(s.home)go('home')}}><span style=${{fontWeight:d.n===S.dong.n?700:500}}>${d.n}</span>${d.n===S.dong.n&&html`<${I} n="check"/>`}</button>`)}${!l.length&&html`<p class="empty">찾는 동네가 없어요. 시나 구 이름으로 다시 찾아 보세요.</p>`}</div>`;
  }else if(s.t==='filter'&&tmp?.how){
   const T=(k,v)=>setTmp({...tmp,[k]:Array.isArray(tmp[k])?flip(tmp[k],v):!tmp[k]});
-  b=html`<h2>어떤 구장을 찾으세요?</h2><h3>이용 방법</h3><div class="wrap">${Object.entries(HOW).map(([k,x])=>html`<${Chip} key=${k} on=${tmp.how.includes(k)} fn=${()=>T('how',k)}><${I} n=${x.i}/><span>${k==='onsite'?'현장 접수':x.t}</span></${Chip}>`)}</div><h3>코스 크기</h3><div class="wrap">${[[9,'9홀'],[18,'18홀'],[27,'27홀 이상']].map(([v,t])=>html`<${Chip} key=${v} on=${tmp.holes.includes(v)} fn=${()=>T('holes',v)}>${t}</${Chip}>`)}</div><h3>그 밖에</h3><div class="wrap">${[['who','누구나 이용'],['free','무료'],['rent','장비 빌려줌'],['park','주차 가능']].map(([k,t])=>html`<${Chip} key=${k} on=${tmp[k]} fn=${()=>T(k)}>${t}</${Chip}>`)}</div><div class="two"><button class="btn grey" onClick=${()=>setTmp({...F0,open:tmp.open})}>지우기</button><button class="btn" onClick=${()=>set({f:tmp,sheet:null})}>적용하기</button></div>`;
+  b=html`<h2>어떤 구장을 찾으세요?</h2><h3>이용 방법</h3><div class="wrap">${Object.entries(HOW).map(([k,x])=>html`<${Chip} key=${k} on=${tmp.how.includes(k)} fn=${()=>T('how',k)}><${I} n=${x.i}/><span>${k==='onsite'?'현장 접수':x.t}</span></${Chip}>`)}</div><h3>코스 크기</h3><div class="wrap">${[[9,'9홀'],[18,'18홀'],[27,'27홀 이상']].map(([v,t])=>html`<${Chip} key=${v} on=${tmp.holes.includes(v)} fn=${()=>T('holes',v)}>${t}</${Chip}>`)}</div><h3>그 밖에</h3><div class="wrap">${[['who','누구나 이용'],['free','무료'],['rent','장비 빌려줌'],['park','주차 가능']].map(([k,t])=>html`<${Chip} key=${k} on=${tmp[k]} fn=${()=>T(k)}>${t}</${Chip}>`)}</div><div class="two"><button class="btn grey" onClick=${()=>setTmp({...F0,open:tmp.open})}>지우기</button><button class="btn" onClick=${()=>set({f:tmp,sheet:null})}><${Num} v=${found(tmp).length}/><span style=${{marginLeft:-6}}>곳 보기</span></button></div>`;
  }else if(s.t==='alert'&&tmp?.on){
   const e=s.e,ks=Object.keys(ALERT).filter(k=>({start:e.ap[0],end:add(e.ap[1],-3),eve:add(e.d[0],-1)})[k]>=today());
   b=html`<h2>언제 알려드릴까요?</h2><p class="sub">${e.n}</p><div>${ks.map(k=>html`<${Opt} key=${k} on=${tmp.on.includes(k)} fn=${()=>setTmp({...tmp,on:flip(tmp.on,k)})} t=${ALERT[k]} d=${mdw({start:e.ap[0],end:add(e.ap[1],-3),eve:add(e.d[0],-1)}[k])}/>`)}</div><h3>어디로 받을까요?</h3><${Seg} v=${tmp.way} fn=${w=>setTmp({...tmp,way:w})} o=${[['카카오톡','카카오톡'],['문자','문자']]}/><p class="sub">초안이라 실제로 보내지는 않아요.</p><div class="two"><button class="btn grey" onClick=${()=>{const a={...S.alerts};delete a[e.id];set({alerts:a,sheet:null})}}>${S.alerts[e.id]?'알림 끄기':'닫기'}</button><button class="btn" onClick=${()=>{const on=tmp.on.filter(k=>ks.includes(k));if(!on.length)return toast('알림 받을 날을 하나 골라 주세요');set({alerts:{...S.alerts,[e.id]:{...tmp,on}},sheet:null});toast(`${tmp.way}${tmp.way==='문자'?'로':'으로'} 알려드릴게요`)}}>알림 받기</button></div>`;
@@ -691,7 +832,7 @@ function Sheet(){
  }else if(s.t==='edit'&&tmp&&'memo' in tmp){
   b=html`<h2>이 부분을 어떻게 바꿀까요?</h2><label>문구<textarea id="et" rows="2" value=${tmp.a} onInput=${e=>setTmp({...tmp,a:e.target.value})}/></label><label>디자인 요청 메모<textarea id="em" rows="2" placeholder="예: 버튼을 더 크게, 이 카드는 맨 위로" value=${tmp.memo} onInput=${e=>setTmp({...tmp,memo:e.target.value})}/></label><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>{const a=tmp.a.trim(),memo=tmp.memo.trim();if(a!==s.txt||memo)saveEdit({id:s.eid||'e'+Date.now().toString(36),before:s.txt,after:a||s.txt,memo,screen:S.hash,at:new Date().toISOString()});close()}}>저장하기</button></div>`;
  }
- return html`<div class="dim" data-noedit onClick=${e=>e.target===e.currentTarget&&close()}><div class="sheet" role="dialog" aria-modal="true" tabindex="-1" ref=${ref}>${b}</div></div>`;
+ return html`<div class="dim" data-noedit ref=${dim} onClick=${e=>e.target===e.currentTarget&&close()}><div class=${'sheet'+(s.t==='dong'?' tall':'')} role="dialog" aria-modal="true" tabindex="-1" ref=${ref} onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up}><div class="grab"/>${b}</div></div>`;
 }
 
 /* ═════════ J. 초안 수정 도구 ═════════
@@ -731,29 +872,81 @@ function Panel(){
  <h3>포인트 색</h3><div class="sw">${Object.entries(LOOK).map(([k,v])=>html`<button key=${k} style=${{'--c':v[0]}} title=${v[3]} aria-label=${v[3]} aria-pressed=${L.p===k} onClick=${()=>set({look:{...L,p:k}})}/>`)}</div>
  <h3>지도 표시</h3><${Seg} v=${L.map||'simple'} fn=${m=>{set({look:{...L,map:m}});if(S.hash!=='map')go('map')}} o=${[['simple','단순하게'],['road','도로만'],['full','원래대로']]}/>
  <h3>글자 크기</h3><${Seg} v=${L.k} fn=${k=>set({look:{...L,k}})} o=${[[1,'기본'],[1.18,'크게'],[1.3,'더 크게']]}/>
+ <h3>움직임</h3><${Seg} v=${L.mo??1} fn=${mo=>set({look:{...L,mo}})} o=${[[1,'보통'],[2.5,'천천히'],[0,'끄기']]}/>
  <h3>모서리</h3><${Seg} v=${L.r} fn=${r=>set({look:{...L,r}})} o=${[[1,'둥글게'],[.45,'각지게']]}/>
  <h3>시간 바꿔 보기</h3><${Seg} v=${S.time} fn=${t=>set({time:t})} o=${[['day','오전 10시'],['night','저녁 8시'],['real','지금']]}/>
  <button class="pb" style=${{marginTop:20}} onClick=${copy}>수정 내용 모두 복사하기</button></aside>`;
 }
 
-/* ═════════ K. 앱 틀 ═════════ */
+/* ═════════ K. 앱 틀 ═════════
+   바닥 화면(홈·구장 찾기·대회·내 정보) 위로 상세 화면이 앱처럼 쌓입니다.
+   바닥은 그대로 남아 있어서, 돌아오면 지도와 스크롤 위치가 유지됩니다. */
+const rootOf=x=>({home:'home',map:'find',list:'find',calendar:'cup',events:'cup',me:'me',start:'start'})[x];
+let idx=0,lid=0,uaMoved=false,booted=false;
+function nav(x,isBack){
+ const st=S.stack,top=st[st.length-1],p={hash:x,sheet:null,out:null};let k=null;
+ if(rootOf(x)){p.root=x;p.stack=[];if(top){p.out=top;k='pop'}}
+ else if(top?.x===x)return;
+ else if(isBack&&st[st.length-2]?.x===x){p.stack=st.slice(0,-1);p.out=top;k='pop'}
+ else{p.stack=[...st,{x,id:'d'+(++lid),from:document.activeElement}];k=isBack?null:'push'}
+ if(uaMoved||!booted){k=null;p.out=null} // 사파리가 이미 밀어서 보여 준 경우에는 다시 움직이지 않습니다
+ p.tr={k,out:p.out};set(p);
+}
 const pos={};
-function App(){
- useS();const x=S.hash,ref=useRef(),L=S.look,v=LOOK[L.p]||LOOK.blue;
- useEffect(()=>{const el=ref.current?.querySelector('[data-scroll]');if(!el)return;el.scrollTop=pos[x]||0;const f=()=>{pos[x]=el.scrollTop};el.addEventListener('scroll',f,{passive:true});return()=>el.removeEventListener('scroll',f)},[x]);
- useEffect(paint);
- useEffect(()=>{const r=document.documentElement.style;r.setProperty('--p',v[0]);r.setProperty('--p-deep',v[1]);r.setProperty('--p-weak',v[2]);r.setProperty('--k',L.k);r.setProperty('--r',L.r)},[L]);
+function useScreen(ref,x,keep){useEffect(()=>{
+ const box=ref.current,el=box?.querySelector('[data-scroll]'),see=[...(box?.querySelectorAll('[data-see]')||[])];let io;
+ if(see.length){if(still()||!window.IntersectionObserver)see.forEach(e=>e.dataset.seen=1);else{io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen=1;io.unobserve(e.target)}}),{threshold:.3});see.forEach(e=>io.observe(e))}}
+ if(!el)return()=>io?.disconnect();
+ if(keep)el.scrollTop=pos[x]||0;
+ const f=()=>{if(keep)pos[x]=el.scrollTop;box.dataset.s=el.scrollTop>52?1:0};f();el.addEventListener('scroll',f,{passive:true});return()=>{el.removeEventListener('scroll',f);io?.disconnect()}},[x])}
+function Root({x}){const ref=useRef();useScreen(ref,x,true);
+ return html`<div class="rootv rise" ref=${ref}>${x==='start'?html`<${Start}/>`:rootOf(x)==='find'?html`<${Find} view=${x}/>`:rootOf(x)==='cup'?html`<${Events} view=${x}/>`:html`<div class="screen grey" data-scroll>${x==='me'?html`<${Me}/>`:html`<${Home}/>`}</div>`}</div>`}
+function Detail({l,out,under}){const ref=useRef(),x=l.x;useScreen(ref,x,false);
  const c=x.startsWith('court-')&&court(x.slice(6)),e=x.startsWith('event-')&&EVENTS.find(y=>y.id===x.slice(6));
- const tab=x==='map'||x==='list'?1:x==='calendar'||x==='events'?2:x==='me'?3:0;
- const full=c||e||x==='alerts'||x==='start';
- const body=c?html`<${CourtPage} key=${x} c=${c}/>`:e?html`<${EventPage} key=${x} e=${e}/>`:x==='alerts'?html`<${Alerts}/>`:x==='start'?html`<${Start}/>`:tab===1?html`<${Find} view=${x}/>`:tab===2?html`<${Events} view=${x}/>`:html`<div class="screen grey" data-scroll key=${x}>${x==='me'?html`<${Me}/>`:html`<${Home}/>`}</div>`;
+ return html`<div class=${'layer'+(out?' out':'')} data-l=${l.id} ref=${ref} inert=${out||under?'':undefined}>${c?html`<${CourtPage} c=${c}/>`:e?html`<${EventPage} e=${e}/>`:html`<${Alerts}/>`}<i class="shade"/></div>`}
+function Toast(){const[t,bye]=useLinger(S.toast,200);return t?html`<div class=${'toast'+(bye?' bye':'')} key=${S.toastN} role="status" data-noedit><${I} n="check"/><span>${t}</span></div>`:null}
+
+// 왼쪽 끝에서 밀어 뒤로 가기
+const DRAG={x:0};
+const layers=box=>{const st=S.stack,g=id=>box.querySelector(`[data-l="${id}"]`);return[g(st[st.length-1]?.id),g(st[st.length-2]?.id||'base')]};
+const place=(top,und,x,w)=>{top.style.transform=x===null?'':`translateX(${x}px)`;und.style.transform=x===null?'':`translateX(${-.26*(w-x)}px)`;const s=und.querySelector(':scope>.shade');if(s)s.style.opacity=x===null?'':1-x/w};
+function swipeBack(box){
+ let d=null;
+ const down=e=>{if(!S.stack.length||S.out||S.sheet||S.editing||e.button)return;const r=box.getBoundingClientRect();if(e.clientX-r.left<=32)d={x:e.clientX,y:e.clientY,w:r.width,l:e.clientX,t:e.timeStamp,v:0,id:e.pointerId}};
+ const move=e=>{if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){d=null;return}if(dx<8)return;d.on=true;try{box.setPointerCapture(d.id)}catch{}}
+  d.v=(e.clientX-d.l)/Math.max(1,e.timeStamp-d.t);d.l=e.clientX;d.t=e.timeStamp;d.now=Math.max(0,dx);const[a,b]=layers(box);if(a)place(a,b,d.now,d.w)};
+ const up=e=>{const g=d;d=null;if(!g?.on)return;const[a,b]=layers(box);if(!a)return;
+  if(e.type==='pointerup'&&(g.now>g.w*.35||g.v>.5)){buzz();DRAG.x=g.now;back()}
+  else{place(a,b,null);anim(a,[X(g.now+'px'),X('0')],SP.snap);anim(b,[X(-.26*(g.w-g.now)+'px'),X('-26%')],SP.snap)}};
+ box.addEventListener('pointerdown',down);box.addEventListener('pointermove',move);box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+}
+
+function App(){
+ useS();const x=S.root,ref=useRef(),box=useRef(),L=S.look,v=LOOK[L.p]||LOOK.blue,st=S.stack,tab=['home','find','cup','me'].indexOf(rootOf(x));
+ useEffect(paint);
+ useEffect(()=>swipeBack(box.current),[]);
+ useLayoutEffect(()=>{const el=document.documentElement,r=el.style;r.setProperty('--p',v[0]);r.setProperty('--p-deep',v[1]);r.setProperty('--p-weak',v[2]);r.setProperty('--k',L.k);r.setProperty('--r',L.r);r.setProperty('--m',L.mo||1);el.classList.toggle('still',L.mo===0)},[L]);
+ useLayoutEffect(()=>{
+  const t=S.tr;if(!t?.k)return;const q=id=>box.current.querySelector(`[data-l="${id}"]`),n=st.length,fin=s=>s?.querySelector(':scope>.shade');
+  if(t.k==='push'){const a=q(st[n-1].id),b=q(st[n-2]?.id||'base');anim(a,[X('100%'),X('0')],SP.page);anim(b,[X('0'),X('-26%')],SP.page);anim(fin(b),[{opacity:0},{opacity:1}],SP.page);a?.querySelector('.dh h1')?.focus({preventScroll:true});return}
+  const a=q(t.out.id),b=q(st[n-1]?.id||'base'),dx=DRAG.x,w=a?.offsetWidth||1;DRAG.x=0;if(a&&b)place(a,b,null);
+  anim(b,[X(-.26*(w-dx)+'px'),X('0')],SP.page);anim(fin(b),[{opacity:1-dx/w},{opacity:0}],SP.page);
+  anim(a,[X(dx+'px'),X('100%')],SP.page,{fill:'forwards'}).then(()=>{if(S.out===t.out)set({out:null});t.out.from?.isConnected&&t.out.from.focus?.({preventScroll:true})});
+ },[S.tr]);
  return html`<div class=${'desk'+(S.editing?' editing':'')}><main class="phone" ref=${ref}>
   ${S.editing&&html`<div class="ebar" data-noedit><span>고칠 곳을 누르세요</span><button onClick=${()=>set({editing:false})}>끝내기</button></div>`}
-  ${body}
-  ${!full&&html`<nav class="tabs" aria-label="주요 메뉴">${[['home','홈','home'],['map','구장 찾기','pin'],['calendar','대회','cup'],['me','내 정보','user']].map(([k,t,i],n)=>html`<button key=${k} aria-current=${tab===n?'page':undefined} onClick=${()=>go(k)}><${I} n=${i}/><span>${t}</span></button>`)}</nav>`}
-  <${Sheet}/>${S.toast&&html`<div class="toast" role="status" data-noedit><${I} n="check"/><span>${S.toast}</span></div>`}</main><${Panel}/></div>`;
+  <div class="stack" ref=${box}><div class="layer base" data-l="base" inert=${st.length?'':undefined}><${Root} key=${rootOf(x)} x=${x}/>
+   ${x!=='start'&&html`<nav class="tabs" aria-label="주요 메뉴">${[['home','홈','home'],['map','구장 찾기','pin'],['calendar','대회','cup'],['me','내 정보','user']].map(([k,t,i],n)=>html`<button key=${k} aria-current=${tab===n?'page':undefined} onClick=${()=>go(k)}><${I} n=${i}/><span>${t}</span></button>`)}</nav>`}<i class="shade"/></div>
+   ${[...st,...(S.out?[S.out]:[])].map((l,n)=>html`<${Detail} key=${l.id} l=${l} out=${l===S.out} under=${n<st.length-1}/>`)}</div>
+  <${Sheet}/><${Toast}/></main><${Panel}/></div>`;
 }
-const route=()=>{const x=location.hash.slice(1);depth++;set({hash:/^(home|map|list|calendar|events|alerts|me|start|court-c\d+|event-e\d+)$/.test(x)?x:'home'})};
+addEventListener('popstate',e=>{uaMoved=!!e.hasUAVisualTransition});
+const route=()=>{
+ const h=location.hash.slice(1),x=/^(home|map|list|calendar|events|alerts|me|start|court-c\d+|event-e\d+)$/.test(h)?h:'home';
+ let i=history.state?.pg;const known=typeof i==='number',isBack=known?i<idx:S.stack[S.stack.length-2]?.x===x;
+ if(!known){i=booted?idx+1:0;try{history.replaceState({...history.state,pg:i},'')}catch{}}
+ idx=i;nav(x,isBack);uaMoved=false;booted=true;
+};
 addEventListener('hashchange',route);
 const HOT=['q','date','time','f','sort','ym','day','evR','evS','wd','login','editing'];
 const boot=d=>{if(d&&d.v===1)HOT.forEach(k=>k in d&&(S[k]=d[k]));if(S.date<today())S.date=today();route();ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`)};
