@@ -85,7 +85,8 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .today div{flex:1}
 .today h1{font-size:var(--f-xl);line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
 .today p{margin-top:2px}
-.today .wx{width:58px;height:58px;flex:none}
+.wxb{flex:none;width:96px;height:96px;margin:-10px -6px -10px 0;border-radius:50%}
+.wxc{display:block;width:100%;height:100%;overflow:visible}
 .card{background:#fff;border-radius:calc(20px*var(--r));margin:12px 12px 0;padding:20px 20px 4px}
 .card.pad{padding-bottom:20px}
 .card>h2{font-size:var(--f-lg);line-height:1.45}
@@ -107,7 +108,14 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .court+.court,.ev+.ev{border-top:1px solid var(--g100)}
 .court .m,.ev .m{flex:1;display:grid;gap:1px;justify-items:start}
 .court strong,.ev strong{line-height:1.45;color:var(--g800)}
-.court .badge{margin-top:2px}
+.court{align-items:center}
+.court .badge{margin-bottom:2px}
+.pic{position:relative;flex:none;overflow:hidden;background:var(--g100);display:block}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.court .pic{width:84px;height:84px;border-radius:calc(16px*var(--r))}
+.court .pic.off svg,.court .pic.off img{filter:grayscale(.75);opacity:.6}
+.dpic{margin:2px 20px 14px;aspect-ratio:2/1;border-radius:calc(20px*var(--r))}
+.dpic em{position:absolute;right:10px;bottom:10px;padding:3px 9px;border-radius:8px;background:rgba(25,31,40,.6);color:#fff;font-style:normal;font-size:var(--f-xs)}
 .ev .st{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;color:var(--g600);font-size:var(--f-s)}
 .when{flex:none;width:calc(46px*var(--k));border-radius:calc(14px*var(--r));background:var(--g100);display:grid;justify-items:center;padding:6px 0;line-height:1.3;font-size:min(var(--f-xs),16px);color:var(--g600)}
 .when b{font-size:var(--f-md);color:var(--g800);line-height:1.25}
@@ -321,6 +329,33 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .load{display:block;background:linear-gradient(100deg,#eef0f2 40%,#f8f9fa 50%,#eef0f2 60%) 0 0/200% 100%;animation:shim calc(1.4s*var(--m)) linear infinite}
 .load i{position:absolute;width:104px;height:36px;border-radius:10px;background:#fff;opacity:.85}
 .load span{position:absolute;left:0;right:0;bottom:24px;text-align:center}
+/* 날씨 캐릭터: 날씨마다 다르게 움직이고, 누르면 폴짝 뛰며 웃습니다 */
+@keyframes w-spin{to{transform:rotate(360deg)}}
+@keyframes w-bob{50%{transform:translateY(-3px)}}
+@keyframes w-drift{50%{transform:translateX(5px)}}
+@keyframes w-peek{50%{transform:translate(3px,-4px)}}
+@keyframes w-blink{0%,93%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
+@keyframes w-fall{0%{opacity:0;transform:translateY(-6px)}25%,70%{opacity:1}100%{opacity:0;transform:translateY(20px)}}
+@keyframes w-snow{0%{opacity:0;transform:translate(0,-6px) rotate(0)}25%{opacity:1}50%{transform:translate(4px,7px) rotate(80deg)}75%{opacity:1}100%{opacity:0;transform:translate(-2px,20px) rotate(170deg)}}
+@keyframes w-twinkle{50%{opacity:.25;transform:scale(.6)}}
+@keyframes w-zzz{0%{opacity:0;transform:translate(-3px,6px) scale(.6)}30%,60%{opacity:1}100%{opacity:0;transform:translate(6px,-9px) scale(1.1)}}
+.w-spin{transform-origin:48px 48px;animation:w-spin calc(16s*var(--m)) linear infinite}
+.w-bob{animation:w-bob calc(3.2s*var(--m)) ease-in-out infinite}
+.w-drift{animation:w-drift calc(5s*var(--m)) ease-in-out infinite}
+.w-peek{animation:w-peek calc(4s*var(--m)) ease-in-out infinite}
+.w-eye{transform-origin:48px var(--ey,50px);animation:w-blink calc(4.2s*var(--m)) infinite}
+.w-drop{animation:w-fall calc(1.15s*var(--m)) linear infinite;animation-delay:calc(var(--d)*-1s)}
+.w-flake{animation:w-snow calc(2.8s*var(--m)) linear infinite;animation-delay:calc(var(--d)*-1s)}
+.w-star{animation:w-twinkle calc(2.2s*var(--m)) ease-in-out infinite;animation-delay:calc(var(--d)*-1s)}
+.w-z{animation:w-zzz calc(3s*var(--m)) ease-out infinite;animation-delay:calc(var(--d)*-1s)}
+.w-joy{opacity:0}.joy .w-joy{opacity:1}.joy .w-eye{opacity:0;animation:none}
+.joy .w-spin{animation-duration:calc(1.6s*var(--m))}
+.base[inert] .wxc *{animation-play-state:paused}
+/* 주간 날씨는 고른 날만 살짝 움직입니다 */
+.week .wx{overflow:visible}
+.week [aria-pressed=true] .s-spin{transform-origin:16px 16px;animation:w-spin calc(9s*var(--m)) linear infinite}
+.week [aria-pressed=true] .s-drift{animation:w-drift calc(3.6s*var(--m)) ease-in-out infinite}
+.week [aria-pressed=true] .s-fall{animation:w-bob calc(.9s*var(--m)) ease-in-out infinite}
 /* 시트·토스트 */
 .sheet{animation:none;padding-top:0}
 .sheet.tall{height:80%}
@@ -377,6 +412,7 @@ const MAP_START = { lat: 37.5665, lng: 126.9780, zoom: 14 };
 
 /* ═════════ B. 예시 데이터 (실제 구장·대회 정보로 교체할 곳) ═════════
    how: online 인터넷 · phone 전화 · kakao 카카오톡 · onsite 현장 접수
+   img: 구장 사진 파일(예: 'photos/c1.jpg') — 없으면 분위기에 맞춘 그림이 나옵니다
    off: 쉬는 요일(0=일 … 6=토) · rest: 휴장 기간 · opens: 새로 여는 날 · ask: 확인 중 */
 const COURTS = [
  {id:'c1',s:'시청마루',r:'서울',a:'서울 중구',lat:37.5665,lng:126.9780,h:9,how:'onsite',who:'누구나',won:0,off:[1],rent:1,park:0},
@@ -428,6 +464,8 @@ const EVENTS = [
  {id:'e12',n:'어버이날 효도 파크골프대회',d:['2027-05-08'],c:'c8',ap:['2027-04-05','2027-04-23'],who:'만 60세 이상',won:10000,seat:240}
 ];
 const WEATHER = [['sun',4,-4,10],['cloud',3,-5,20],['snow',0,-6,70],['sun',1,-8,10],['sun',5,-3,0],['cloud',6,-1,20],['rain',7,2,80]];
+const WX_TRY = { sun:['sun',4,-4,10], cloud:['cloud',3,-5,20], rain:['rain',7,2,80], snow:['snow',0,-6,70] };   // 수정 도구의 '날씨 바꿔 보기'
+const weather = () => [WX_TRY[S.wx],...WEATHER.slice(1)];
 const HOLIDAY = ['2026-12-25','2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-05','2027-05-13'];
 const DONGS = [['서울 중구',37.5665,126.9780],['서울 종로구',37.5735,126.9790],['서울 영등포구',37.5264,126.8962],['서울 강서구',37.5509,126.8495],['서울 마포구',37.5663,126.9019],['서울 송파구',37.5145,127.1060],['서울 강남구',37.5172,127.0473],['서울 노원구',37.6542,127.0568],['서울 광진구',37.5385,127.0823],['서울 구로구',37.4954,126.8874],['서울 은평구',37.6027,126.9291],['서울 강동구',37.5301,127.1238],['서울 서대문구',37.5791,126.9368],['서울 용산구',37.5326,126.9905],['서울 성동구',37.5634,127.0369],['서울 동대문구',37.5744,127.0396],['서울 중랑구',37.6063,127.0925],['서울 성북구',37.5894,127.0167],['서울 강북구',37.6396,127.0257],['서울 도봉구',37.6688,127.0471],['서울 양천구',37.5169,126.8665],['서울 금천구',37.4569,126.8955],['서울 동작구',37.5124,126.9393],['서울 관악구',37.4784,126.9516],['서울 서초구',37.4837,127.0324],['경기 고양시',37.6584,126.8320],['경기 수원시',37.2636,127.0286],['경기 성남시',37.4200,127.1265],['경기 용인시',37.2411,127.1776],['경기 김포시',37.6153,126.7156],['경기 하남시',37.5393,127.2148],['경기 양평군',37.4917,127.4875],['인천 연수구',37.4101,126.6783],['인천 남동구',37.4473,126.7315],['강원 춘천시',37.8813,127.7300],['강원 강릉시',37.7519,128.8761],['강원 원주시',37.3422,127.9202],['대전 유성구',36.3622,127.3561],['세종시',36.4801,127.2890],['충북 청주시',36.6424,127.4890],['충남 천안시',36.8151,127.1139],['충남 공주시',36.4466,127.1190],['전북 전주시',35.8242,127.1480],['광주 북구',35.1740,126.9120],['전남 순천시',34.9506,127.4872],['대구 달서구',35.8299,128.5327],['대구 달성군',35.7746,128.4314],['경북 포항시',36.0190,129.3435],['경북 구미시',36.1195,128.3446],['부산 해운대구',35.1631,129.1636],['부산 강서구',35.2122,128.9806],['울산 중구',35.5694,129.3328],['경남 창원시',35.2281,128.6811],['경남 양산시',35.3350,129.0372],['제주 제주시',33.4996,126.5312],['제주 서귀포시',33.2541,126.5601]].map(([n,lat,lng])=>({n,lat,lng}));
 const REGION_AT = {'서울':[37.86,126.75],'경기·인천':[37.18,127.05],'강원':[37.75,128.35],'충청':[36.45,127.20],'전라':[35.30,127.00],'경상':[35.65,128.75],'제주':[33.38,126.55]}; // 전국 보기에서 묶음 표시 위치
@@ -467,11 +505,33 @@ const svg = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}<
 const {createElement:h,Fragment,useState,useEffect,useLayoutEffect,useRef,useSyncExternalStore} = React;
 const html = htm.bind(h);
 const I = ({n}) => html`<svg class="i" viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML=${{__html:P[n]}}/>`;
-const WX = {sun:'<circle cx="16" cy="16" r="7" fill="#ffc342"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.800 6.800l2.100 2.100M23.100 23.100l2.100 2.100M6.800 25.200l2.100-2.100M23.100 8.900l2.100-2.100" stroke="#ffb331" stroke-width="2.600" stroke-linecap="round"/>',
- cloud:'<circle cx="21" cy="11" r="5.500" fill="#ffd158"/><path d="M9 25a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 25z" fill="#b0b8c1"/>',
- rain:'<path d="M9 20a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 20z" fill="#8b95a1"/><path d="m11 23-1.500 5M17 23l-1.500 5M23 23l-1.500 5" stroke="#4593fc" stroke-width="2.600" stroke-linecap="round"/>',
- snow:'<path d="M9 20a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 20z" fill="#b0b8c1"/><g fill="#64a8ff"><circle cx="10" cy="25" r="2"/><circle cx="16.500" cy="27" r="2"/><circle cx="23" cy="25" r="2"/></g>'};
+const WX = {sun:'<circle cx="16" cy="16" r="7" fill="#ffc342"/><path class="s-spin" d="M16 3v3M16 26v3M3 16h3M26 16h3M6.800 6.800l2.100 2.100M23.100 23.100l2.100 2.100M6.800 25.200l2.100-2.100M23.100 8.900l2.100-2.100" stroke="#ffb331" stroke-width="2.600" stroke-linecap="round"/>',
+ cloud:'<circle cx="21" cy="11" r="5.500" fill="#ffd158"/><path class="s-drift" d="M9 25a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 25z" fill="#b0b8c1"/>',
+ rain:'<path d="M9 20a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 20z" fill="#8b95a1"/><path class="s-fall" d="m11 23-1.500 5M17 23l-1.500 5M23 23l-1.500 5" stroke="#4593fc" stroke-width="2.600" stroke-linecap="round"/>',
+ snow:'<path d="M9 20a6 6 0 0 1 .5-12 7.500 7.500 0 0 1 14 2.200A5 5 0 0 1 23 20z" fill="#b0b8c1"/><g class="s-fall" fill="#64a8ff"><circle cx="10" cy="25" r="2"/><circle cx="16.500" cy="27" r="2"/><circle cx="23" cy="25" r="2"/></g>'};
 const Wx = ({n}) => html`<svg class="wx" viewBox="0 0 32 32" aria-hidden="true" dangerouslySetInnerHTML=${{__html:WX[n]}}/>`;
+
+/* 홈의 큰 날씨 캐릭터 (96×96) */
+const face=(y,eye,mouth,cheek,open=1)=>`<g style="--ey:${y}px">${open?`<g class="w-eye" fill="${eye}"><circle cx="41" cy="${y}" r="2.700"/><circle cx="55" cy="${y}" r="2.700"/></g>`:''}<path class="${open?'w-joy':''}" d="${open?`M37.500 ${y+1}q3.500-4.500 7 0M51.500 ${y+1}q3.500-4.500 7 0`:`M37.500 ${y}q3.500 3.500 7 0M51.500 ${y}q3.500 3.500 7 0`}" fill="none" stroke="${eye}" stroke-width="2.300" stroke-linecap="round"/><ellipse cx="35" cy="${y+6}" rx="4" ry="2.500" fill="${cheek}"/><ellipse cx="61" cy="${y+6}" rx="4" ry="2.500" fill="${cheek}"/><path d="${mouth==='o'?`M48 ${y+4.5}a2.300 2.600 0 1 0 .01 0z`:`M44.500 ${y+5}q3.500 4.200 7 0`}" fill="${mouth==='o'?eye:'none'}" stroke="${eye}" stroke-width="${mouth==='o'?0:2.2}" stroke-linecap="round"/></g>`;
+const CLOUD='M27 68a17 17 0 0 1 1-34 22 22 0 0 1 41 6 14.200 14.200 0 0 1-1 28z';
+const puff=(c,shade)=>`<clipPath id="w-clip"><path d="${CLOUD}"/></clipPath><path d="${CLOUD}" fill="${c}"/><path d="M8 52c4 7 10 10 18 10h43c7 0 12-3 15-8v18H8z" fill="${shade}" clip-path="url(#w-clip)"/>`;
+const ray=[0,45,90,135,180,225,270,315].map((a,i)=>`<rect x="45" y="${i%2?13.5:10}" width="6" height="${i%2?9:12.5}" rx="3" transform="rotate(${a} 48 48)"/>`).join('');
+const flake=(x,y,d,c)=>`<g class="w-flake" style="--d:${d};transform-origin:${x}px ${y}px"><path d="M${x-4} ${y}h8M${x-2} ${y-3.5}l4 7M${x+2} ${y-3.5}l-4 7" stroke="${c}" stroke-width="1.900" stroke-linecap="round"/></g>`;
+const drop=(x,y,d)=>`<path class="w-drop" style="--d:${d}" d="M${x} ${y}c2.600 3.600 3.800 5.400 3.800 7.200a3.800 3.800 0 0 1-7.600 0c0-1.800 1.200-3.600 3.800-7.200z" fill="#64a8ff"/>`;
+const BIG={
+ sun:`<g class="w-spin" fill="#ffc342">${ray}</g><g class="w-bob"><circle cx="48" cy="48" r="22" fill="#ffd966"/><path d="M69.300 53.500A22 22 0 0 1 28 57.300c12 5.500 30 5 41.300-3.800z" fill="#ffc94a"/>${face(46,'#6b4a00','u','#ffb04d')}</g>`,
+ cloud:`<g class="w-peek"><circle cx="68" cy="32" r="14" fill="#ffd966"/><g stroke="#ffc342" stroke-width="4" stroke-linecap="round"><path d="M68 10v3M85.500 17l-2 2M91 33h-3M52 15l1.800 2"/></g></g><g class="w-drift">${puff('#dbe6f1','#c8d6e5')}${face(51,'#4e5968','u','#ffc4c8')}</g>`,
+ rain:`${drop(31,68,0)}${drop(48,72,.45)}${drop(65,68,.8)}<g class="w-bob"><g transform="translate(0 -8)">${puff('#bccbdc','#a8bace')}<path d="M34 36c1-13 9-19 17-18.500 8.500.5 15 7.500 15.500 18z" fill="#ffd158"/><path d="M29 36.500c8-3.500 34-3.500 42 0 1.500.8 1 3.500-1 3.500H30c-2 0-2.500-2.700-1-3.500z" fill="#ffc342"/>${face(52,'#3d4a5c','o','#f7b3ba')}</g></g>`,
+ snow:`${flake(30,72,0,'#90c2ff')}${flake(48,76,1.1,'#64a8ff')}${flake(66,72,2,'#90c2ff')}<g class="w-bob"><g transform="translate(0 -8)">${puff('#e3ecf5','#cfdcea')}<path d="M34 35c.5-12 8-18.500 16.500-18.500S66 23 66.500 35z" fill="#f66570"/><rect x="30" y="32.500" width="41" height="7.500" rx="3.700" fill="#fb8890"/><circle cx="50.500" cy="15" r="5" fill="#fff" stroke="#e5e8eb"/>${face(52,'#4e5968','u','#ffb8bd')}</g></g>`,
+ moon:`<g fill="#ffd158"><path class="w-star" style="--d:0;transform-origin:16px 24px" d="m16 18 1.800 4.200L22 24l-4.200 1.800L16 30l-1.800-4.200L10 24l4.200-1.800z"/><path class="w-star" style="--d:1.100;transform-origin:20px 72px" d="m20 67.500 1.300 3.200 3.200 1.300-3.200 1.300L20 76.500l-1.300-3.200-3.200-1.300 3.200-1.300z"/></g><g fill="none" stroke="#8b95a1" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path class="w-z" style="--d:0;transform-origin:80px 28px" d="M76.500 24.500h6l-6 7h6"/><path class="w-z" style="--d:1.500;transform-origin:88px 16px" d="M85.500 13.500h4.500l-4.500 5h4.500"/></g><g class="w-bob"><circle cx="48" cy="52" r="23" fill="#ffe9a8"/><path d="M70.300 57.500A23 23 0 0 1 27 61.500c13 6 32 5.500 43.300-4z" fill="#ffdd87"/><path d="M27 43c3-15 17-24 30-19 7 2.700 13 1 17-3-1 9-4 15-4 21-13-6-30-6-43 1z" fill="#4593fc"/><path d="M25.500 45c14-8.500 32-8.500 45.500-1.500" fill="none" stroke="#e8f3ff" stroke-width="5.500" stroke-linecap="round"/><circle cx="75" cy="20" r="4.500" fill="#fff" stroke="#d1d6db"/>${face(55,'#6b4a00','u','#ffb86b',0)}</g>`
+};
+const WXN={sun:'맑음',cloud:'구름',rain:'비',snow:'눈',moon:'밤'};
+function WxBig({n}){
+ const g=useRef(),[joy,setJoy]=useState(0);
+ useEffect(()=>{if(!joy)return;const t=setTimeout(()=>setJoy(0),1300);return()=>clearTimeout(t)},[joy]);
+ const hop=()=>{setJoy(joy+1);anim(g.current,[{transform:'none'},{transform:'translateY(2px) scale(1.12,.86)',offset:.18},{transform:'translateY(-15px) scale(.94,1.08)',offset:.45},{transform:'translateY(0) scale(1.09,.9)',offset:.72},{transform:'none'}],{d:620,e:'ease-out'});buzz()};
+ return html`<button class="wxb" aria-label=${`날씨 캐릭터, ${WXN[n]}`} onClick=${hop}><svg class=${'wxc'+(joy?' joy':'')} ref=${g} viewBox="0 0 96 96" style=${{transformOrigin:'50% 90%'}} aria-hidden="true" dangerouslySetInnerHTML=${{__html:BIG[n]}}/></button>`;
+}
 
 /* ═════════ D. 날짜·상태 계산 ═════════ */
 const WD='일월화수목금토', pad=n=>String(n).padStart(2,'0');
@@ -517,7 +577,7 @@ const nextBook=()=>{const t=today(),d=D(t);if(d.getDate()>=15)d.setMonth(d.getMo
 /* ═════════ E. 상태 저장소 ═════════ */
 const LS='parkgolf-draft';
 const S={hash:'',dong:DONGS[0],q:'',date:today(),time:'day',f:{open:false,how:[],who:false,free:false,holes:[],rent:false,park:false},sort:'near',
- ym:today().slice(0,7),day:null,evR:'전체',evS:'전체',wd:0,saved:['c2'],alerts:{e3:{on:['end','eve'],way:'카카오톡'}},regions:[],calls:[],login:false,
+ ym:today().slice(0,7),day:null,wx:'sun',evR:'전체',evS:'전체',wd:0,saved:['c2'],alerts:{e3:{on:['end','eve'],way:'카카오톡'}},regions:[],calls:[],login:false,
  look:{p:'blue',k:1,r:1,map:'simple',mo:1},root:'home',stack:[],out:null,tr:null,beat:null,edits:{},editing:false,panel:false,sheet:null,toast:'',vis:null,go:{n:0}};
 const KEEP=['dong','saved','alerts','regions','calls','look','edits'];
 try{const o=JSON.parse(localStorage.getItem(LS)||'{}');KEEP.forEach(k=>k in o&&(S[k]=o[k]))}catch{}
@@ -663,7 +723,22 @@ const Chip=({on,fn,children})=>html`<button class="chip" aria-pressed=${!!on} on
 const Seg=({v,fn,o})=>{const[box,th]=useThumb(v);return html`<div class="seg" ref=${box}>${th}${o.map(([k,t,i])=>html`<button key=${k} aria-pressed=${v===k} onClick=${()=>fn(k)}>${i&&html`<${I} n=${i}/>`}<span>${t}</span></button>`)}</div>`};
 const Top=({t,right,lz})=>html`<header class="top"><button class="ib" aria-label="뒤로" onClick=${back}><${I} n="left"/></button><h1 class=${lz?'lz':''} style=${{flex:1}}>${t}</h1>${right}</header>`;
 const Dates=({flat})=>{const[box,th]=useThumb(S.date);return html`<div class=${'dates'+(flat?' flat':'')} role="group" aria-label="가는 날" ref=${box}>${th}${[0,1,2,3,4,5,6].map(n=>{const d=add(today(),n);return html`<button key=${d} aria-pressed=${S.date===d} onClick=${()=>set({date:d})}>${n===0?'오늘':n===1?'내일':`${WD[D(d).getDay()]} ${D(d).getDate()}일`}</button>`})}</div>`};
-const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><span class="m"><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span><${Stat} s=${s}/></button>`};
+/* 사진이 없는 구장에 넣는 그림. 이름을 보고 강·바다·숲·언덕·도심 풍경을 고릅니다 (176×88, 목록에서는 가운데 정사각형만 사용) */
+const tree=(x,y,k=1,c='#5dbb8e')=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-1.500" y="-4" width="3" height="8" rx="1" fill="#a98467"/><path d="M0-26 9-10H5l6 8h-22l6-8h-4z" fill="${c}"/></g>`;
+const bush=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-1.500" y="-6" width="3" height="10" rx="1" fill="#a98467"/><circle cy="-14" r="10" fill="#7fcfa6"/><circle cx="6" cy="-9" r="6.500" fill="#6cc398"/></g>`;
+const SCENE={
+ river:'<path d="M0 44c30-9 60-9 92-3s58 3 84-3v16H0z" fill="#c3e9d6"/><path d="M0 50h176v13H0z" fill="#a9cffb"/><path d="M30 55h16M84 58h20M128 54h14" stroke="#e3f0ff" stroke-width="2" stroke-linecap="round"/>'+bush(58,51,.7)+bush(150,50,.8),
+ sea:'<path d="M0 40h176v22H0z" fill="#8fc1fa"/><path d="M0 40h176v5H0z" fill="#b7d8fd"/><path d="M60 51h14M96 54h18M20 53h12M140 50h14" stroke="#e3f0ff" stroke-width="2" stroke-linecap="round"/><path d="M62 38V26l10 12z" fill="#fff"/><path d="M56 40h18l-3 4H59z" fill="#fb8890"/><path d="M0 60c40-6 130-6 176 0v6H0z" fill="#f8e6bd"/>',
+ forest:'<path d="M0 48c44-12 130-12 176 0v16H0z" fill="#bfe6d2"/>'+tree(18,58,1)+tree(38,56,.8,'#74c79f')+tree(56,57,1.050)+tree(74,54,.75,'#74c79f')+tree(120,56,.95)+tree(138,55,.75,'#74c79f')+tree(158,58,1.050),
+ hill:'<path d="M0 50 34 24l22 16 26-24 36 30 22-14 36 24v14H0z" fill="#b5dcc8"/><path d="M0 58c40-16 70-14 100-6s52 2 76-6v18H0z" fill="#a3d8bd"/>'+tree(52,60,.6),
+ city:'<g fill="#cdd9e6"><rect x="10" y="26" width="18" height="36" rx="2"/><rect x="32" y="34" width="14" height="28" rx="2"/><rect x="52" y="20" width="16" height="42" rx="2"/><rect x="104" y="30" width="18" height="32" rx="2"/><rect x="126" y="18" width="16" height="44" rx="2"/><rect x="146" y="32" width="20" height="30" rx="2"/></g><g fill="#eef4fa"><path d="M56 26h3v4h-3zM61 26h3v4h-3zM56 34h3v4h-3zM61 34h3v4h-3zM108 36h3v4h-3zM114 36h3v4h-3zM131 25h3v4h-3zM136 25h3v4h-3zM131 34h3v4h-3z"/></g>'+bush(46,62,.8)+bush(124,61,.7)
+};
+const sceneOf=c=>/파도|갯바람|갈매기|해맞이/.test(c.s)?'sea':/강|천|나루|둔치|물|호/.test(c.s)?'river':/솔|숲|푸른/.test(c.s)?'forest':/남산|오름|언덕|들|뫼/.test(c.s)?'hill':'city';
+const draw=(c,wide)=>{const n=+c.id.slice(1),k=sceneOf(c),fx=98+n*7%16,sx=[62,112,74,104][n%4],fl=['#f66570','#4593fc','#ffb331'][n%3];
+ return `<svg viewBox="${wide?'0 0 176 88':'44 0 88 88'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h176v88H0z" fill="${['#dcecff','#e6f2ff','#e0f1f7'][n%3]}"/><circle cx="${sx}" cy="17" r="7.500" fill="#ffe08a"/><g fill="#fff"><path d="M24 20a5 5 0 0 1 5-5 7 7 0 0 1 13 2 4.500 4.500 0 0 1 0 9H28a4 4 0 0 1-4-6zM136 14a4 4 0 0 1 4-4 6 6 0 0 1 11 2 4 4 0 0 1 0 8h-11a4 4 0 0 1-4-6z"/></g>${SCENE[k]}<path d="M0 63c46-8 130-8 176 0v25H0z" fill="#8ad8b0"/><ellipse cx="90" cy="78" rx="40" ry="11" fill="#6ccb9b"/><ellipse cx="${fx}" cy="76" rx="4.500" ry="1.500" fill="#3f9c70"/><path d="M${fx} 76V47" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><path d="M${fx+1} 47.500l14 4.700-14 4.800z" fill="${fl}"/><circle cx="${fx-27}" cy="78" r="3.800" fill="#fff"/></svg>`};
+function Pic({c,cls,off}){const[bad,setBad]=useState(false),wide=cls==='dpic',ok=c.img&&!bad;
+ return html`<span class=${'pic '+(cls||'')+(off?' off':'')} aria-hidden=${ok?undefined:'true'}>${ok?html`<img src=${c.img} alt=${c.n+' 사진'} loading="lazy" onError=${()=>setBad(true)}/>`:html`<span style=${{display:'block',height:'100%'}} dangerouslySetInnerHTML=${{__html:draw(c,wide)}}/>`}${wide&&!ok&&html`<em>사진 준비 중</em>`}</span>`}
+const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><${Pic} c=${c} off=${s.k!=='open'}/><span class="m"><${Stat} s=${s}/><strong>${c.n}</strong><span class="sub">${`${km(c.km)} · ${c.h}홀 · ${won(c.won)}${c.who==='누구나'?'':` · ${c.who}`}`}</span><span class="sub">${`${HOW[c.how].sh||HOW[c.how].t} · ${s.b}`}</span></span></button>`};
 const When=({d})=>html`<span class="when"><span>${D(d).getMonth()+1+'월'}</span><b>${D(d).getDate()}</b><span>${WD[D(d).getDay()]}</span></span>`;
 const Ev=({e})=>{const s=evState(e);return html`<button class="ev" data-k=${e.id} onClick=${()=>go('event-'+e.id)}><${When} d=${e.d[0]}/><span class="m"><strong>${e.n}</strong><span class="sub">${court(e.c).a+' · '+court(e.c).s}</span><span class="st"><${Badge} c=${s.cl}>${s.t}</${Badge}>${s.b&&html`<span>${s.b}</span>`}</span></span></button>`};
 const More=({fn,children})=>html`<button class="more" onClick=${fn}><span>${children}</span><${I} n="right"/></button>`;
@@ -691,11 +766,11 @@ const Art=()=>html`<svg class="art" viewBox="0 0 400 190" aria-hidden="true">
 function Home(){
  const[wkBox,wkTh]=useThumb(S.wd);
  const near=COURTS.map(c=>({...c,km:dist(S.dong,c)})).filter(c=>state(c,today()).k==='open').sort((a,b)=>a.km-b.km).slice(0,3);
- const wn=WEATHER[0],evs=EVENTS.filter(e=>['now','hurry'].includes(evState(e).k)),w=WEATHER[S.wd],wd=add(today(),S.wd),night=hour()>=17||hour()<6;
+ const WE=weather(),wn=WE[0],evs=EVENTS.filter(e=>['now','hurry'].includes(evState(e).k)),w=WE[S.wd],wd=add(today(),S.wd),night=hour()>=17||hour()<6;
  const word={sun:'맑아요',cloud:'구름이 껴요',rain:'비가 와요',snow:'눈이 와요'};
  const ok=x=>x[0]!=='rain'&&x[0]!=='snow';
  return html`<${Fragment}><header class="hd"><div class="bar"><button class="loc" onClick=${()=>set({sheet:{t:'dong'}})}><span>${S.dong.n}</span><${I} n="down"/></button><button class="ib" aria-label="받을 알림" onClick=${()=>go('alerts')}><${I} n="bell"/></button></div>
-  <div class="today"><div><h1>${night?'오늘은 끝났어요. 내일 갈 곳을 찾아볼까요?':ok(wn)?'오늘은 파크골프 치기 괜찮은 날이에요':'오늘은 쉬는 게 좋겠어요'}</h1><p class="sub">${night?`내일 낮 ${WEATHER[1][1]}도, ${word[WEATHER[1][0]]}`:`낮 ${wn[1]}도, ${word[wn[0]]}`}</p></div><${Wx} n=${night?WEATHER[1][0]:wn[0]}/></div></header>
+  <div class="today"><div><h1>${night?'오늘은 끝났어요. 내일 갈 곳을 찾아볼까요?':ok(wn)?'오늘은 파크골프 치기 괜찮은 날이에요':'오늘은 쉬는 게 좋겠어요'}</h1><p class="sub">${night?`내일 낮 ${WE[1][1]}도, ${word[WE[1][0]]}`:`낮 ${wn[1]}도, ${word[wn[0]]}`}</p></div><${WxBig} key=${night?'moon':wn[0]} n=${night?'moon':wn[0]}/></div></header>
  <button class="find" onClick=${()=>{go('list');setTimeout(()=>document.getElementById('q')?.focus(),80)}}><${I} n="search"/><span>구장 이름이나 동네로 찾기</span></button>
  <section class="card"><h2>지금 열린 가까운 구장</h2>
   ${near.map(c=>html`<${Court} key=${c.id} c=${c}/>`)}
@@ -704,7 +779,7 @@ function Home(){
  <section class="card"><h2>지금 접수하는 대회</h2>${evs.slice(0,3).map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}${!evs.length&&html`<div class="empty"><b>접수 중인 대회가 없어요</b><span>다음 대회 일정을 달력에서 볼 수 있어요.</span></div>`}
   <${More} fn=${()=>go('calendar')}>대회 달력 보기</${More}></section>
  <section class="card"><h2>이번 주 날씨</h2><p class="sub">${S.dong.n+' 기준'}</p>
-  <div class="week" ref=${wkBox}>${wkTh}${WEATHER.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
+  <div class="week" ref=${wkBox}>${wkTh}${WE.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
   <div class="wday swap" key=${S.wd}><b>${`${mdw(wd)} · ${ok(w)?'나가기 괜찮아요':'쉬는 게 좋아요'}`}</b><p class="sub">${`아침 ${w[2]}도, 낮 ${w[1]}도 · ${w[0]==='snow'?'눈':'비'} 올 확률 ${w[3]}%`}</p></div></section>
  <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p></${Fragment}>`;
 }
@@ -730,7 +805,7 @@ function CourtPage({c}){
  const act=()=>set({sheet:{t:'act',c}});
  const re=()=>{set({calls:flip(S.calls,c.id)});toast(called?'알림을 껐어요':'문 여는 날 알려드릴게요')};
  return html`<${Fragment}><${Top} t=${c.n} lz right=${html`<button class=${'ib'+(on?' on':'')+(on&&S.beat===c.id?' beat':'')} aria-pressed=${on} aria-label="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button>`}/>
- <div class="screen" data-scroll><div class="dh"><h1 tabindex="-1">${c.n}</h1><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span></div>
+ <div class="screen" data-scroll><${Pic} c=${c} cls="dpic"/><div class="dh"><h1 tabindex="-1">${c.n}</h1><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span></div>
   <div class=${'state s-'+s.k}><${I} n=${ICON[s.k]}/><b>${s.t}</b><span>${s.s}</span></div>
   <section class="sec"><h2>${no?'문을 열면 이렇게 이용해요':'이렇게 이용해요'}</h2><div class="method"><span><${I} n=${H.i}/></span><b>${H.t}</b></div><ol class="steps" data-see>${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
    ${c.how==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}><${Swap} t=${called?'알림 끄기':'알림 받기'}/></button></div>`}</section>
@@ -875,6 +950,7 @@ function Panel(){
  <h3>움직임</h3><${Seg} v=${L.mo??1} fn=${mo=>set({look:{...L,mo}})} o=${[[1,'보통'],[2.5,'천천히'],[0,'끄기']]}/>
  <h3>모서리</h3><${Seg} v=${L.r} fn=${r=>set({look:{...L,r}})} o=${[[1,'둥글게'],[.45,'각지게']]}/>
  <h3>시간 바꿔 보기</h3><${Seg} v=${S.time} fn=${t=>set({time:t})} o=${[['day','오전 10시'],['night','저녁 8시'],['real','지금']]}/>
+ <h3>날씨 바꿔 보기</h3><${Seg} v=${S.wx} fn=${w=>{set({wx:w,wd:0,...(S.time==='night'?{time:'day'}:{})});if(S.hash!=='home')go('home')}} o=${[['sun','맑음'],['cloud','구름'],['rain','비'],['snow','눈']]}/>
  <button class="pb" style=${{marginTop:20}} onClick=${copy}>수정 내용 모두 복사하기</button></aside>`;
 }
 
@@ -898,7 +974,7 @@ function useScreen(ref,x,keep){useEffect(()=>{
  if(see.length){if(still()||!window.IntersectionObserver)see.forEach(e=>e.dataset.seen=1);else{io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.dataset.seen=1;io.unobserve(e.target)}}),{threshold:.3});see.forEach(e=>io.observe(e))}}
  if(!el)return()=>io?.disconnect();
  if(keep)el.scrollTop=pos[x]||0;
- const f=()=>{if(keep)pos[x]=el.scrollTop;box.dataset.s=el.scrollTop>52?1:0};f();el.addEventListener('scroll',f,{passive:true});return()=>{el.removeEventListener('scroll',f);io?.disconnect()}},[x])}
+ const f=()=>{if(keep)pos[x]=el.scrollTop;box.dataset.s=el.scrollTop>(box.querySelector('.dh')?.offsetTop||0)+46-(box.querySelector('.top')?.offsetHeight||0)?1:0};f();el.addEventListener('scroll',f,{passive:true});return()=>{el.removeEventListener('scroll',f);io?.disconnect()}},[x])}
 function Root({x}){const ref=useRef();useScreen(ref,x,true);
  return html`<div class="rootv rise" ref=${ref}>${x==='start'?html`<${Start}/>`:rootOf(x)==='find'?html`<${Find} view=${x}/>`:rootOf(x)==='cup'?html`<${Events} view=${x}/>`:html`<div class="screen grey" data-scroll>${x==='me'?html`<${Me}/>`:html`<${Home}/>`}</div>`}</div>`}
 function Detail({l,out,under}){const ref=useRef(),x=l.x;useScreen(ref,x,false);
@@ -948,7 +1024,7 @@ const route=()=>{
  idx=i;nav(x,isBack);uaMoved=false;booted=true;
 };
 addEventListener('hashchange',route);
-const HOT=['q','date','time','f','sort','ym','day','evR','evS','wd','login','editing'];
+const HOT=['wx','q','date','time','f','sort','ym','day','evR','evS','wd','login','editing'];
 const boot=d=>{if(d&&d.v===1)HOT.forEach(k=>k in d&&(S[k]=d[k]));if(S.date<today())S.date=today();route();ReactDOM.createRoot(document.getElementById('root')).render(html`<${App}/>`)};
 window.claude?.hot?.snapshot?.(()=>({v:1,...Object.fromEntries(HOT.map(k=>[k,S[k]]))}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
