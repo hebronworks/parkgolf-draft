@@ -231,7 +231,8 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .picks button>span:nth-child(2){flex:1;min-width:0;display:grid;line-height:1.45}.picks b{font-weight:600}.picks em{flex:none;font-style:normal;font-size:var(--f-xs);font-weight:600;color:#027648}
 .only{flex:none;display:flex;align-items:center;gap:6px;padding:10px 20px 2px;font-size:var(--f-s);font-weight:600;color:var(--g800);background:#fff}.only svg{width:1.1em;height:1.1em;flex:none}.only.in{padding:12px 14px;border-radius:calc(14px*var(--r));background:var(--g100)}
 .first{display:grid;gap:8px;margin-top:14px}
-.spon{text-align:center;color:var(--g600);font-size:var(--f-xs);padding:0 20px 26px}.spon.box{margin:0 12px 20px;padding:14px 16px;border-radius:calc(16px*var(--r));background:#fff;color:var(--g700);font-size:var(--f-s);font-weight:500}
+/* 후원 문구: 누르는 것이 아니므로 비활성처럼 차분하게, 모든 화면에서 같은 모양 */
+.spon{margin:12px 12px 20px;padding:14px 16px;border-radius:calc(16px*var(--r));background:#e8ebee;color:#5f6976;text-align:center;font-size:var(--f-s);font-weight:500}
 .tip{display:flex;align-items:center;gap:12px;background:var(--g50);border-radius:calc(16px*var(--r));padding:14px 16px;margin-top:2px}
 .tip span{flex:1;font-size:var(--f-s);color:var(--g700)}
 .tip .btn{width:auto;flex:none;min-height:44px;font-size:var(--f-s);border-radius:12px;padding:0 13px}
@@ -869,7 +870,7 @@ const Who=({c})=>{const w=WHO[whoOf(c)];return html`<${Badge} c=${'w-'+whoOf(c)}
 const Court=({c})=>{const s=state(c);return html`<button class="court" data-k=${c.id} onClick=${()=>go('court-'+c.id)}><${Pic} c=${c} off=${s.k!=='open'}/><span class="m"><span class="bdg"><${Stat} s=${s}/><${Who} c=${c}/></span><strong>${c.n}</strong><span class="sub">${`${S.known?km(c.km)+' · ':''}${c.h}홀 · ${won(c.won)}`}</span><span class="sub">${`${howText(c)} · ${s.b}`}</span></span></button>`};
 const When=({d})=>html`<span class="when"><span>${D(d).getMonth()+1+'월'}</span><b>${D(d).getDate()}</b><span>${WD[D(d).getDay()]}</span></span>`;
 const Ev=({e})=>{const s=evState(e);return html`<button class="ev" data-k=${e.id} onClick=${()=>go('event-'+e.id)}><${When} d=${e.d[0]}/><span class="m"><strong>${e.n}</strong><span class="sub">${court(e.c).a+' · '+court(e.c).s}</span><span class="st"><${Badge} c=${s.cl}>${s.t}</${Badge}>${s.b&&html`<span>${s.b}</span>`}</span></span></button>`};
-const Spon=({box})=>html`<p class=${'spon'+(box?' box':'')}>아브라함 파크골프의 후원으로 운영됩니다</p>`;
+const Spon=()=>html`<p class="spon">아브라함 파크골프의 후원으로 운영됩니다</p>`;
 const More=({fn,children})=>html`<button class="more" onClick=${fn}><span>${children}</span><${I} n="right"/></button>`;
 
 const Opt=({on,fn,t,d})=>html`<button class="opt" role="checkbox" aria-checked=${on} onClick=${fn}><span><${I} n="check"/></span><div><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</div></button>`;
@@ -901,7 +902,7 @@ function Home(){
  <section class="card"><h2>이번 주 날씨</h2><p class="sub">${S.dong.n+' 기준'}</p>
   <div class="week" ref=${wkBox}>${wkTh}${WE.map((x,n)=>{const d=add(today(),n);return html`<button key=${n} aria-pressed=${S.wd===n} aria-label=${`${mdw(d)} ${word[x[0]]} ${x[1]}도`} onClick=${()=>set({wd:n})}><span>${n?WD[D(d).getDay()]:'오늘'}</span><${Wx} n=${x[0]}/><b>${x[1]+'°'}</b></button>`})}</div>
   <div class="wday swap" key=${S.wd}><b>${`${mdw(wd)} · ${ok(w)?'나가기 괜찮아요':'쉬는 게 좋아요'}`}</b><p class="sub">${`아침 ${w[2]}도, 낮 ${w[1]}도 · ${w[0]==='snow'?'눈':'비'} 올 확률 ${w[3]}%`}</p></div></section>
- <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p><${Spon} box/></${Fragment}>`;
+ <p class="note">구장, 대회, 날씨는 모두 화면 확인용 예시예요.</p><${Spon}/></${Fragment}>`;
 }
 
 /* 지도 위 목록 서랍: 접힘(peek) · 반(half) · 펼침(full). 끌거나, 손잡이를 누르거나, 휠로 움직입니다.
@@ -1022,7 +1023,7 @@ function Me(){
  <section class="card pad"><h2>글자 크기</h2><div style=${{marginTop:12}}><${Seg} v=${S.look.k} fn=${k=>set({look:{...S.look,k}})} o=${[[1,'기본'],[1.18,'크게'],[1.3,'더 크게']]}/></div></section>
  <section class="card"><h2>알림</h2><button class="set" onClick=${()=>go('alerts')}><span>${`받을 알림 ${due().length}개`}</span><${I} n="right"/></button><button class="set" onClick=${()=>set({sheet:{t:'region'}})}><span>새 대회 알림 지역</span><${I} n="right"/></button></section>
  <section class="card"><h2>도움말</h2><button class="set" onClick=${()=>set({sheet:{t:'credit'}})}><span>사진 출처</span><${I} n="right"/></button>${['잘못된 구장 정보 알려 주기','문의하기','개인정보 처리방침'].map(t=>html`<button key=${t} class="set" onClick=${()=>toast('초안에서는 아직 연결하지 않았어요')}><span>${t}</span><${I} n="right"/></button>`)}</section>
- <button class="sign" style=${{marginBottom:24}} onClick=${()=>set({panel:true})}><span><${I} n="tune"/></span><div><b>초안 수정 도구</b><p class="sub">문구, 색, 화면 이동</p></div><${I} n="right"/></button><${Spon}/></${Fragment}>`;
+ <button class="sign" style=${{marginBottom:0}} onClick=${()=>set({panel:true})}><span><${I} n="tune"/></span><div><b>초안 수정 도구</b><p class="sub">문구, 색, 화면 이동</p></div><${I} n="right"/></button><${Spon}/></${Fragment}>`;
 }
 
 /* ═════════ I. 아래에서 올라오는 시트 ═════════ */
