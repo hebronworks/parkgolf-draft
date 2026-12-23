@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>파크골프 서비스 초안</title>
+<meta property="og:title" content="파크골프 서비스 초안">
+<meta property="og:description" content="가까운 파크골프장과 예약 방법을 쉽게 확인하는 서비스 초안이에요. 구장 정보는 예시예요.">
 <meta name="claude:search" content="시니어를 위한 파크골프 서비스의 모바일 화면 초안. 구장 찾기(네이버 지도·목록), 구장별 예약 방법, 운영 상태, 대회 달력과 목록, 알림 받기를 눌러 볼 수 있고, 옆의 수정 도구로 문구와 색, 글자 크기를 바로 바꿔 본다. 흰 바탕과 파란 버튼, 큰 글씨의 토스풍 프로토타입.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
@@ -57,7 +59,7 @@ svg.i{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-wi
 .sub{color:var(--g600);font-size:var(--f-s)}
 .note{color:var(--g700);font-size:var(--f-xs);padding:14px 20px 26px}
 .top{flex:none;display:flex;align-items:center;min-height:52px;padding:2px 8px;padding-top:max(2px,env(safe-area-inset-top));background:#fff}
-.top h1{font-size:var(--f);font-weight:600}
+.top h1{font-size:var(--f);font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;flex:none;color:var(--g700);font-size:17px}
 .ib.on{color:#f66570}.ib.on svg{fill:currentColor}
 .cta{flex:none;display:flex;gap:8px;padding:8px 20px calc(12px + env(safe-area-inset-bottom));background:#fff}
@@ -188,8 +190,8 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .gu{height:20px;text-align:center;font:500 13px/20px "Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;color:#6b7684;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;pointer-events:none}
 .clu{width:76px;height:50px;border-radius:14px;background:#fff;color:#4e5968;display:grid;place-content:center;text-align:center;font:400 13px/1.35 "Pretendard Variable",Pretendard,sans-serif;-webkit-font-smoothing:antialiased;box-shadow:0 1px 5px rgba(25,31,40,.18);cursor:pointer}
 .clu span+span{font-size:15px;font-weight:600;color:var(--p-deep)}
-.iw{width:236px;background:#fff;border-radius:16px;padding:14px;display:grid;gap:3px;justify-items:start;box-shadow:0 2px 10px rgba(25,31,40,.16);font:400 15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;color:var(--g600)}
-.iw strong{font-size:17px;color:var(--g800)}.iw .badge{font-size:13px}.iw .btn{min-height:44px;margin-top:8px;font-size:15px;border-radius:12px}
+.iw{width:256px;background:#fff;border-radius:16px;padding:14px;display:grid;gap:3px;justify-items:start;box-shadow:0 2px 10px rgba(25,31,40,.16);font:400 15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;color:var(--g600)}
+.iw strong{font-size:17px;color:var(--g800)}.iw .badge{font-size:13px}.iw .btn{min-height:46px;padding:6px 8px;font-size:15px;border-radius:12px;gap:4px}.iw .btn svg{width:17px;height:17px}.iw .iwb{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;margin-top:9px}
 
 .lh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px 0}
 .lh h2{font-size:var(--f);font-weight:600}
@@ -200,6 +202,17 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .dh{padding:6px 20px 18px;display:grid;gap:3px;justify-items:start}
 .dh h1{font-size:var(--f-xl);line-height:1.4;letter-spacing:-.01em;text-wrap:balance}
 .dh .badge{margin-bottom:3px}
+.dhr{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.way{flex:none;display:flex;align-items:center;gap:4px;min-height:44px;margin:-6px 0;color:var(--p-deep);font-size:var(--f-s);font-weight:600}.way svg{width:1.15em;height:1.15em}
+/* 가는 길 고르기 */
+.ways{display:grid}
+.ways a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:66px;color:inherit;text-decoration:none;border-radius:calc(14px*var(--r));transition:transform calc(.32s*var(--m)) var(--sp)}
+.ways a:active{transform:scale(.98)}
+.ways a>span:first-child{width:44px;height:44px;border-radius:calc(14px*var(--r));background:var(--p-weak);color:var(--p-deep);display:grid;place-items:center}.ways a>span:first-child svg{width:23px;height:23px}
+.ways b{display:block;font-weight:600;line-height:1.4}.ways a>svg{width:18px;color:var(--g400)}
+.alt{display:block;text-align:center;min-height:48px;padding:12px;color:var(--g600);font-size:var(--f-s);text-decoration:underline;text-underline-offset:3px}
+.alt.on{border-radius:calc(14px*var(--r));background:var(--g100);color:var(--g800);font-weight:600;text-decoration:none}
+.scard{display:grid;gap:2px;padding:14px 16px;border-radius:calc(14px*var(--r));background:var(--g50,#f9fafb)}.scard b{font-weight:600}.scard input{border:0;background:none;width:100%;min-width:0;padding:4px 0 0;color:var(--g600);font:inherit;font-size:var(--f-xs);text-overflow:ellipsis}
 .state{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center;margin:0 20px;padding:15px 16px;border-radius:calc(16px*var(--r))}
 .state svg{width:26px;height:26px;grid-row:span 2}
 .state span{color:var(--g700);font-size:var(--f-s)}
@@ -522,6 +535,10 @@ const P = {
  home:'<path d="M3.500 11 12 3.500 20.500 11M5.500 9.500V20.500h13V9.500"/>',
  pin:'<path d="M12 21.500s7-6.300 7-11.700a7 7 0 1 0-14 0c0 5.400 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.500"/>',
  map:'<path d="M9 4 3 6.500V20l6-2.500 6 2.500 6-2.500V4l-6 2.500L9 4zM9 4v13.500M15 6.500V20"/>',
+ share:'<path d="M12 15V3.500M8 7l4-3.700L16 7M7.500 10.500H6A1.500 1.500 0 0 0 4.500 12v7A1.500 1.500 0 0 0 6 20.500h12a1.500 1.500 0 0 0 1.500-1.500v-7a1.500 1.500 0 0 0-1.500-1.500h-1.500"/>',
+ bus:'<rect x="4.500" y="3.500" width="15" height="14.500" rx="3"/><path d="M4.500 11.500h15M7.500 18v2.500M16.500 18v2.500M8.200 14.800h.01M15.800 14.800h.01"/>',
+ car:'<path d="M4 17v-4.800l1.900-5a2 2 0 0 1 1.900-1.300h8.400a2 2 0 0 1 1.900 1.300l1.900 5V17a.8.8 0 0 1-.8.8H4.800A.8.8 0 0 1 4 17zM4.300 12h15.400M6.500 17.800v1.900M17.500 17.800v1.900M7.500 14.900h.01M16.500 14.900h.01"/>',
+ walk:'<circle cx="12.800" cy="4.300" r="1.800"/><path d="m8.500 21 2.700-5.700M15.800 21l-1.300-4.800-2.900-2.900.9-4.800M7.500 12.800l1.200-3 3.800-1.300 2 3 2.800 1.200"/>',
  list:'<path d="M4 6.500h16M4 12h16M4 17.500h16"/>',
  cal:'<rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10.200h17M8 2.800v4M16 2.800v4"/>',
  cup:'<path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5.500H4V7a3 3 0 0 0 3.200 3M17 5.500h3V7a3 3 0 0 1-3.200 3M12 14v4M8 20.500h8"/>',
@@ -630,6 +647,24 @@ const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
 let tid;const toast=t=>{clearTimeout(tid);set({toast:t,toastN:(S.toastN||0)+1});tid=setTimeout(()=>set({toast:''}),2800)};
 const go=x=>{set({sheet:null,panel:false});if(location.hash!=='#'+x)location.hash=x};
 const back=()=>idx>0?history.back():go('home');
+
+/* ── 가는 길 ── 휴대폰은 네이버 지도 앱(공식 URL Scheme), 컴퓨터는 네이버 지도 웹으로 엽니다.
+   출발지를 비워 두면 네이버 지도가 지금 위치에서 길을 찾습니다. 앱이 없으면 웹 지도로 넘어갑니다. */
+const AOS=/Android/i.test(navigator.userAgent),IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const WAYS=[['public','transit','대중교통','bus'],['car','car','자동차','car'],['walk','walk','걸어서','walk']];
+const PAGE=window.claude?'https://hebronworks.github.io/parkgolf-draft/':location.origin+location.pathname;
+const webWay=(c,by)=>{const x=c.lng*20037508.34/180,y=Math.log(Math.tan((90+c.lat)*Math.PI/360))*20037508.34/Math.PI;return`https://map.naver.com/p/directions/-/${x.toFixed(2)},${y.toFixed(2)},${encodeURIComponent(c.n)},,/-/${by}`};
+const wayUrl=(c,[app,web])=>{const q=`route/${app}?dlat=${c.lat}&dlng=${c.lng}&dname=${encodeURIComponent(c.n)}&appname=${encodeURIComponent(PAGE)}`,w=webWay(c,web);
+ return AOS?`intent://${q}#Intent;scheme=nmap;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.nhn.android.nmap;S.browser_fallback_url=${encodeURIComponent(w)};end`:IOS?'nmap://'+q:w};
+/* ── 공유 ── 휴대폰은 원래 있는 공유 창(카카오톡·문자 등), 컴퓨터는 링크 복사 */
+const shareUrl=c=>PAGE+'#court-'+c.id;
+const share=async c=>{
+ if(navigator.share&&(AOS||IOS)){try{await navigator.share({title:c.n,text:`${c.n}\n${c.a} · ${c.h}홀 · ${won(c.won)}`,url:shareUrl(c)});return}catch(e){if(e.name==='AbortError')return}}
+ set({sheet:{t:'share',c}})};
+const copyLink=async(c,el)=>{let ok=false;try{await navigator.clipboard.writeText(shareUrl(c));ok=true}catch{try{el.focus();el.select();ok=document.execCommand('copy')}catch{}}
+ if(ok){set({sheet:null});toast('링크를 복사했어요')}else toast('주소를 길게 눌러 복사해 주세요')};
+/* 상세 화면에서 지도로: 그 구장을 가운데 두고 말풍선을 엽니다. 조건 때문에 안 보이는 구장이면 조건을 풉니다 */
+const showOnMap=c=>{set({q:'',half:false,go:{lat:c.lat,lng:c.lng,zoom:15,id:c.id,n:S.go.n+1}});if(!found().some(x=>x.id===c.id))set({f:F0});go('map')};
 const like=c=>{const on=S.saved.includes(c.id);set({saved:flip(S.saved,c.id),beat:on?null:c.id});toast(on?'내 구장에서 뺐어요':'내 구장에 담았어요')};
 const setDong=d=>{const n=Math.min(...COURTS.map(c=>dist(d,c)));set({dong:d,sheet:null,go:{lat:d.lat,lng:d.lng,zoom:n<1.5?14:n<5?12:n<15?11:9,n:S.go.n+1}})};
 const LOOK={blue:['#3182f6','#1b64da','#e8f3ff','파랑 (토스 기본)'],teal:['#0c8585','#076565','#edf8f8','청록'],purple:['#9128b4','#73228e','#f9f0fc','보라'],orange:['#d95300','#a83e00','#fff3e0','주황'],ink:['#333d4b','#191f28','#f2f4f6','먹색']};
@@ -689,8 +724,10 @@ function loadNaver(){
  });
 }
 let VIEW={...MAP_START};
+let goDone=0;
 function NaverMap({items,look,fit}){
- const box=useRef(),map=useRef(),marks=useRef([]),info=useRef();
+ const box=useRef(),map=useRef(),marks=useRef([]),info=useRef(),opens=useRef({}),want=useRef(null);
+ const openWant=()=>{const f=opens.current[want.current];if(f){want.current=null;f()}};
  const pick=k=>{box.current?.querySelectorAll('.pin.sel').forEach(x=>x.classList.remove('sel'));marks.current.forEach(x=>x.setZIndex?.(x===k?20:x.getClickable?.()===false?1:10));k?.getElement?.()?.querySelector?.('.pin')?.classList.add('sel')};
  const [st,setSt]=useState(authFailed?'auth':'load'),[zoom,setZoom]=useState(VIEW.zoom);
  useEffect(()=>{
@@ -710,12 +747,12 @@ function NaverMap({items,look,fit}){
   return()=>{live=false;ro?.disconnect();authSubs.delete(fail);if(N){N.Event.removeListener(ls);marks.current.forEach(k=>k.setMap(null));map.current&&map.current.destroy()}map.current=null;set({vis:null})};
  },[]);
  // 동네를 바꾸면 지도도 따라갑니다
- useEffect(()=>{const g=S.go;if(!g.lat)return;VIEW={lat:g.lat,lng:g.lng,zoom:g.zoom};if(map.current){const N=naver.maps;info.current.close();map.current.setZoom(g.zoom);map.current.setCenter(new N.LatLng(g.lat,g.lng))}},[S.go.n]);
+ useEffect(()=>{const g=S.go;if(!g.lat||g.n===goDone)return;goDone=g.n;want.current=g.id||null;VIEW={lat:g.lat,lng:g.lng,zoom:g.zoom};if(map.current){const N=naver.maps;info.current.close();map.current.setZoom(g.zoom);map.current.setCenter(new N.LatLng(g.lat,g.lng));if(g.id){const t=setTimeout(openWant,420);return()=>clearTimeout(t)}}},[S.go.n]);
  // 확대 정도에 따라 말풍선 → 동그라미 → 지역 묶음으로 단순하게
  const mode=zoom>=13?'pin':zoom>=10?'dot':'clu', sig=items.map(c=>c.id+state(c).t).join();
  useEffect(()=>{
   if(st!=='ok'||!map.current)return;const N=naver.maps,m=map.current;
-  marks.current.forEach(k=>k.setMap(null));info.current.close();
+  marks.current.forEach(k=>k.setMap(null));info.current.close();opens.current={};
   const mk=(lat,lng,content,w,hh,ax,ay,title,fn)=>{const k=new N.Marker({map:m,position:new N.LatLng(lat,lng),title,clickable:!!fn,zIndex:fn?10:1,icon:{content,size:new N.Size(w,hh),anchor:new N.Point(ax,ay)}});fn&&N.Event.addListener(k,'click',()=>fn(k));return k};
   if(mode==='clu'){
    marks.current=REGIONS.map(r=>[r,items.filter(c=>c.r===r)]).filter(x=>x[1].length).map(([r,l])=>{
@@ -728,15 +765,17 @@ function NaverMap({items,look,fit}){
   marks.current=items.map(c=>{
    const s=state(c),w=c.s.length*15+(c.h>9?60:53);
    const el=mode==='pin'?`<div class="pin ${s.k}" style="width:${w}px"><i>${svg(ICON[s.k])}${s.t}</i><b>${c.s}<small>${c.h}홀</small></b></div>`:`<div class="dot ${s.k}">${svg(ICON[s.k])}</div>`;
-   return mk(c.lat,c.lng,el,mode==='pin'?w:36,mode==='pin'?65:36,mode==='pin'?w/2:18,mode==='pin'?65:18,`${c.n} ${s.t}`,k=>{
-    const d=document.createElement('div');d.className='iw';
-    d.innerHTML=`<span class="badge s-${s.k}">${svg(ICON[s.k])}${s.t}</span><strong>${c.n}</strong><span>${s.s}</span><button class="btn">예약 방법 보기</button>`;
-    d.querySelector('button').onclick=()=>go('court-'+c.id);
+   const open=k=>{
+    const d=document.createElement('div');d.className='iw';d.onclick=e=>e.stopPropagation();
+    d.innerHTML=`<span class="badge s-${s.k}">${svg(ICON[s.k])}${s.t}</span><strong>${c.n}</strong><span>${s.s}</span><div class="iwb"><button class="btn">${c.how==='onsite'?'이용 방법':'예약 방법'}</button><button class="btn weak">${svg('pin')}가는 길</button></div>`;
+    const[b1,b2]=d.querySelectorAll('button');b1.onclick=()=>go('court-'+c.id);b2.onclick=()=>set({sheet:{t:'go',c}});
     info.current.setContent(d);info.current.open(m,k);pick(k);buzz();if(S.half)set({half:false});
     // 정보창이 위쪽 날짜 줄에 가리지 않게, 누른 핀을 지도 아래쪽으로 옮깁니다
     const px=Math.max(24,300-box.current.clientHeight/2),up=px*156543*Math.cos(c.lat*Math.PI/180)/2**m.getZoom()/111320;m.panTo(new N.LatLng(c.lat+up,c.lng));
-   });
+   };
+   const k=mk(c.lat,c.lng,el,mode==='pin'?w:36,mode==='pin'?65:36,mode==='pin'?w/2:18,mode==='pin'?65:18,`${c.n} ${s.t}`,open);opens.current[c.id]=()=>open(k);return k;
   }).concat(names);
+  if(want.current&&mode==='pin'){const t=setTimeout(openWant,260);return()=>clearTimeout(t)}
  },[st,mode,sig]);
  // 찾은 말이 있으면 결과가 모두 보이게 지도를 옮깁니다
  useEffect(()=>{if(!fit||st!=='ok'||!map.current||!items.length)return;const t=setTimeout(()=>{const N=naver.maps,m=map.current;if(!m)return;info.current.close();
@@ -908,10 +947,10 @@ function Find({view}){
 function CourtPage({c}){
  const s=state(c,today()),H=HOW[c.how],on=S.saved.includes(c.id),ev=EVENTS.filter(e=>e.c===c.id&&evState(e).k!=='past');
  const no=s.k==='rest'||s.k==='soon',called=S.calls.includes(c.id),book=nextBook();
- const act=()=>set({sheet:{t:'act',c}});
+ const act=()=>set({sheet:{t:c.how==='onsite'?'go':'act',c}});
  const re=()=>{set({calls:flip(S.calls,c.id)});toast(called?'알림을 껐어요':'문 여는 날 알려드릴게요')};
- return html`<${Fragment}><${Top} t=${c.n} lz right=${html`<button class=${'ib'+(on?' on':'')+(on&&S.beat===c.id?' beat':'')} aria-pressed=${on} aria-label="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button>`}/>
- <div class="screen" data-scroll><${Pic} c=${c} cls="dpic"/><div class="dh"><h1 tabindex="-1">${c.n}</h1><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span></div>
+ return html`<${Fragment}><${Top} t=${c.n} lz right=${html`<${Fragment}><button class="ib" aria-label="지도에서 보기" title="지도에서 보기" onClick=${()=>showOnMap(c)}><${I} n="map"/></button><button class="ib" aria-label="공유하기" title="공유하기" onClick=${()=>share(c)}><${I} n="share"/></button><button class=${'ib'+(on?' on':'')+(on&&S.beat===c.id?' beat':'')} aria-pressed=${on} aria-label="내 구장에 담기" title="내 구장에 담기" onClick=${()=>like(c)}><${I} n="heart"/></button></${Fragment}>`}/>
+ <div class="screen" data-scroll><${Pic} c=${c} cls="dpic"/><div class="dh"><h1 tabindex="-1">${c.n}</h1><div class="dhr"><span class="sub">${`${c.a} · 여기서 ${km(dist(S.dong,c))}`}</span>${(no||c.how!=='onsite')&&html`<button class="way" onClick=${()=>set({sheet:{t:'go',c}})}><${I} n="pin"/><span>가는 길</span></button>`}</div></div>
   <div class=${'state s-'+s.k}><${I} n=${ICON[s.k]}/><b>${s.t}</b><span>${s.s}</span></div>
   <section class="sec"><h2>${no?'문을 열면 이렇게 이용해요':'이렇게 이용해요'}</h2><div class="method"><span><${I} n=${H.i}/></span><b>${H.t}</b></div><ol class="steps" data-see>${H.st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>
    ${c.how==='online'&&!no&&html`<div class="tip"><span>${`${D(book).getMonth()+2>12?1:D(book).getMonth()+2}월 예약은 ${mdw(book)} 오후 1시에 열려요`}</span><button class="btn weak" onClick=${re}><${Swap} t=${called?'알림 끄기':'알림 받기'}/></button></div>`}</section>
@@ -1010,8 +1049,16 @@ function Sheet(){
  }else if(s.t==='credit'){
   const l=Object.entries(S.ph);b=html`<h2>사진 출처</h2><p class="sub">${l.length?'화면 확인용으로 넣은 실제 파크골프장 사진이에요. 화면에 적힌 구장의 사진은 아니에요.':'지금은 사진 대신 그림을 보여 주고 있어요.'}</p><div>${l.map(([n,p])=>html`<a key=${n} class="cr" href=${p.url} target="_blank" rel="noopener"><b>${p.by}</b><span>${p.lic+' · '+n.replace(/\.\w+$/,'')}</span></a>`)}</div><button class="btn" onClick=${close}>닫기</button>`;
  }else if(s.t==='act'){
-  const w=s.ev?'phone':s.how||s.c.how,H={online:['예약 사이트로 이동할까요?','구장 예약 사이트가 새 창으로 열려요.','이동하기'],phone:[s.ev?'전화로 접수할까요?':'구장에 전화할까요?',s.ev?'이름, 나이, 연락처를 준비해 주세요.':'오전 9시부터 오후 5시까지 받아요.','전화 걸기'],kakao:['카카오톡을 열까요?','구장 카카오톡 채널로 이동해요.','카카오톡 열기'],onsite:['가는 길을 볼까요?','네이버 지도 앱에서 길을 안내해요.','길 안내 열기']}[w];
+  const w=s.ev?'phone':s.how||s.c.how,H={online:['예약 사이트로 이동할까요?','구장 예약 사이트가 새 창으로 열려요.','이동하기'],phone:[s.ev?'전화로 접수할까요?':'구장에 전화할까요?',s.ev?'이름, 나이, 연락처를 준비해 주세요.':'오전 9시부터 오후 5시까지 받아요.','전화 걸기'],kakao:['카카오톡을 열까요?','구장 카카오톡 채널로 이동해요.','카카오톡 열기']}[w];
   b=html`<h2>${H[0]}</h2><p>${H[1]}</p>${w==='phone'&&html`<p class="num">000-0000-0000</p>`}<p class="sub">초안이라 실제로 연결되지는 않아요.</p><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>{close();toast('실제 서비스에서는 여기서 연결돼요')}}>${H[2]}</button></div>`;
+ }else if(s.t==='go'){
+  const c=s.c,app=AOS||IOS,by=WAYS.find(w=>w[0]===s.by)||WAYS[0];
+  b=html`<h2>어떻게 가세요?</h2><p class="sub">${`${c.n}까지 네이버 지도로 안내해요. 초안이라 구장 위치는 예시예요.`}</p>
+   <div class="ways">${WAYS.map(w=>html`<a key=${w[0]} href=${wayUrl(c,w)} target=${app?undefined:'_blank'} rel="noopener" onClick=${()=>{buzz();app?set({sheet:{...s,by:w[0]}}):close()}}><span><${I} n=${w[3]}/></span><span><b>${w[2]}</b>${w[0]==='car'&&html`<span class="sub">${c.park?'주차할 수 있어요':'주차장이 없어요'}</span>`}</span><${I} n="right"/></a>`)}</div>
+   ${s.by&&html`<a class="alt on" href=${webWay(c,by[1])} target="_blank" rel="noopener">네이버 지도 앱이 안 열리면 여기를 누르세요</a>`}
+   <a class="alt" href=${`https://map.kakao.com/link/to/${encodeURIComponent(c.n)},${c.lat},${c.lng}`} target="_blank" rel="noopener">카카오맵으로 보기</a>`;
+ }else if(s.t==='share'){
+  const c=s.c;b=html`<h2>이 구장을 공유할까요?</h2><div class="scard"><b>${c.n}</b><span class="sub">${`${c.a} · ${c.h}홀 · ${won(c.won)}`}</span><input id="su" readonly value=${shareUrl(c)} aria-label="공유할 주소" onFocus=${e=>e.target.select()}/></div><p class="sub">받는 사람에게 이 구장 화면이 바로 열려요.</p><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>copyLink(c,document.getElementById('su'))}>링크 복사하기</button></div>`;
  }else if(s.t==='edit'&&tmp&&'memo' in tmp){
   b=html`<h2>이 부분을 어떻게 바꿀까요?</h2><label>문구<textarea id="et" rows="2" value=${tmp.a} onInput=${e=>setTmp({...tmp,a:e.target.value})}/></label><label>디자인 요청 메모<textarea id="em" rows="2" placeholder="예: 버튼을 더 크게, 이 카드는 맨 위로" value=${tmp.memo} onInput=${e=>setTmp({...tmp,memo:e.target.value})}/></label><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>{const a=tmp.a.trim(),memo=tmp.memo.trim();if(a!==s.txt||memo)saveEdit({id:s.eid||'e'+Date.now().toString(36),before:s.txt,after:a||s.txt,memo,screen:S.hash,at:new Date().toISOString()});close()}}>저장하기</button></div>`;
  }
