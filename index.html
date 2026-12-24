@@ -222,7 +222,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-
 .steps b{display:block;color:var(--g800);font-weight:500}.steps b+span{font-size:var(--f-s);color:var(--g600)}
 .lines{display:grid;margin:-4px 0 4px}.lines li{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 0}.lines li+li{border-top:1px solid var(--g100)}
 .lines .ic{flex:none;width:40px;height:40px;border-radius:calc(12px*var(--r));background:var(--p-weak);color:var(--p-deep);display:grid;place-items:center}.lines div{flex:1;display:grid;line-height:1.45}.lines b{font-weight:600}
-.lines .off b{color:var(--g700);font-weight:500}.lines .off .ic{background:var(--g100);color:var(--g600)}
+
 .lines+.steps{margin-top:12px}.lines+.tip{margin-top:8px}
 .area{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.area.d2{display:grid;grid-template-columns:repeat(2,1fr)}.area button{min-height:54px;padding:6px;border-radius:calc(14px*var(--r));background:var(--g100);color:var(--g800);font-weight:500;text-align:center;line-height:1.3}
 .area [aria-pressed=true]{background:var(--p-weak);color:var(--p-deep);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--p)}
@@ -645,9 +645,9 @@ const whoOf=c=>S.trial[c.id]?.who||c.who;
 // 한 줄 = [누가, 어떻게, 요금]. 누가: all 누구나 · in 지역민 · out 다른 지역 · mem 회원. 사는 곳에 따라 다르면 두 줄입니다
 const linesOf=c=>{const t=S.trial[c.id]?.how,w=whoOf(c),two=t?t[0]==='split'&&[['in',['onsite'],0],['out',['online'],c.won||4000]]:c.ways;
  return two&&w!=='member'?(w==='only'?two.slice(0,1):two):[[w==='only'?'in':w==='member'?'mem':'all',t&&t[0]!=='split'?t:c.how,c.won]]};
-const hows=c=>[...new Set(linesOf(c).flatMap(l=>l[1]))];
+const hows=c=>{const h=[...new Set(linesOf(c).flatMap(l=>l[1]))];return linesOf(c).length>1?h.sort((a,b)=>(a==='onsite')-(b==='onsite')):h};
 const names=h=>h.length===1?HOW[h[0]].sh||HOW[h[0]].t:h.map(x=>x==='onsite'?'현장 접수':SHORT[x]).join(', ')+(h.includes('onsite')?'':' 예약');
-const howText=c=>{const l=linesOf(c);return !hows(c).length?'예약 방법 확인 중':l.length===1?names(l[0][1]):l.map(x=>`${GRP[x[0]](c)} ${x[1].map(k=>SHORT[k]).join('·')}`).join(', ')};
+const howText=c=>hows(c).length?names(hows(c)):'예약 방법 확인 중';
 // 다음에 문 여는 때: '내일 오전 9시'
 const nextOpen=c=>{const t=today();for(let n=hour()<c.open?0:1;n<200;n++){const d=add(t,n);if(!closed(c,d))return `${n===0?'오늘':n===1?'내일':mdw(d)} ${oc(c.open)}`}return oc(c.open)};
 const canNow=(c,h)=>{const t=hour(),on=!closed(c,today())&&t>=c.open&&t<c.close;
@@ -658,14 +658,16 @@ const folk=c=>{const t=town(c);return /[시군구]$/.test(t)?t+'민':t+' 주민'
 
 const GRP={all:()=>'누구나',in:c=>folk(c),out:()=>'다른 지역',mem:()=>'회원'};
 /* 예약 버튼을 누르면: call 방법을 몰라 전화로 묻기 · go 바로 연결(방법이 하나) · pick 바텀시트에서 고르기(둘 이상)
-   1차에서는 사는 곳이나 회원인지를 묻지도 확인하지도 않습니다. '중구민: 현장 접수'처럼 구장 규칙만 보여 줍니다 */
+   1차에서는 지역민이나 회원을 나누지 않습니다. 방법의 개수만 보고, 원하는 방법을 직접 고르게 합니다 */
 const planOf=c=>{const h=hows(c);return{k:!h.length?'call':h.length>1?'pick':'go',h}};
 const ctaOf=c=>{const {k,h}=planOf(c);return k==='call'?['전화로 물어보기','phone']:k==='pick'?['예약하기','cal']:[HOW[h[0]].cta,h[0]==='onsite'?'pin':HOW[h[0]].i]};
-// '예약하기' 버튼 바로 위 한 줄: 화면을 내리지 않아도, 누르기 전에 어떤 방법이 있는지 보입니다
-const howLine=c=>{const l=linesOf(c);return l.length>1||l[0][0]==='all'?howText(c):`${GRP[l[0][0]](c)}만 ${names(l[0][1])}`};
-const openWay=(c,h,step,id)=>set({sheet:h==='onsite'?{t:'go',c,on:step,id}:{t:'act',c,how:h,step}});
+// '예약하기' 버튼 바로 위에도 howText를 한 줄 적습니다. 화면을 내리지 않아도, 누르기 전에 어떤 방법이 있는지 보입니다
+
+const openWay=(c,h,step)=>set({sheet:h==='onsite'?{t:'go',c,on:step}:{t:'act',c,how:h,step}});
 const start=c=>{const {k,h}=planOf(c);k==='pick'?set({sheet:{t:'pick',c}}):openWay(c,k==='call'?'phone':h[0])};
-const lineSub=(c,[g,h,f])=>[h.join()==='onsite'&&'예약 없이 가면 돼요',linesOf(c).length>1&&!todoOf(c).includes('이용 요금')&&won(f),g==='in'&&'신분증 필요'].filter(Boolean).join(' · ');
+// 방법 아래 작은 글. 사는 곳에 따라 방법이 다른 구장은 '중구민 대상 · 무료'처럼 구장 규칙을 적고, 나머지는 지금 되는지를 적습니다
+const subOf=(c,k)=>{const l=linesOf(c),fee=!todoOf(c).includes('이용 요금');if(l.length<2)return canNow(c,k).s;const m=l.filter(x=>x[1].includes(k));
+ return m.length>1?(fee?m.map(x=>`${GRP[x[0]](c)} ${won(x[2])}`).join(', '):canNow(c,k).s):`${m[0][0]==='in'?folk(c):'다른 지역 주민'} 대상`+(fee?' · '+won(m[0][2]):'')};
 const whoT=c=>({first:folk(c)+' 우선',only:folk(c)+' 전용'})[whoOf(c)]||WHO[whoOf(c)].t;
 const whoSay=c=>linesOf(c).length>1?'사는 곳에 따라 예약 방법과 요금이 달라요.':WHO[whoOf(c)].s(c);
 const WHO={all:{t:'누구나 이용',i:'user',s:()=>'다른 지역에 살아도 이용할 수 있어요.'},first:{t:'지역민 우선',i:'user',s:c=>`${town(c)} 주민이 먼저 예약해요. 다른 지역 주민은 남은 자리를 이용할 수 있어요.`},only:{t:'지역민 전용',i:'lock',s:c=>`${town(c)} 주민만 이용할 수 있어요.`},member:{t:'회원 전용',i:'lock',s:()=>'회원으로 가입한 사람만 이용할 수 있어요.'},ask:{t:'이용 대상 확인 중',i:'user',s:()=>'이용 대상을 확인하고 있어요. 전화로 먼저 물어보세요.'}};
@@ -1008,13 +1010,9 @@ function Find({view}){
   <button class=${'fab'+(full?' on':'')} tabIndex=${full?0:-1} aria-hidden=${!full} onClick=${()=>drawer('peek')}><${I} n="map"/><span>지도 보기</span></button></div></${Fragment}>`;
 }
 
-/* 예약 방법 목록: 버튼을 누르기 전에 누가, 어떻게 이용하는지 모두 보여 줍니다. 누르는 곳은 아래 큰 버튼 하나입니다 */
+/* 예약 방법 목록: 버튼을 누르기 전에 이용할 수 있는 방법을 모두 보여 줍니다. 누르는 곳은 아래 큰 버튼 하나입니다 */
 function Lines({c,no}){
- const l=linesOf(c),w=whoOf(c);
- const Row=(i,t,d,off)=>html`<li key=${t} class=${off?'off':''}><span class="ic"><${I} n=${i}/></span><div><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</div></li>`;
- if(l[0][0]==='all')return html`<ul class="lines">${byNow(c,l[0][1]).map(h=>Row(HOW[h].i,HOW[h].t,!no&&canNow(c,h).s))}</ul>`;
- return html`<ul class="lines">${l.map(x=>Row(HOW[x[1][0]].i,`${GRP[x[0]](c)}: ${names(x[1])}`,lineSub(c,x)))}
-  ${w==='only'&&Row('lock','다른 지역: 이용할 수 없어요','',true)}${w==='member'&&Row('lock','회원이 아니면 이용할 수 없어요','가입 방법은 구장에 물어보세요',true)}</ul>`;
+ return html`<ul class="lines">${byNow(c,hows(c)).map(k=>{const d=(!no||linesOf(c).length>1)&&subOf(c,k);return html`<li key=${k}><span class="ic"><${I} n=${HOW[k].i}/></span><div><b>${HOW[k].t}</b>${d&&html`<span class="sub">${d}</span>`}</div></li>`})}</ul>`;
 }
 function CourtPage({c}){
  const s=state(c),pl=planOf(c),[cta,ci]=ctaOf(c),one=pl.k==='go'&&pl.h[0],td=todoOf(c),on=S.saved.includes(c.id),ev=EVENTS.filter(e=>e.c===c.id&&evState(e).k!=='past');
@@ -1031,7 +1029,7 @@ function CourtPage({c}){
   <section class="sec"><h2>이 시간이 한가해요</h2><ul class="busy" data-see>${[['오전 9~12시',92,'붐벼요'],['오후 12~3시',58,'보통'],['오후 3~5시',28,'한가해요']].map(([a,w,t],n)=>html`<li key=${a} class=${n===2?'best':''}><span>${a}</span><i style=${{'--w':w+'%'}}/><b>${t}</b></li>`)}</ul></section>
   ${ev.length>0&&html`<section class="sec"><h2>여기서 열리는 대회</h2>${ev.map(e=>html`<${Ev} key=${e.id} e=${e}/>`)}</section>`}
   <p class="note">${'구장 정보와 확인 표시는 모두 화면 확인용 예시예요.'}${sampleOf(c)&&html`<br/><span>${'예시 사진: '+sampleOf(c).by+' · '+sampleOf(c).lic+' · '}</span><a href=${sampleOf(c).url} target="_blank" rel="noopener">위키미디어 공용</a>`}</p></div>
- ${!no&&pl.k!=='pick'&&['only','member'].includes(whoOf(c))&&html`<p class="only"><${I} n="lock"/><span>${whoSay(c)}</span></p>`}${!no&&pl.k==='pick'&&html`<p class="howl">${howLine(c)}</p>`}<div class="cta">${pl.k!=='call'&&(one!=='phone'||no)&&html`<button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>`}${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><${Swap} t=${called?'알림 받는 중':'문 열면 알려 주세요'}/></button>`:html`<button class="btn" onClick=${()=>start(c)}><${I} n=${ci}/><span>${cta}</span></button>`}</div></${Fragment}>`;
+ ${!no&&pl.k!=='pick'&&['only','member'].includes(whoOf(c))&&html`<p class="only"><${I} n="lock"/><span>${whoSay(c)}</span></p>`}${!no&&pl.k==='pick'&&html`<p class="howl">${howText(c)}</p>`}<div class="cta">${pl.k!=='call'&&(one!=='phone'||no)&&html`<button class="btn grey square" aria-label="전화하기" onClick=${()=>set({sheet:{t:'act',c,how:'phone'}})}><${I} n="phone"/></button>`}${no?html`<button class="btn" onClick=${re}><${I} n=${called?'check':'bell'}/><${Swap} t=${called?'알림 받는 중':'문 열면 알려 주세요'}/></button>`:html`<button class="btn" onClick=${()=>start(c)}><${I} n=${ci}/><span>${cta}</span></button>`}</div></${Fragment}>`;
 }
 
 function Events({view}){
@@ -1128,11 +1126,10 @@ function Sheet(){
   const w=s.ev?'phone':s.how||'phone',H={online:['예약 사이트로 이동할까요?','구장 예약 사이트가 새 창으로 열려요.','이동하기'],phone:[s.ev?'전화로 접수할까요?':'구장에 전화할까요?',s.ev?'이름, 나이, 연락처를 준비해 주세요.':canNow(s.c,'phone').ok?'오늘 오후 5시까지 받아요.':`지금은 전화를 받지 않아요. ${canNow(s.c,'phone').s}.`,'전화 걸기'],kakao:['카카오톡을 열까요?','구장 카카오톡 채널로 이동해요.','카카오톡 열기'],band:['밴드를 열까요?','구장 밴드로 이동해요.','밴드 열기']}[w];
   b=html`<h2>${s.step?HOW[w].cta:H[0]}</h2>${s.step?html`<ol class="steps" data-seen="1">${HOW[w].st.map((t,n)=>html`<li key=${n}><em>${n+1}</em><p>${t}</p></li>`)}</ol>${w==='phone'&&!canNow(s.c,w).ok&&html`<p>${H[1]}</p>`}`:html`<p>${H[1]}</p>`}${w==='phone'&&html`<p class="num">000-0000-0000</p>`}<p class="sub">초안이라 실제로 연결되지는 않아요.</p><div class="two"><button class="btn grey" onClick=${close}>닫기</button><button class="btn" onClick=${()=>{close();toast('실제 서비스에서는 여기서 연결돼요')}}>${H[2]}</button></div>`;
  }else if(s.t==='pick'){
-  const c=s.c,l=linesOf(c),two=l.length>1,rows=two?l.flatMap(([g,h,f])=>h.map(k=>[g,k,`${GRP[g](c)}: ${HOW[k].sh||HOW[k].t}`,lineSub(c,[g,[k],f])])):byNow(c,l[0][1]).map(k=>[l[0][0],k,k==='onsite'?'예약 없이 현장에서 접수하기':HOW[k].cta,canNow(c,k).s]);
-  b=html`<h2>어떻게 예약할까요?</h2><p class="sub">${two?'신분증에 적힌 주소에 맞는 방법을 고르세요.':l[0][0]==='all'?c.n:whoSay(c)}</p><div class="picks">${rows.map(([g,k,t,d])=>html`<button key=${g+k} onClick=${()=>{buzz();openWay(c,k,true,g==='in')}}><span class="ic"><${I} n=${HOW[k].i}/></span><span><b>${t}</b>${d&&html`<span class="sub">${d}</span>`}</span><${I} n="right"/></button>`)}</div>`;
+  const c=s.c;b=html`<h2>어떻게 예약할까요?</h2><p class="sub">${whoOf(c)==='only'||whoOf(c)==='member'?whoSay(c):c.n}</p><div class="picks">${byNow(c,hows(c)).map(k=>html`<button key=${k} onClick=${()=>{buzz();openWay(c,k,true)}}><span class="ic"><${I} n=${HOW[k].i}/></span><span><b>${k==='onsite'?'예약 없이 현장에서 접수하기':HOW[k].cta}</b><span class="sub">${subOf(c,k)}</span></span><${I} n="right"/></button>`)}</div>`;
  }else if(s.t==='go'){
   const c=s.c,app=AOS||IOS,by=WAYS.find(w=>w[0]===s.by)||WAYS[0];
-  b=html`<h2>어떻게 가세요?</h2><p class="sub">${`${c.n}까지 네이버 지도로 안내해요. 초안이라 구장 위치는 예시예요.`}</p>${(s.on||s.id)&&html`<p class="only in"><${I} n="clip"/><span>${'예약 없이 바로 가면 돼요.'+(s.id?' 신분증을 챙기세요.':'')}</span></p>`}${whoOf(c)==='only'&&!s.id&&html`<p class="only in"><${I} n="lock"/><span>${WHO.only.s(c)}</span></p>`}
+  b=html`<h2>어떻게 가세요?</h2><p class="sub">${`${c.n}까지 네이버 지도로 안내해요. 초안이라 구장 위치는 예시예요.`}</p>${s.on&&html`<p class="only in"><${I} n="clip"/><span>${'예약 없이 바로 가면 돼요.'+(linesOf(c).length>1?` ${subOf(c,'onsite').split(' · ')[0]}이에요.`:'')}</span></p>`}${whoOf(c)==='only'&&html`<p class="only in"><${I} n="lock"/><span>${WHO.only.s(c)}</span></p>`}
    <div class="ways">${WAYS.map(w=>html`<a key=${w[0]} href=${wayUrl(c,w)} target=${app?undefined:'_blank'} rel="noopener" onClick=${()=>{buzz();app?set({sheet:{...s,by:w[0]}}):close()}}><span><${I} n=${w[3]}/></span><span><b>${w[2]}</b>${w[0]==='car'&&html`<span class="sub">${c.park?'주차할 수 있어요':'주차장이 없어요'}</span>`}</span><${I} n="right"/></a>`)}</div>
    ${s.by&&html`<a class="alt on" href=${webWay(c,by[1])} target="_blank" rel="noopener">네이버 지도 앱이 안 열리면 여기를 누르세요</a>`}
    <a class="alt" href=${`https://map.kakao.com/link/to/${encodeURIComponent(c.n)},${c.lat},${c.lng}`} target="_blank" rel="noopener">카카오맵으로 보기</a>`;
